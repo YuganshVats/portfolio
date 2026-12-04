@@ -17,7 +17,7 @@ export const siteConfig = {
   name: "Yugansh Vats",
   shortName: "YV",
   location: "Jhansi, India", // PLACEHOLDER: change if you want a different line
-  email: "hello@example.com", // PLACEHOLDER: replace with your email
+  email: "yuagnshvats@gmail.com", // PLACEHOLDER: replace with your email
   tagline:
     "I design, develop & build digital experiences that make ideas come alive.",
   bio: "I'm a developer, creative thinker, and technology enthusiast who loves turning ideas into meaningful digital experiences.",
@@ -25,12 +25,12 @@ export const siteConfig = {
     "I like the stretch between an idea and the thing someone can actually use — the type, the timing, and the small decisions that make an interface feel considered.",
   interests: ["Interfaces", "Creative coding", "Typography", "Systems", "Making"],
   instagram: {
-    username: "yourusername", // PLACEHOLDER
-    url: "https://instagram.com/", // PLACEHOLDER: your Instagram URL
+    username: "yuganshvats", // PLACEHOLDER
+    url: "https://instagram.com/yuganshvats", // PLACEHOLDER: your Instagram URL
   },
   linkedin: {
     name: "Yugansh Vats",
-    url: "https://www.linkedin.com/", // PLACEHOLDER: your LinkedIn URL
+    url: "https://www.linkedin.com/in/yuganshvats", // PLACEHOLDER: your LinkedIn URL
     intro:
       "Building connections, sharing ideas, learning from people, and growing together.",
   },
