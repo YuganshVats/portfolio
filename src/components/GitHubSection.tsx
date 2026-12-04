@@ -1,0 +1,309 @@
+import { useEffect, useRef, useState } from "react";
+import { ExternalLink, GitCommitHorizontal, Star } from "lucide-react";
+import { motion } from "motion/react";
+import githubLogo from "@/assets/logos/github.svg";
+import { siteConfig } from "@/config/siteConfig";
+import { githubPhotos } from "@/data/scrapbookImages";
+import { DraggableCard } from "@/components/DraggableCard";
+import { HandwrittenHeading } from "@/components/HandwrittenHeading";
+import { MagneticButton } from "@/components/MagneticButton";
+import { useInView } from "@/hooks/useInView";
+
+type Repo = {
+  id: number;
+  name: string;
+  description: string | null;
+  language: string | null;
+  stargazers_count: number;
+  html_url: string;
+  isPlaceholder?: boolean;
+};
+
+const LANG_COLORS: Record<string, string> = {
+  TypeScript: "#3178C6",
+  JavaScript: "#F7DF1E",
+  Python: "#3776AB",
+  "C++": "#00599C",
+  HTML: "#E34F26",
+  CSS: "#1572B6",
+};
+
+const SAMPLE_REPOS: Repo[] = [
+  {
+    id: 1,
+    name: "portfolio-experience",
+    description: "Sample repository placeholder — replace with live GitHub repositories.",
+    language: "TypeScript",
+    stargazers_count: 0,
+    html_url: siteConfig.github.url,
+    isPlaceholder: true,
+  },
+  {
+    id: 2,
+    name: "creative-motion-lab",
+    description: "Sample repository placeholder — WebGL & GSAP experiments.",
+    language: "JavaScript",
+    stargazers_count: 0,
+    html_url: siteConfig.github.url,
+    isPlaceholder: true,
+  },
+];
+
+const cardBase =
+  "rounded-2xl border border-white/10 bg-[#0b0d11]/90 p-4 text-left shadow-[0_18px_45px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-colors duration-300 hover:border-white/30";
+
+export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) {
+  const { ref, inView } = useInView<HTMLElement>({ once: true, threshold: 0.16 });
+  const stageRef = useRef<HTMLElement | null>(null);
+  const active = activeOverride ?? inView;
+  const [repos, setRepos] = useState<Repo[]>(SAMPLE_REPOS);
+  const [canDrag, setCanDrag] = useState(false);
+
+  useEffect(() => {
+    setCanDrag(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }, []);
+
+  useEffect(() => {
+    const username = siteConfig.github.username;
+    const controller = new AbortController();
+    void fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=3`, {
+      signal: controller.signal,
+      headers: { Accept: "application/vnd.github+json" },
+    })
+      .then(async (response) => {
+        if (!response.ok) return;
+        const data = (await response.json()) as Repo[];
+        if (Array.isArray(data) && data.length > 0) {
+          setRepos(data.slice(0, 2));
+        }
+      })
+      .catch(() => {
+        // Keep sample placeholder repos when offline or rate-limited
+      });
+    return () => controller.abort();
+  }, []);
+
+  const heatmapCells = Array.from({ length: 7 * 14 }, (_, index) => {
+    const band = (index * 13 + 3) % 5;
+    return band === 0 ? 0.9 : band === 1 ? 0.55 : band === 2 ? 0.28 : 0.1;
+  });
+
+  return (
+    <section
+      id="github-scene"
+      ref={(node) => {
+        ref.current = node;
+        stageRef.current = node;
+      }}
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-5 py-24 md:px-10 md:py-28"
+    >
+      {/* Bigger Draggable Photos (Rectangular + Circle) */}
+      {githubPhotos.map((photo, index) => (
+        <DraggableCard
+          key={`${photo.src}-${photo.top ?? photo.bottom}`}
+          photo={photo}
+          bounds={stageRef}
+          active={active}
+          index={index}
+        />
+      ))}
+
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
+        <div className="relative flex flex-col items-center justify-center lg:min-h-[680px]">
+          {/* Central GitHub Logo + Bigger Handwritten Heading + View GitHub CTA */}
+          <div className="relative z-20 flex flex-col items-center text-center">
+            <motion.img
+              src={githubLogo}
+              alt="GitHub"
+              width={56}
+              height={56}
+              initial={{ opacity: 0, scale: 0.75 }}
+              animate={active ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.75 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-3 h-12 w-12 sm:h-14 sm:w-14"
+            />
+            <HandwrittenHeading
+              text="GitHub"
+              active={active}
+              accentColor="#ffffff"
+              showUnderline={false}
+              gradientClassName="bg-gradient-to-r from-[#ffffff] via-[#d4d4d8] to-[#71717a] bg-clip-text text-transparent"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.5, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-5"
+            >
+              <MagneticButton href={siteConfig.github.url} external>
+                View GitHub
+              </MagneticButton>
+            </motion.div>
+          </div>
+
+          {/* Randomly Tilted & Scattered Draggable Developer Cards */}
+          <div className="mt-12 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-0 lg:mt-0 lg:block">
+            {/* 1. GitHub Profile Card (Mid-Left, tilted -4deg) */}
+            <motion.article
+              drag={canDrag}
+              dragConstraints={stageRef}
+              dragElastic={0.14}
+              dragMomentum={false}
+              whileHover={canDrag ? { scale: 1.04, zIndex: 30 } : undefined}
+              initial={{ opacity: 0, x: -24, y: 16 }}
+              animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -24, y: 16 }}
+              transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              style={{ rotate: -4 }}
+              className={`${cardBase} ${
+                canDrag ? "cursor-grab active:cursor-grabbing" : ""
+              } lg:pointer-events-auto lg:absolute lg:left-3 lg:top-[30%] lg:w-[270px]`}
+            >
+              <div className="flex items-center gap-3">
+                <img
+                  src={siteConfig.profileImage}
+                  alt={siteConfig.github.username}
+                  width={44}
+                  height={44}
+                  draggable={false}
+                  className="h-11 w-11 rounded-full border border-white/25 object-cover"
+                />
+                <div className="min-w-0">
+                  <h4 className="truncate font-display text-sm font-medium text-fg">{siteConfig.name}</h4>
+                  <p className="truncate font-mono text-[11px] text-muted">@{siteConfig.github.username}</p>
+                </div>
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-muted">
+                Editable developer profile summary.
+              </p>
+              <a
+                href={siteConfig.github.url}
+                target="_blank"
+                rel="noreferrer"
+                onPointerDown={(e) => e.stopPropagation()}
+                className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fg transition-colors hover:bg-fg hover:text-bg"
+              >
+                View Profile
+                <ExternalLink size={11} aria-hidden="true" />
+              </a>
+            </motion.article>
+
+            {/* 2. Floating Repository Cards (Mid-Right, tilted 3deg) */}
+            <div className="flex flex-col gap-3 lg:pointer-events-auto lg:absolute lg:right-3 lg:top-[28%] lg:w-[290px]">
+              {repos.map((repo, idx) => {
+                const langColor = (repo.language && LANG_COLORS[repo.language]) || "#a1a1aa";
+                return (
+                  <motion.div
+                    key={repo.id}
+                    drag={canDrag}
+                    dragConstraints={stageRef}
+                    dragElastic={0.14}
+                    dragMomentum={false}
+                    whileHover={canDrag ? { scale: 1.04, zIndex: 30 } : undefined}
+                    initial={{ opacity: 0, x: 24, y: 14 }}
+                    animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: 24, y: 14 }}
+                    transition={{ duration: 0.6, delay: 0.35 + idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ rotate: idx === 0 ? 3 : -2 }}
+                    className={`${cardBase} ${canDrag ? "cursor-grab active:cursor-grabbing" : ""}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate font-mono text-xs font-medium text-fg">{repo.name}</span>
+                      {!repo.isPlaceholder ? (
+                        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-muted">
+                          <Star size={11} aria-hidden="true" />
+                          {repo.stargazers_count}
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-muted">
+                      {repo.description || "Repository on GitHub."}
+                    </p>
+                    <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] text-muted">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: langColor }}
+                          aria-hidden="true"
+                        />
+                        {repo.language || "Code"}
+                      </span>
+                      <a
+                        href={repo.html_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        onPointerDown={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 text-fg/80 hover:text-fg"
+                      >
+                        View Repository
+                        <ExternalLink size={10} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* 3. Commit Activity Heatmap (Bottom-Left, tilted 3deg) */}
+            <motion.article
+              drag={canDrag}
+              dragConstraints={stageRef}
+              dragElastic={0.14}
+              dragMomentum={false}
+              whileHover={canDrag ? { scale: 1.04, zIndex: 30 } : undefined}
+              initial={{ opacity: 0, x: -20, y: 24 }}
+              animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -20, y: 24 }}
+              transition={{ duration: 0.65, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              style={{ rotate: 3 }}
+              className={`${cardBase} ${
+                canDrag ? "cursor-grab active:cursor-grabbing" : ""
+              } lg:pointer-events-auto lg:absolute lg:bottom-5 lg:left-8 lg:w-[270px]`}
+            >
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Activity Grid (Sample)
+              </p>
+              <div className="mt-2.5 grid grid-flow-col grid-rows-7 gap-1" aria-hidden="true">
+                {heatmapCells.map((opacity, idx) => (
+                  <span
+                    key={idx}
+                    className="h-2.5 w-2.5 rounded-[2px] bg-[#39d353] transition-transform duration-150 hover:scale-125"
+                    style={{ opacity }}
+                  />
+                ))}
+              </div>
+            </motion.article>
+
+            {/* 4. Recent Activity Card (Bottom-Right, tilted -4deg) */}
+            <motion.article
+              drag={canDrag}
+              dragConstraints={stageRef}
+              dragElastic={0.14}
+              dragMomentum={false}
+              whileHover={canDrag ? { scale: 1.04, zIndex: 30 } : undefined}
+              initial={{ opacity: 0, x: 20, y: 24 }}
+              animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: 20, y: 24 }}
+              transition={{ duration: 0.65, delay: 0.68, ease: [0.16, 1, 0.3, 1] }}
+              style={{ rotate: -4 }}
+              className={`${cardBase} ${
+                canDrag ? "cursor-grab active:cursor-grabbing" : ""
+              } lg:pointer-events-auto lg:absolute lg:bottom-6 lg:right-28 lg:w-[270px]`}
+            >
+              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                <GitCommitHorizontal size={13} aria-hidden="true" />
+                <span>Recent Activity (Sample)</span>
+              </div>
+              <div className="mt-2.5 space-y-2 font-mono text-[11px]">
+                <div className="rounded-lg border border-line/70 bg-bg/60 px-2.5 py-2">
+                  <p className="truncate text-fg">feat: update skills particle grid</p>
+                  <p className="mt-0.5 text-[10px] text-muted">portfolio · recently</p>
+                </div>
+                <div className="rounded-lg border border-line/70 bg-bg/60 px-2.5 py-2">
+                  <p className="truncate text-fg">style: refine scroll wave SVG</p>
+                  <p className="mt-0.5 text-[10px] text-muted">motion-lab · sample</p>
+                </div>
+              </div>
+            </motion.article>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
