@@ -47,7 +47,7 @@ export function IntroAnimation() {
       heroName.style.opacity = "0";
     }
 
-    let revert = () => {};
+    let revert = () => { };
     let cancelled = false;
 
     void import("gsap").then(({ default: gsap }) => {

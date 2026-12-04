@@ -11,10 +11,28 @@ type Props = {
 
 export function DraggableCard({ photo, bounds, active = true, index = 0 }: Props) {
   const [canDrag, setCanDrag] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     setCanDrag(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
+
+  if (isMobile && photo.hideOnMobile) {
+    return null;
+  }
+
+  const top = isMobile && photo.mobileTop !== undefined ? photo.mobileTop : photo.top;
+  const bottom = isMobile && photo.mobileBottom !== undefined ? photo.mobileBottom : photo.bottom;
+  const left = isMobile && photo.mobileLeft !== undefined ? photo.mobileLeft : photo.left;
+  const right = isMobile && photo.mobileRight !== undefined ? photo.mobileRight : photo.right;
+  const width = isMobile
+    ? `${photo.mobileWidth ?? 116}px`
+    : `min(${photo.width}px, 28vw)`;
 
   return (
     <motion.div
@@ -33,15 +51,13 @@ export function DraggableCard({ photo, bounds, active = true, index = 0 }: Props
         delay: 0.15 + index * 0.08,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={`group absolute ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} ${
-        photo.hideOnMobile ? "hidden md:block" : ""
-      }`}
+      className={`group absolute ${canDrag ? "cursor-grab active:cursor-grabbing" : ""}`}
       style={{
-        top: photo.top,
-        bottom: photo.bottom,
-        left: photo.left,
-        right: photo.right,
-        width: `min(${photo.width}px, 34vw)`,
+        top,
+        bottom,
+        left,
+        right,
+        width,
         rotate: photo.rotate,
         zIndex: 4,
       }}
@@ -60,7 +76,7 @@ export function DraggableCard({ photo, bounds, active = true, index = 0 }: Props
                   : "text-pin-warm"
             }`}
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <circle cx="12" cy="7" r="3.2" />
               <path d="M12 10.2 13 21 12 18.6 11 21Z" />
             </svg>
@@ -76,7 +92,7 @@ export function DraggableCard({ photo, bounds, active = true, index = 0 }: Props
           className={`w-full object-cover shadow-[0_22px_50px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02] ${
             photo.circle
               ? "aspect-square rounded-full border-2 border-white/30"
-              : "rounded-3xl border border-line"
+              : "rounded-2xl border border-line md:rounded-3xl"
           }`}
           style={photo.circle ? undefined : { aspectRatio: "4 / 5" }}
         />

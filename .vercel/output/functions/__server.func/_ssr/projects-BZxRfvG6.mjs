@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { C as require_jsx_runtime, Y as require_react } from "../_libs/@tanstack/react-router+[...].mjs";
 import { S as ArrowUp, _ as Copy, y as Check } from "../_libs/lucide-react.mjs";
-import { o as scrollToSection, r as siteConfig, s as scrollToTarget } from "./router-CQGzcUeE.mjs";
 import { t as motion } from "../_libs/motion.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/projects-1WCujdNs.js
+import { c as scrollToTarget, i as useReducedMotion, r as siteConfig, s as scrollToSection } from "./router-D4BVXNFH.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/projects-BZxRfvG6.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function useInView(options) {
@@ -26,17 +26,6 @@ function useInView(options) {
 		ref,
 		inView
 	};
-}
-function useReducedMotion() {
-	const [reduced, setReduced] = (0, import_react.useState)(false);
-	(0, import_react.useEffect)(() => {
-		const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-		const update = () => setReduced(query.matches);
-		update();
-		query.addEventListener("change", update);
-		return () => query.removeEventListener("change", update);
-	}, []);
-	return reduced;
 }
 var github_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20role='img'%3e%3cpath%20fill='%23ffffff'%20d='M12%20.297c-6.63%200-12%205.373-12%2012%200%205.303%203.438%209.8%208.205%2011.385.6.113.82-.258.82-.577%200-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422%2018.07%203.633%2017.7%203.633%2017.7c-1.087-.744.084-.729.084-.729%201.205.084%201.838%201.236%201.838%201.236%201.07%201.835%202.809%201.305%203.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93%200-1.31.465-2.38%201.235-3.22-.135-.303-.54-1.523.105-3.176%200%200%201.005-.322%203.3%201.23.96-.267%201.98-.399%203-.405%201.02.006%202.04.138%203%20.405%202.28-1.552%203.285-1.23%203.285-1.23.645%201.653.24%202.873.12%203.176.765.84%201.23%201.91%201.23%203.22%200%204.61-2.805%205.625-5.475%205.92.42.36.81%201.096.81%202.22%200%201.606-.015%202.896-.015%203.286%200%20.315.21.69.825.57C20.565%2022.092%2024%2017.592%2024%2012.297c0-6.627-5.373-12-12-12'/%3e%3c/svg%3e";
 var base = "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[13px] font-medium tracking-tight transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]";
@@ -537,4 +526,4 @@ function getFeaturedProjects() {
 	return projects.filter((project) => project.hero);
 }
 //#endregion
-export { github_default as a, projects as c, getProject as i, useInView as l, MagneticButton as n, instagram_default as o, getFeaturedProjects as r, linkedin_default as s, Footer as t, useReducedMotion as u };
+export { github_default as a, projects as c, getProject as i, useInView as l, MagneticButton as n, instagram_default as o, getFeaturedProjects as r, linkedin_default as s, Footer as t };

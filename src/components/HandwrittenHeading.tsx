@@ -27,7 +27,7 @@ export function HandwrittenHeading({
         className={`px-6 py-2 font-script leading-[1.15] tracking-normal ${
           hasGradient ? gradientClassName : "text-fg"
         } ${className}`}
-        style={{ fontSize: "clamp(4.5rem, 11vw, 8.75rem)" }}
+        style={{ fontSize: "clamp(4.2rem, 14vw, 9.2rem)" }}
       >
         {text}
       </h3>
@@ -52,7 +52,7 @@ export function HandwrittenHeading({
           className={`px-3 font-script leading-[1.15] tracking-normal ${
             hasGradient ? gradientClassName : "text-fg"
           } ${className}`}
-          style={{ fontSize: "clamp(4.5rem, 11vw, 8.75rem)" }}
+          style={{ fontSize: "clamp(4.2rem, 14vw, 9.2rem)" }}
         >
           {text}
         </motion.h3>
@@ -75,7 +75,7 @@ export function HandwrittenHeading({
             delay: 0.12,
           }}
           className="ml-1 inline-block h-[0.68em] w-[2.5px] self-center rounded-full"
-          style={{ backgroundColor: accentColor, fontSize: "clamp(4.5rem, 11vw, 8.75rem)" }}
+          style={{ backgroundColor: accentColor, fontSize: "clamp(4.2rem, 14vw, 9.2rem)" }}
         />
       </div>
 

@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { AnimatePresence, motion } from "motion/react";
 import { AtSign, FileText, FolderKanban, House, Layers, Menu, UserRound, X } from "lucide-react";
 import { scrollToSection, useLenisReady } from "@/hooks/useLenis";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { siteConfig } from "@/config/siteConfig";
 
 const items = [
@@ -14,6 +16,7 @@ const items = [
 
 export function Navbar() {
   const ready = useLenisReady();
+  const reduced = useReducedMotion();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const navigate = useNavigate();
   const [active, setActive] = useState<(typeof items)[number]["id"]>("home");
@@ -182,33 +185,41 @@ export function Navbar() {
           </button>
         </nav>
 
-        {open ? (
-          <div className="mt-2 min-w-[210px] rounded-3xl border border-line bg-bg/95 p-2 backdrop-blur-xl md:hidden">
-            {items.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm hover:bg-white/5"
-                onClick={() => go(item.id)}
-              >
-                <item.icon size={15} aria-hidden="true" />
-                {item.label}
-              </button>
-            ))}
-            <div className="my-1.5 h-px bg-white/10" />
-            <a
-              href={siteConfig.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="View Resume"
-              onClick={() => setOpen(false)}
-              className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm text-fg transition-colors hover:bg-white/5"
+        <AnimatePresence>
+          {open ? (
+            <motion.div
+              initial={reduced ? { opacity: 1 } : { opacity: 0, y: -10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.96 }}
+              transition={{ duration: reduced ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-2 min-w-[210px] origin-top rounded-3xl border border-line bg-bg/95 p-2 shadow-[0_18px_45px_rgba(0,0,0,0.55)] backdrop-blur-xl md:hidden"
             >
-              <FileText size={15} aria-hidden="true" />
-              View Resume
-            </a>
-          </div>
-        ) : null}
+              {items.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm transition-colors hover:bg-white/5"
+                  onClick={() => go(item.id)}
+                >
+                  <item.icon size={15} aria-hidden="true" />
+                  {item.label}
+                </button>
+              ))}
+              <div className="my-1.5 h-px bg-white/10" />
+              <a
+                href={siteConfig.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="View Resume"
+                onClick={() => setOpen(false)}
+                className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm text-fg transition-colors hover:bg-white/5"
+              >
+                <FileText size={15} aria-hidden="true" />
+                View Resume
+              </a>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </header>
     </>
   );

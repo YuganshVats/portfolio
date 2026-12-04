@@ -29,8 +29,8 @@ export function Certificates() {
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     if (!canHover) return;
-    const previewWidth = 300;
-    const previewHeight = 220;
+    const previewWidth = 460;
+    const previewHeight = 360;
     const offset = 24;
     const maxX = window.innerWidth - previewWidth - 16;
     const maxY = window.innerHeight - previewHeight - 16;
@@ -71,6 +71,7 @@ export function Certificates() {
           {certificates.map((cert, index) => {
             const isExpanded = expandedId === cert.id;
             const isHovered = hovered?.id === cert.id;
+            const active = isHovered || isExpanded;
 
             return (
               <motion.div
@@ -101,24 +102,31 @@ export function Certificates() {
                       setExpandedId((prev) => (prev === cert.id ? null : cert.id));
                     }
                   }}
-                  className={`group flex w-full items-center justify-between gap-4 rounded-xl px-3 py-6 text-left outline-none transition-all duration-300 sm:px-4 sm:py-7 ${
-                    isHovered || isExpanded ? "bg-white/[0.04]" : "hover:bg-white/[0.03]"
+                  className={`group relative overflow-hidden flex w-full items-center justify-between gap-4 rounded-xl px-3 py-6 text-left outline-none transition-all duration-300 sm:px-4 sm:py-7 ${
+                    active ? "bg-white" : "hover:bg-white/[0.03]"
                   }`}
                 >
-                  <span className="flex items-center gap-3.5">
+                  {/* Left-to-right white reveal on hover */}
+                  <div
+                    className={`absolute inset-0 bg-white origin-left transition-transform duration-500 ease-out pointer-events-none ${
+                      active ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+
+                  <span className="relative z-10 flex items-center gap-3.5">
                     <span
                       aria-hidden="true"
                       className={`h-2 w-2 shrink-0 rounded-full bg-fg transition-all duration-300 ${
-                        isHovered || isExpanded ? "scale-100 opacity-100" : "scale-0 opacity-0"
+                        active ? "scale-100 opacity-100" : "scale-0 opacity-0"
                       }`}
                     />
                     <span
-                      className={`font-display text-xl tracking-tight transition-all duration-300 sm:text-2xl md:text-[1.7rem] ${
-                        isHovered || isExpanded
-                          ? "translate-x-1 font-medium text-fg"
+                      className={`relative z-10 font-display text-xl tracking-tight transition-colors duration-300 sm:text-2xl md:text-[1.7rem] ${
+                        active
+                          ? "font-medium text-black"
                           : hovered
                             ? "text-fg/40"
-                            : "text-fg/80 group-hover:translate-x-1 group-hover:text-fg"
+                            : "text-fg/80 group-hover:text-black"
                       }`}
                     >
                       {cert.name}
@@ -129,7 +137,9 @@ export function Certificates() {
                     <ChevronDown
                       size={18}
                       aria-hidden="true"
-                      className={`transition-transform duration-300 ${isExpanded ? "rotate-180 text-fg" : ""}`}
+                      className={`transition-transform duration-300 ${isExpanded ? "rotate-180" : ""} ${
+                        active ? "text-black" : "text-fg group-hover:text-black"
+                      }`}
                     />
                   </span>
                 </button>
@@ -145,12 +155,12 @@ export function Certificates() {
                       className="overflow-hidden"
                     >
                       <div className="pb-6">
-                        <div className="overflow-hidden rounded-2xl border border-line bg-card p-2">
+                        <div className="overflow-hidden rounded-2xl border border-line bg-card p-3">
                           <img
                             src={cert.image}
                             alt={cert.alt}
                             loading="lazy"
-                            className="h-auto max-h-[280px] w-full rounded-xl object-contain"
+                            className="h-auto max-h-[420px] w-full rounded-xl object-contain"
                           />
                         </div>
                       </div>
@@ -175,7 +185,7 @@ export function Certificates() {
               animate={{ opacity: 1, scale: 1 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
               transition={{ duration: reduced ? 0 : 0.24, ease }}
-              className="pointer-events-none fixed z-40 w-[300px] overflow-hidden rounded-2xl border border-white/15 bg-card/95 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl"
+              className="pointer-events-none fixed z-40 w-[460px] overflow-hidden rounded-2xl border border-white/15 bg-card/95 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl"
             >
               <motion.img
                 key={hovered.id}
@@ -184,7 +194,7 @@ export function Certificates() {
                 initial={reduced ? false : { opacity: 0.4, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: reduced ? 0 : 0.22, ease }}
-                className="h-auto max-h-[220px] w-full rounded-xl object-contain"
+                className="h-auto max-h-[340px] w-full rounded-xl object-contain"
               />
             </motion.div>
           ) : null}

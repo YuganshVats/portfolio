@@ -1,13 +1,13 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { C as require_jsx_runtime, Y as require_react, b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { C as ArrowUpRight, T as ArrowDownRight, a as School, b as BriefcaseBusiness, f as GraduationCap, g as ExternalLink, i as Star, o as Play, p as GitCommitHorizontal, s as Pause, u as Landmark, v as ChevronDown } from "../_libs/lucide-react.mjs";
-import { a as getLenis, l as useLenisReady, o as scrollToSection, r as siteConfig } from "./router-CQGzcUeE.mjs";
 import { i as AnimatePresence, n as useMotionValue, t as useSpring } from "../_libs/framer-motion+[...].mjs";
 import { t as motion } from "../_libs/motion.mjs";
-import { a as github_default, c as projects, l as useInView, n as MagneticButton, o as instagram_default, r as getFeaturedProjects, s as linkedin_default, t as Footer, u as useReducedMotion } from "./projects-1WCujdNs.mjs";
+import { i as useReducedMotion, o as getLenis, r as siteConfig, s as scrollToSection, u as useLenisReady } from "./router-D4BVXNFH.mjs";
+import { a as github_default, c as projects, l as useInView, n as MagneticButton, o as instagram_default, r as getFeaturedProjects, s as linkedin_default, t as Footer } from "./projects-BZxRfvG6.mjs";
 import { r as gsapWithCSS } from "../_libs/gsap.mjs";
 import { _ as siPython, a as siFigma, b as siTypescript, c as siGithub, d as siMongodb, f as siMysql, g as siPostman, h as siOpenjdk, i as siExpress, l as siHtml5, m as siNodedotjs, n as siCplusplus, o as siFirebase, p as siNextdotjs, r as siCss, s as siGit, t as siBootstrap, u as siJavascript, v as siReact, y as siTailwindcss } from "../_libs/simple-icons.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-Cw_xxp0K.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-TQANMm3k.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var timeline = [
@@ -735,26 +735,26 @@ function AboutToSkillsWave({ children }) {
 var certificates = [
 	{
 		id: "cert-01",
-		name: "Certificate Name 01 (Placeholder)",
-		image: "/images/scrap-paper.jpg",
+		name: "Generative AI and LLMs: Architecture and DataPreparation",
+		image: "/images/certificates/co.jpg",
 		alt: "Certificate 01 placeholder preview"
 	},
 	{
 		id: "cert-02",
-		name: "Certificate Name 02 (Placeholder)",
-		image: "/images/project-02.jpg",
+		name: "SAP",
+		image: "/images/certificates/sap.jpg",
 		alt: "Certificate 02 placeholder preview"
 	},
 	{
 		id: "cert-03",
-		name: "Certificate Name 03 (Placeholder)",
-		image: "/images/project-03.jpg",
+		name: "Java",
+		image: "/images/certificates/java.jpg",
 		alt: "Certificate 03 placeholder preview"
 	},
 	{
 		id: "cert-04",
-		name: "Certificate Name 04 (Placeholder)",
-		image: "/images/project-04.jpg",
+		name: "Python",
+		image: "/images/certificates/python.jpg",
 		alt: "Certificate 04 placeholder preview"
 	}
 ];
@@ -794,8 +794,8 @@ function Certificates() {
 	}, []);
 	const handleMouseMove = (event) => {
 		if (!canHover) return;
-		const previewWidth = 300;
-		const previewHeight = 220;
+		const previewWidth = 460;
+		const previewHeight = 360;
 		const offset = 24;
 		const maxX = window.innerWidth - previewWidth - 16;
 		const maxY = window.innerHeight - previewHeight - 16;
@@ -839,7 +839,7 @@ function Certificates() {
 				onMouseLeave: () => setHovered(null),
 				children: certificates.map((cert, index) => {
 					const isExpanded = expandedId === cert.id;
-					const isHovered = hovered?.id === cert.id;
+					const active = hovered?.id === cert.id || isExpanded;
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
 						initial: reduced ? false : {
 							opacity: 0,
@@ -873,24 +873,28 @@ function Certificates() {
 							onClick: () => {
 								if (!canHover) setExpandedId((prev) => prev === cert.id ? null : cert.id);
 							},
-							className: `group flex w-full items-center justify-between gap-4 rounded-xl px-3 py-6 text-left outline-none transition-all duration-300 sm:px-4 sm:py-7 ${isHovered || isExpanded ? "bg-white/[0.04]" : "hover:bg-white/[0.03]"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "flex items-center gap-3.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"aria-hidden": "true",
-									className: `h-2 w-2 shrink-0 rounded-full bg-fg transition-all duration-300 ${isHovered || isExpanded ? "scale-100 opacity-100" : "scale-0 opacity-0"}`
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: `font-display text-xl tracking-tight transition-all duration-300 sm:text-2xl md:text-[1.7rem] ${isHovered || isExpanded ? "translate-x-1 font-medium text-fg" : hovered ? "text-fg/40" : "text-fg/80 group-hover:translate-x-1 group-hover:text-fg"}`,
-									children: cert.name
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "inline-flex shrink-0 items-center text-muted transition-colors duration-300 group-hover:text-fg lg:hidden",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, {
-									size: 18,
-									"aria-hidden": "true",
-									className: `transition-transform duration-300 ${isExpanded ? "rotate-180 text-fg" : ""}`
+							className: `group relative overflow-hidden flex w-full items-center justify-between gap-4 rounded-xl px-3 py-6 text-left outline-none transition-all duration-300 sm:px-4 sm:py-7 ${active ? "bg-white" : "hover:bg-white/[0.03]"}`,
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `absolute inset-0 bg-white origin-left transition-transform duration-500 ease-out pointer-events-none ${active ? "scale-x-100" : "scale-x-0"}` }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "relative z-10 flex items-center gap-3.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										"aria-hidden": "true",
+										className: `h-2 w-2 shrink-0 rounded-full bg-fg transition-all duration-300 ${active ? "scale-100 opacity-100" : "scale-0 opacity-0"}`
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: `relative z-10 font-display text-xl tracking-tight transition-colors duration-300 sm:text-2xl md:text-[1.7rem] ${active ? "font-medium text-black" : hovered ? "text-fg/40" : "text-fg/80 group-hover:text-black"}`,
+										children: cert.name
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "inline-flex shrink-0 items-center text-muted transition-colors duration-300 group-hover:text-fg lg:hidden",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, {
+										size: 18,
+										"aria-hidden": "true",
+										className: `transition-transform duration-300 ${isExpanded ? "rotate-180" : ""} ${active ? "text-black" : "text-fg group-hover:text-black"}`
+									})
 								})
-							})]
+							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, {
 							initial: false,
 							children: !canHover && isExpanded ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
@@ -914,12 +918,12 @@ function Certificates() {
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "pb-6",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "overflow-hidden rounded-2xl border border-line bg-card p-2",
+										className: "overflow-hidden rounded-2xl border border-line bg-card p-3",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 											src: cert.image,
 											alt: cert.alt,
 											loading: "lazy",
-											className: "h-auto max-h-[280px] w-full rounded-xl object-contain"
+											className: "h-auto max-h-[420px] w-full rounded-xl object-contain"
 										})
 									})
 								})
@@ -950,7 +954,7 @@ function Certificates() {
 				duration: reduced ? 0 : .24,
 				ease
 			},
-			className: "pointer-events-none fixed z-40 w-[300px] overflow-hidden rounded-2xl border border-white/15 bg-card/95 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl",
+			className: "pointer-events-none fixed z-40 w-[460px] overflow-hidden rounded-2xl border border-white/15 bg-card/95 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.img, {
 				src: hovered.image,
 				alt: hovered.alt,
@@ -966,7 +970,7 @@ function Certificates() {
 					duration: reduced ? 0 : .22,
 					ease
 				},
-				className: "h-auto max-h-[220px] w-full rounded-xl object-contain"
+				className: "h-auto max-h-[340px] w-full rounded-xl object-contain"
 			}, hovered.id)
 		}, "cert-hover-preview") : null }) : null]
 	});
@@ -977,7 +981,10 @@ var instagramPhotos = [
 		alt: "Workspace scrapbook photograph",
 		top: "6%",
 		left: "2%",
-		width: 215,
+		mobileTop: "1%",
+		mobileLeft: "-5%",
+		mobileWidth: 118,
+		width: 225,
 		rotate: -11,
 		pin: "white",
 		delay: 0
@@ -987,40 +994,49 @@ var instagramPhotos = [
 		alt: "Open book and notes photograph",
 		top: "3%",
 		left: "23%",
-		width: 175,
+		mobileTop: "28%",
+		mobileLeft: "-7%",
+		mobileWidth: 108,
+		width: 185,
 		rotate: 7,
 		pin: "white",
-		delay: .15,
-		hideOnMobile: true
+		delay: .15
 	},
 	{
 		src: "/images/scrap-travel.jpg",
 		alt: "Sample travel photograph",
 		top: "45%",
 		left: "1%",
-		width: 190,
+		mobileBottom: "14%",
+		mobileLeft: "-6%",
+		mobileWidth: 114,
+		width: 200,
 		rotate: 8,
 		pin: "white",
-		delay: .3,
-		hideOnMobile: true
+		delay: .3
 	},
 	{
 		src: "/images/scrap-campus.jpg",
 		alt: "Campus moment photograph",
 		bottom: "2%",
 		left: "43%",
-		width: 170,
+		mobileBottom: "-2%",
+		mobileLeft: "26%",
+		mobileWidth: 104,
+		width: 180,
 		rotate: -4,
 		pin: "white",
-		delay: .45,
-		hideOnMobile: true
+		delay: .45
 	},
 	{
 		src: "/images/scrap-friends.jpg",
 		alt: "Friends cafe moment photograph",
 		top: "5%",
-		right: "18%",
-		width: 205,
+		right: "3%",
+		mobileTop: "2%",
+		mobileRight: "-5%",
+		mobileWidth: 122,
+		width: 215,
 		rotate: -7,
 		pin: "white",
 		delay: .25
@@ -1030,22 +1046,26 @@ var instagramPhotos = [
 		alt: "Vibrant outdoor photograph",
 		top: "26%",
 		right: "2%",
-		width: 195,
+		mobileTop: "32%",
+		mobileRight: "-7%",
+		mobileWidth: 108,
+		width: 205,
 		rotate: 9,
 		pin: "white",
-		delay: .4,
-		hideOnMobile: true
+		delay: .4
 	},
 	{
 		src: "/images/scrap-objects.jpg",
 		alt: "Camera still life photograph",
 		bottom: "4%",
 		right: "3%",
-		width: 185,
+		mobileBottom: "16%",
+		mobileRight: "-5%",
+		mobileWidth: 112,
+		width: 195,
 		rotate: -8,
 		pin: "white",
-		delay: .55,
-		hideOnMobile: true
+		delay: .55
 	}
 ];
 var linkedinPhotos = [
@@ -1054,44 +1074,52 @@ var linkedinPhotos = [
 		alt: "Workspace laptop photograph",
 		top: "5%",
 		left: "2%",
-		width: 200,
+		mobileTop: "1%",
+		mobileLeft: "-6%",
+		mobileWidth: 112,
+		width: 210,
 		rotate: -9,
 		pin: "blue",
-		delay: .15,
-		hideOnMobile: true
+		delay: .15
 	},
 	{
 		src: "/images/scrap-campus.jpg",
 		alt: "Campus portrait circle",
 		top: "6%",
 		left: "22%",
-		width: 150,
+		mobileTop: "38%",
+		mobileLeft: "-8%",
+		mobileWidth: 96,
+		width: 160,
 		rotate: -4,
 		circle: true,
-		delay: .3,
-		hideOnMobile: true
+		delay: .3
 	},
 	{
 		src: "/images/scrap-desk.jpg",
 		alt: "Studio desk photograph",
 		top: "4%",
 		right: "3%",
-		width: 200,
+		mobileTop: "1%",
+		mobileRight: "-6%",
+		mobileWidth: 112,
+		width: 210,
 		rotate: 8,
 		pin: "blue",
-		delay: .25,
-		hideOnMobile: true
+		delay: .25
 	},
 	{
 		src: "/images/project-03.jpg",
 		alt: "Design showcase photograph",
 		bottom: "5%",
 		right: "2%",
-		width: 190,
+		mobileBottom: "2%",
+		mobileRight: "-6%",
+		mobileWidth: 108,
+		width: 200,
 		rotate: -7,
 		pin: "white",
-		delay: .45,
-		hideOnMobile: true
+		delay: .45
 	}
 ];
 var githubPhotos = [
@@ -1100,51 +1128,71 @@ var githubPhotos = [
 		alt: "Night coding scene",
 		top: "5%",
 		left: "2%",
-		width: 200,
+		mobileTop: "1%",
+		mobileLeft: "-6%",
+		mobileWidth: 112,
+		width: 210,
 		rotate: -8,
 		pin: "white",
-		delay: .15,
-		hideOnMobile: true
+		delay: .15
 	},
 	{
 		src: "/images/scrap-night.jpg",
 		alt: "Late night city circle",
 		top: "6%",
 		right: "22%",
-		width: 150,
+		mobileTop: "38%",
+		mobileRight: "-8%",
+		mobileWidth: 96,
+		width: 160,
 		rotate: 5,
 		circle: true,
-		delay: .3,
-		hideOnMobile: true
+		delay: .3
 	},
 	{
 		src: "/images/project-05.jpg",
 		alt: "Developer hardware photograph",
 		top: "5%",
 		right: "3%",
-		width: 195,
+		mobileTop: "1%",
+		mobileRight: "-6%",
+		mobileWidth: 112,
+		width: 205,
 		rotate: 9,
 		pin: "white",
-		delay: .25,
-		hideOnMobile: true
+		delay: .25
 	},
 	{
 		src: "/images/project-01.jpg",
 		alt: "Architectural structure photograph",
 		bottom: "4%",
 		right: "3%",
-		width: 190,
+		mobileBottom: "2%",
+		mobileLeft: "-6%",
+		mobileWidth: 108,
+		width: 200,
 		rotate: -6,
 		pin: "white",
-		delay: .45,
-		hideOnMobile: true
+		delay: .45
 	}
 ];
 function DraggableCard({ photo, bounds, active = true, index = 0 }) {
 	const [canDrag, setCanDrag] = (0, import_react.useState)(false);
+	const [isMobile, setIsMobile] = (0, import_react.useState)(false);
 	(0, import_react.useEffect)(() => {
 		setCanDrag(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+		const mq = window.matchMedia("(max-width: 767px)");
+		const update = () => setIsMobile(mq.matches);
+		update();
+		mq.addEventListener("change", update);
+		return () => mq.removeEventListener("change", update);
 	}, []);
+	if (isMobile && photo.hideOnMobile) return null;
+	const top = isMobile && photo.mobileTop !== void 0 ? photo.mobileTop : photo.top;
+	const bottom = isMobile && photo.mobileBottom !== void 0 ? photo.mobileBottom : photo.bottom;
+	const left = isMobile && photo.mobileLeft !== void 0 ? photo.mobileLeft : photo.left;
+	const right = isMobile && photo.mobileRight !== void 0 ? photo.mobileRight : photo.right;
+	const width = isMobile ? `${photo.mobileWidth ?? 116}px` : `min(${photo.width}px, 28vw)`;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
 		drag: canDrag,
 		dragConstraints: bounds,
@@ -1174,13 +1222,13 @@ function DraggableCard({ photo, bounds, active = true, index = 0 }) {
 				1
 			]
 		},
-		className: `group absolute ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} ${photo.hideOnMobile ? "hidden md:block" : ""}`,
+		className: `group absolute ${canDrag ? "cursor-grab active:cursor-grabbing" : ""}`,
 		style: {
-			top: photo.top,
-			bottom: photo.bottom,
-			left: photo.left,
-			right: photo.right,
-			width: `min(${photo.width}px, 34vw)`,
+			top,
+			bottom,
+			left,
+			right,
+			width,
 			rotate: photo.rotate,
 			zIndex: 4
 		},
@@ -1195,8 +1243,8 @@ function DraggableCard({ photo, bounds, active = true, index = 0 }) {
 				"aria-hidden": "true",
 				className: `absolute -top-3 left-1/2 z-10 -translate-x-1/2 ${photo.pin === "white" ? "text-white" : photo.pin === "blue" ? "text-pin" : "text-pin-warm"}`,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-					width: "22",
-					height: "22",
+					width: "20",
+					height: "20",
 					viewBox: "0 0 24 24",
 					fill: "currentColor",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
@@ -1212,7 +1260,7 @@ function DraggableCard({ photo, bounds, active = true, index = 0 }) {
 				height: photo.circle ? photo.width : Math.round(photo.width * 1.25),
 				loading: "lazy",
 				draggable: false,
-				className: `w-full object-cover shadow-[0_22px_50px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02] ${photo.circle ? "aspect-square rounded-full border-2 border-white/30" : "rounded-3xl border border-line"}`,
+				className: `w-full object-cover shadow-[0_22px_50px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02] ${photo.circle ? "aspect-square rounded-full border-2 border-white/30" : "rounded-2xl border border-line md:rounded-3xl"}`,
 				style: photo.circle ? void 0 : { aspectRatio: "4 / 5" }
 			})]
 		})
@@ -1223,7 +1271,7 @@ function HandwrittenHeading({ text, active, accentColor = "#ffffff", gradientCla
 	const hasGradient = Boolean(gradientClassName);
 	if (reduced) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 		className: `px-6 py-2 font-script leading-[1.15] tracking-normal ${hasGradient ? gradientClassName : "text-fg"} ${className}`,
-		style: { fontSize: "clamp(4.5rem, 11vw, 8.75rem)" },
+		style: { fontSize: "clamp(4.2rem, 14vw, 9.2rem)" },
 		children: text
 	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -1260,7 +1308,7 @@ function HandwrittenHeading({ text, active, accentColor = "#ffffff", gradientCla
 					}
 				},
 				className: `px-3 font-script leading-[1.15] tracking-normal ${hasGradient ? gradientClassName : "text-fg"} ${className}`,
-				style: { fontSize: "clamp(4.5rem, 11vw, 8.75rem)" },
+				style: { fontSize: "clamp(4.2rem, 14vw, 9.2rem)" },
 				children: text
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.span, {
 				"aria-hidden": "true",
@@ -1295,7 +1343,7 @@ function HandwrittenHeading({ text, active, accentColor = "#ffffff", gradientCla
 				className: "ml-1 inline-block h-[0.68em] w-[2.5px] self-center rounded-full",
 				style: {
 					backgroundColor: accentColor,
-					fontSize: "clamp(4.5rem, 11vw, 8.75rem)"
+					fontSize: "clamp(4.2rem, 14vw, 9.2rem)"
 				}
 			})]
 		}), showUnderline ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
@@ -1365,7 +1413,7 @@ var SAMPLE_REPOS = [{
 	html_url: siteConfig.github.url,
 	isPlaceholder: true
 }];
-var cardBase$1 = "rounded-2xl border border-white/10 bg-[#0b0d11]/90 p-4 text-center shadow-[0_18px_45px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-colors duration-300 hover:border-white/30";
+var cardBase$1 = "rounded-2xl border border-white/10 bg-[#0b0d11]/90 p-3.5 text-center shadow-[0_18px_45px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-colors duration-300 hover:border-white/30 sm:p-4";
 function GitHubSection({ activeOverride }) {
 	const { ref, inView } = useInView({
 		once: true,
@@ -1401,87 +1449,20 @@ function GitHubSection({ activeOverride }) {
 			ref.current = node;
 			stageRef.current = node;
 		},
-		className: "relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-5 py-16 md:px-10 md:py-20 lg:h-[100dvh] lg:min-h-[600px] lg:py-8",
+		className: "relative flex h-[100dvh] w-full items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-4 py-6 sm:px-6 sm:py-10 md:px-10 lg:py-8",
 		children: [githubPhotos.map((photo, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DraggableCard, {
 			photo,
 			bounds: stageRef,
 			active,
 			index
 		}, `${photo.src}-${photo.top ?? photo.bottom}`)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "relative z-10 mx-auto w-full max-w-6xl lg:h-full",
+			className: "relative z-10 mx-auto h-full w-full max-w-6xl",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "relative flex flex-col items-center justify-center lg:h-full",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative z-20 flex flex-col items-center text-center",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.img, {
-							src: github_default,
-							alt: "GitHub",
-							width: 56,
-							height: 56,
-							initial: {
-								opacity: 0,
-								scale: .75
-							},
-							animate: active ? {
-								opacity: 1,
-								scale: 1
-							} : {
-								opacity: 0,
-								scale: .75
-							},
-							transition: {
-								duration: .55,
-								ease: [
-									.16,
-									1,
-									.3,
-									1
-								]
-							},
-							className: "mb-3 h-12 w-12 sm:h-14 sm:w-14"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HandwrittenHeading, {
-							text: "GitHub",
-							active,
-							accentColor: "#ffffff",
-							showUnderline: false,
-							gradientClassName: "bg-gradient-to-r from-[#ffffff] via-[#d4d4d8] to-[#71717a] bg-clip-text text-transparent"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
-							initial: {
-								opacity: 0,
-								y: 12
-							},
-							animate: active ? {
-								opacity: 1,
-								y: 0
-							} : {
-								opacity: 0,
-								y: 12
-							},
-							transition: {
-								duration: .5,
-								delay: .55,
-								ease: [
-									.16,
-									1,
-									.3,
-									1
-								]
-							},
-							className: "mt-5",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MagneticButton, {
-								href: siteConfig.github.url,
-								external: true,
-								children: "View GitHub"
-							})
-						})
-					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-12 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-0 lg:mt-0 lg:block",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
+				className: "flex h-full flex-col items-center justify-between py-2 lg:relative lg:justify-center lg:py-0",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid w-full grid-cols-2 items-start gap-2.5 sm:gap-4 lg:contents",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
 							drag: canDrag,
 							dragConstraints: stageRef,
 							dragElastic: .14,
@@ -1514,7 +1495,7 @@ function GitHubSection({ activeOverride }) {
 									1
 								]
 							},
-							style: { rotate: -4 },
+							style: { rotate: canDrag ? -4 : -2 },
 							className: `${cardBase$1} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} lg:pointer-events-auto lg:absolute lg:left-2 lg:top-[14%] lg:w-[255px]`,
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
@@ -1523,10 +1504,10 @@ function GitHubSection({ activeOverride }) {
 									width: 44,
 									height: 44,
 									draggable: false,
-									className: "h-11 w-11 rounded-full border border-white/25 object-cover"
+									className: "h-10 w-10 rounded-full border border-white/25 object-cover sm:h-11 sm:w-11"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "mt-2.5 min-w-0",
+									className: "mt-2 min-w-0 max-w-full sm:mt-2.5",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
 										className: "truncate font-display text-sm font-medium text-fg",
 										children: siteConfig.name
@@ -1536,7 +1517,7 @@ function GitHubSection({ activeOverride }) {
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-2 text-xs leading-relaxed text-muted",
+									className: "mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted sm:mt-2 sm:line-clamp-none",
 									children: "Editable developer profile summary."
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
@@ -1544,16 +1525,15 @@ function GitHubSection({ activeOverride }) {
 									target: "_blank",
 									rel: "noreferrer",
 									onPointerDown: (e) => e.stopPropagation(),
-									className: "mt-3 inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fg transition-colors hover:bg-fg hover:text-bg",
+									className: "mt-2.5 inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-fg transition-colors hover:bg-fg hover:text-bg sm:mt-3 sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[10px]",
 									children: ["View Profile", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, {
-										size: 11,
+										size: 10,
 										"aria-hidden": "true"
 									})]
 								})
 							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex flex-col gap-3 lg:pointer-events-auto lg:absolute lg:right-2 lg:top-[8%] lg:w-[275px]",
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-col gap-2.5 sm:gap-3 lg:pointer-events-auto lg:absolute lg:right-2 lg:top-[8%] lg:w-[275px]",
 							children: repos.map((repo, idx) => {
 								const langColor = repo.language && LANG_COLORS[repo.language] || "#a1a1aa";
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
@@ -1589,30 +1569,30 @@ function GitHubSection({ activeOverride }) {
 											1
 										]
 									},
-									style: { rotate: idx === 0 ? 3 : -2 },
+									style: { rotate: canDrag ? idx === 0 ? 3 : -2 : idx === 0 ? 2 : -1 },
 									className: `${cardBase$1} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""}`,
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-center justify-center gap-2",
+											className: "flex max-w-full items-center justify-center gap-1.5 sm:gap-2",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 												className: "truncate font-mono text-xs font-medium text-fg",
 												children: repo.name
 											}), !repo.isPlaceholder ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 												className: "inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-muted",
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, {
-													size: 11,
+													size: 10,
 													"aria-hidden": "true"
 												}), repo.stargazers_count]
 											}) : null]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-muted",
+											className: "mt-1 line-clamp-2 text-[11px] leading-relaxed text-muted sm:mt-1.5",
 											children: repo.description || "Repository on GitHub."
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "mt-2.5 flex items-center justify-center gap-4 font-mono text-[10px] text-muted",
+											className: "mt-2 flex flex-wrap items-center justify-center gap-2 font-mono text-[9px] text-muted sm:mt-2.5 sm:gap-4 sm:text-[10px]",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "inline-flex items-center gap-1.5",
+												className: "inline-flex items-center gap-1",
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 													className: "h-2 w-2 rounded-full",
 													style: { backgroundColor: langColor },
@@ -1624,8 +1604,8 @@ function GitHubSection({ activeOverride }) {
 												rel: "noreferrer",
 												onPointerDown: (e) => e.stopPropagation(),
 												className: "inline-flex items-center gap-1 text-fg/80 hover:text-fg",
-												children: ["View Repository", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, {
-													size: 10,
+												children: ["View", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, {
+													size: 9,
 													"aria-hidden": "true"
 												})]
 											})]
@@ -1633,8 +1613,79 @@ function GitHubSection({ activeOverride }) {
 									]
 								}, repo.id);
 							})
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative z-20 my-2 flex flex-col items-center text-center lg:my-0",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.img, {
+								src: github_default,
+								alt: "GitHub",
+								width: 56,
+								height: 56,
+								initial: {
+									opacity: 0,
+									scale: .75
+								},
+								animate: active ? {
+									opacity: 1,
+									scale: 1
+								} : {
+									opacity: 0,
+									scale: .75
+								},
+								transition: {
+									duration: .55,
+									ease: [
+										.16,
+										1,
+										.3,
+										1
+									]
+								},
+								className: "mb-2 h-12 w-12 sm:mb-3 sm:h-14 sm:w-14"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HandwrittenHeading, {
+								text: "GitHub",
+								active,
+								accentColor: "#ffffff",
+								showUnderline: false,
+								gradientClassName: "bg-gradient-to-r from-[#ffffff] via-[#d4d4d8] to-[#71717a] bg-clip-text text-transparent"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+								initial: {
+									opacity: 0,
+									y: 12
+								},
+								animate: active ? {
+									opacity: 1,
+									y: 0
+								} : {
+									opacity: 0,
+									y: 12
+								},
+								transition: {
+									duration: .5,
+									delay: .55,
+									ease: [
+										.16,
+										1,
+										.3,
+										1
+									]
+								},
+								className: "mt-3 sm:mt-5",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MagneticButton, {
+									href: siteConfig.github.url,
+									external: true,
+									children: "View GitHub"
+								})
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid w-full grid-cols-2 items-start gap-2.5 sm:gap-4 lg:contents",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
 							drag: canDrag,
 							dragConstraints: stageRef,
 							dragElastic: .14,
@@ -1667,21 +1718,20 @@ function GitHubSection({ activeOverride }) {
 									1
 								]
 							},
-							style: { rotate: 3 },
-							className: `${cardBase$1} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} lg:pointer-events-auto lg:absolute lg:bottom-[10%] lg:left-6 lg:w-[255px]`,
+							style: { rotate: canDrag ? 3 : 2 },
+							className: `${cardBase$1} flex flex-col items-center overflow-hidden ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} lg:pointer-events-auto lg:absolute lg:bottom-[10%] lg:left-6 lg:w-[255px]`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "font-mono text-[10px] uppercase tracking-[0.14em] text-muted",
-								children: "Activity Grid (Sample)"
+								className: "font-mono text-[9px] uppercase tracking-[0.12em] text-muted sm:text-[10px]",
+								children: "Activity Grid"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-2.5 grid grid-flow-col grid-rows-7 gap-1",
+								className: "mt-2 grid grid-flow-col grid-rows-7 gap-0.5 sm:mt-2.5 sm:gap-1",
 								"aria-hidden": "true",
 								children: heatmapCells.map((opacity, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "h-2.5 w-2.5 rounded-[2px] bg-[#39d353] transition-transform duration-150 hover:scale-125",
+									className: "h-2 w-2 rounded-[2px] bg-[#39d353] transition-transform duration-150 hover:scale-125 sm:h-2.5 sm:w-2.5",
 									style: { opacity }
 								}, idx))
 							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
 							drag: canDrag,
 							dragConstraints: stageRef,
 							dragElastic: .14,
@@ -1714,39 +1764,39 @@ function GitHubSection({ activeOverride }) {
 									1
 								]
 							},
-							style: { rotate: -4 },
+							style: { rotate: canDrag ? -4 : -2 },
 							className: `${cardBase$1} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} lg:pointer-events-auto lg:absolute lg:bottom-[8%] lg:right-6 lg:w-[265px]`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted",
+								className: "flex items-center justify-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted sm:text-[10px]",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitCommitHorizontal, {
-									size: 13,
+									size: 12,
 									"aria-hidden": "true"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Recent Activity (Sample)" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Recent Activity" })]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-2.5 w-full space-y-2 font-mono text-[11px]",
+								className: "mt-2 w-full space-y-1.5 font-mono text-[10px] sm:mt-2.5 sm:space-y-2 sm:text-[11px]",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "rounded-lg border border-line/70 bg-bg/60 px-2.5 py-2",
+									className: "rounded-lg border border-line/70 bg-bg/60 px-2 py-1.5 sm:px-2.5 sm:py-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "truncate text-fg",
 										children: "feat: update skills particle grid"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-0.5 text-[10px] text-muted",
+										className: "mt-0.5 text-[9px] text-muted sm:text-[10px]",
 										children: "portfolio · recently"
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "rounded-lg border border-line/70 bg-bg/60 px-2.5 py-2",
+									className: "rounded-lg border border-line/70 bg-bg/60 px-2 py-1.5 sm:px-2.5 sm:py-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "truncate text-fg",
 										children: "style: refine scroll wave SVG"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-0.5 text-[10px] text-muted",
+										className: "mt-0.5 text-[9px] text-muted sm:text-[10px]",
 										children: "motion-lab · sample"
 									})]
 								})]
 							})]
-						})
-					]
-				})]
+						})]
+					})
+				]
 			})
 		})]
 	});
@@ -1897,7 +1947,7 @@ function InstagramSection({ activeOverride }) {
 			ref.current = node;
 			stageRef.current = node;
 		},
-		className: "relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-5 py-16 md:px-12 md:py-20 lg:h-[100dvh] lg:min-h-[600px] lg:py-8",
+		className: "relative flex h-[100dvh] w-full flex-col items-center justify-between overflow-hidden border-t border-line/60 bg-bg px-5 py-8 sm:py-12 md:px-12 lg:justify-center lg:py-8",
 		children: [
 			instagramPhotos.map((photo, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DraggableCard, {
 				photo,
@@ -1905,8 +1955,39 @@ function InstagramSection({ activeOverride }) {
 				active,
 				index
 			}, `${photo.src}-${photo.top ?? photo.bottom}`)),
+			first ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+				initial: {
+					opacity: 0,
+					y: 18
+				},
+				animate: active ? {
+					opacity: 1,
+					y: 0
+				} : {
+					opacity: 0,
+					y: 18
+				},
+				transition: {
+					duration: .6,
+					delay: .65,
+					ease: [
+						.16,
+						1,
+						.3,
+						1
+					]
+				},
+				className: "relative z-20 self-start lg:pointer-events-auto lg:absolute lg:bottom-8 lg:left-[4%]",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MusicPlayer, {
+					track: first,
+					activeId: activeTrack,
+					onActivate: setActiveTrack,
+					tilt: -5,
+					bounds: stageRef
+				})
+			}) : null,
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "relative z-20 mx-auto flex max-w-2xl flex-col items-center text-center",
+				className: "relative z-20 mx-auto my-4 flex max-w-2xl flex-col items-center text-center lg:my-0",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.img, {
 						src: instagram_default,
@@ -1933,7 +2014,7 @@ function InstagramSection({ activeOverride }) {
 								1
 							]
 						},
-						className: "mb-3 h-12 w-12 sm:h-14 sm:w-14"
+						className: "mb-2 h-12 w-12 sm:mb-3 sm:h-14 sm:w-14"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HandwrittenHeading, {
 						text: "Instagram",
@@ -1964,7 +2045,7 @@ function InstagramSection({ activeOverride }) {
 								1
 							]
 						},
-						className: "mt-5",
+						className: "mt-4 sm:mt-5",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MagneticButton, {
 							href: siteConfig.instagram.url,
 							external: true,
@@ -1973,7 +2054,7 @@ function InstagramSection({ activeOverride }) {
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+			second ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
 				initial: {
 					opacity: 0,
 					y: 18
@@ -1987,7 +2068,7 @@ function InstagramSection({ activeOverride }) {
 				},
 				transition: {
 					duration: .6,
-					delay: .7,
+					delay: .75,
 					ease: [
 						.16,
 						1,
@@ -1995,31 +2076,19 @@ function InstagramSection({ activeOverride }) {
 						1
 					]
 				},
-				className: "relative z-20 mt-10 flex w-full max-w-6xl flex-wrap items-center justify-center gap-5 lg:pointer-events-none lg:mt-0",
-				children: [first ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "lg:pointer-events-auto lg:absolute lg:bottom-8 lg:left-[12%]",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MusicPlayer, {
-						track: first,
-						activeId: activeTrack,
-						onActivate: setActiveTrack,
-						tilt: -5,
-						bounds: stageRef
-					})
-				}) : null, second ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "lg:pointer-events-auto lg:absolute lg:bottom-8 lg:right-[14%]",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MusicPlayer, {
-						track: second,
-						activeId: activeTrack,
-						onActivate: setActiveTrack,
-						tilt: 4,
-						bounds: stageRef
-					})
-				}) : null]
-			})
+				className: "relative z-20 self-end lg:pointer-events-auto lg:absolute lg:bottom-10 lg:right-[4%]",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MusicPlayer, {
+					track: second,
+					activeId: activeTrack,
+					onActivate: setActiveTrack,
+					tilt: 4,
+					bounds: stageRef
+				})
+			}) : null
 		]
 	});
 }
-var cardBase = "rounded-2xl border border-white/10 bg-[#0d1118]/88 p-4 text-center shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-colors duration-300 hover:border-[#0A66C2]/60";
+var cardBase = "rounded-2xl border border-white/10 bg-[#0d1118]/88 p-3.5 text-center shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-colors duration-300 hover:border-[#0A66C2]/60 sm:p-4";
 function LinkedInSection({ activeOverride }) {
 	const { ref, inView } = useInView({
 		once: true,
@@ -2037,7 +2106,7 @@ function LinkedInSection({ activeOverride }) {
 			ref.current = node;
 			stageRef.current = node;
 		},
-		className: "relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-5 py-16 md:px-10 md:py-20 lg:h-[100dvh] lg:min-h-[600px] lg:py-8",
+		className: "relative flex h-[100dvh] w-full items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-4 py-6 sm:px-6 sm:py-10 md:px-10 lg:py-8",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"aria-hidden": "true",
@@ -2050,81 +2119,13 @@ function LinkedInSection({ activeOverride }) {
 				index
 			}, `${photo.src}-${photo.top ?? photo.bottom}`)),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "relative z-10 mx-auto w-full max-w-6xl lg:h-full",
+				className: "relative z-10 mx-auto h-full w-full max-w-6xl",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative flex flex-col items-center justify-center lg:h-full",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "relative z-20 flex flex-col items-center text-center",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.img, {
-								src: linkedin_default,
-								alt: "LinkedIn",
-								width: 56,
-								height: 56,
-								initial: {
-									opacity: 0,
-									scale: .75
-								},
-								animate: active ? {
-									opacity: 1,
-									scale: 1
-								} : {
-									opacity: 0,
-									scale: .75
-								},
-								transition: {
-									duration: .55,
-									ease: [
-										.16,
-										1,
-										.3,
-										1
-									]
-								},
-								className: "mb-3 h-12 w-12 sm:h-14 sm:w-14"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HandwrittenHeading, {
-								text: "LinkedIn",
-								active,
-								accentColor: "#0A66C2",
-								showUnderline: false,
-								gradientClassName: "bg-gradient-to-r from-[#ffffff] via-[#60a5fa] to-[#0A66C2] bg-clip-text text-transparent"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
-								initial: {
-									opacity: 0,
-									y: 12
-								},
-								animate: active ? {
-									opacity: 1,
-									y: 0
-								} : {
-									opacity: 0,
-									y: 12
-								},
-								transition: {
-									duration: .5,
-									delay: .55,
-									ease: [
-										.16,
-										1,
-										.3,
-										1
-									]
-								},
-								className: "mt-5",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MagneticButton, {
-									href: siteConfig.linkedin.url,
-									external: true,
-									className: "!border-[#0A66C2] !bg-[#0A66C2] !text-white hover:!bg-transparent hover:!text-white",
-									children: "Connect"
-								})
-							})
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-12 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-0 lg:mt-0 lg:block",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
+					className: "flex h-full flex-col items-center justify-between py-2 lg:relative lg:justify-center lg:py-0",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid w-full grid-cols-2 items-start gap-2.5 sm:gap-4 lg:contents",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
 								drag: canDrag,
 								dragConstraints: stageRef,
 								dragElastic: .14,
@@ -2157,7 +2158,7 @@ function LinkedInSection({ activeOverride }) {
 										1
 									]
 								},
-								style: { rotate: -4 },
+								style: { rotate: canDrag ? -4 : -2 },
 								className: `${cardBase} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} lg:pointer-events-auto lg:absolute lg:left-2 lg:top-[14%] lg:w-[255px]`,
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
@@ -2166,20 +2167,20 @@ function LinkedInSection({ activeOverride }) {
 										width: 48,
 										height: 48,
 										draggable: false,
-										className: "h-12 w-12 rounded-full border-2 border-[#0A66C2]/60 object-cover"
+										className: "h-10 w-10 rounded-full border-2 border-[#0A66C2]/60 object-cover sm:h-12 sm:w-12"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "mt-2.5 min-w-0",
+										className: "mt-2 min-w-0 max-w-full sm:mt-2.5",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
 											className: "truncate font-display text-sm font-medium text-fg",
 											children: siteConfig.linkedin.name
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "truncate font-mono text-[10px] uppercase tracking-[0.12em] text-[#60a5fa]",
+											className: "truncate font-mono text-[10px] uppercase tracking-[0.1em] text-[#60a5fa]",
 											children: "Headline Placeholder"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-2 text-xs leading-relaxed text-muted",
+										className: "mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted sm:mt-2 sm:line-clamp-none",
 										children: "Editable professional headline & summary."
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
@@ -2187,12 +2188,11 @@ function LinkedInSection({ activeOverride }) {
 										target: "_blank",
 										rel: "noreferrer",
 										onPointerDown: (e) => e.stopPropagation(),
-										className: "mt-3 inline-flex items-center rounded-full border border-[#0A66C2]/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fg transition-colors hover:bg-[#0A66C2]",
+										className: "mt-2.5 inline-flex items-center rounded-full border border-[#0A66C2]/50 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-fg transition-colors hover:bg-[#0A66C2] sm:mt-3 sm:px-3 sm:py-1 sm:text-[10px]",
 										children: "Connect"
 									})
 								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
 								drag: canDrag,
 								dragConstraints: stageRef,
 								dragElastic: .14,
@@ -2225,22 +2225,22 @@ function LinkedInSection({ activeOverride }) {
 										1
 									]
 								},
-								style: { rotate: 4 },
+								style: { rotate: canDrag ? 4 : 2 },
 								className: `${cardBase} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} lg:pointer-events-auto lg:absolute lg:right-2 lg:top-[12%] lg:w-[265px]`,
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#0A66C2]/40 bg-[#0A66C2]/15 text-[#60a5fa]",
+										className: "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#0A66C2]/40 bg-[#0A66C2]/15 text-[#60a5fa] sm:h-9 sm:w-9",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BriefcaseBusiness, {
-											size: 16,
+											size: 15,
 											"aria-hidden": "true"
 										})
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#60a5fa]",
+										className: "mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#60a5fa] sm:mt-2.5",
 										children: "Experience"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
-										className: "mt-1 font-display text-sm font-medium text-fg",
+										className: "mt-0.5 font-display text-sm font-medium text-fg sm:mt-1",
 										children: "Internship Role"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -2248,16 +2248,88 @@ function LinkedInSection({ activeOverride }) {
 										children: "Company Name Placeholder"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted/80",
+										className: "mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted/80 sm:mt-2",
 										children: "Month Year — Month Year"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-2 text-xs leading-relaxed text-muted",
+										className: "mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted sm:mt-2 sm:line-clamp-none",
 										children: "Short editable description of role and work."
 									})
 								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative z-20 my-2 flex flex-col items-center text-center lg:my-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.img, {
+									src: linkedin_default,
+									alt: "LinkedIn",
+									width: 56,
+									height: 56,
+									initial: {
+										opacity: 0,
+										scale: .75
+									},
+									animate: active ? {
+										opacity: 1,
+										scale: 1
+									} : {
+										opacity: 0,
+										scale: .75
+									},
+									transition: {
+										duration: .55,
+										ease: [
+											.16,
+											1,
+											.3,
+											1
+										]
+									},
+									className: "mb-2 h-12 w-12 sm:mb-3 sm:h-14 sm:w-14"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HandwrittenHeading, {
+									text: "LinkedIn",
+									active,
+									accentColor: "#0A66C2",
+									showUnderline: false,
+									gradientClassName: "bg-gradient-to-r from-[#ffffff] via-[#60a5fa] to-[#0A66C2] bg-clip-text text-transparent"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+									initial: {
+										opacity: 0,
+										y: 12
+									},
+									animate: active ? {
+										opacity: 1,
+										y: 0
+									} : {
+										opacity: 0,
+										y: 12
+									},
+									transition: {
+										duration: .5,
+										delay: .55,
+										ease: [
+											.16,
+											1,
+											.3,
+											1
+										]
+									},
+									className: "mt-3 sm:mt-5",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MagneticButton, {
+										href: siteConfig.linkedin.url,
+										external: true,
+										className: "!border-[#0A66C2] !bg-[#0A66C2] !text-white hover:!bg-transparent hover:!text-white",
+										children: "Connect"
+									})
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid w-full grid-cols-2 items-start gap-2.5 sm:gap-4 lg:contents",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.article, {
 								drag: canDrag,
 								dragConstraints: stageRef,
 								dragElastic: .14,
@@ -2290,22 +2362,22 @@ function LinkedInSection({ activeOverride }) {
 										1
 									]
 								},
-								style: { rotate: 3 },
+								style: { rotate: canDrag ? 3 : 2 },
 								className: `${cardBase} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} lg:pointer-events-auto lg:absolute lg:bottom-[10%] lg:left-6 lg:w-[250px]`,
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#0A66C2]/40 bg-[#0A66C2]/15 text-[#60a5fa]",
+										className: "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#0A66C2]/40 bg-[#0A66C2]/15 text-[#60a5fa] sm:h-9 sm:w-9",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GraduationCap, {
-											size: 16,
+											size: 15,
 											"aria-hidden": "true"
 										})
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#60a5fa]",
+										className: "mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#60a5fa] sm:mt-2.5",
 										children: "Education"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
-										className: "mt-1 font-display text-sm font-medium text-fg",
+										className: "mt-0.5 font-display text-sm font-medium text-fg sm:mt-1",
 										children: "College Placeholder"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -2313,12 +2385,11 @@ function LinkedInSection({ activeOverride }) {
 										children: "Course or Degree"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted/80",
+										className: "mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted/80 sm:mt-2",
 										children: "Year — Year"
 									})
 								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.article, {
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.article, {
 								drag: canDrag,
 								dragConstraints: stageRef,
 								dragElastic: .14,
@@ -2351,17 +2422,17 @@ function LinkedInSection({ activeOverride }) {
 										1
 									]
 								},
-								style: { rotate: -5 },
-								className: `rounded-2xl border border-white/10 bg-[#0d1118]/88 p-2.5 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-colors duration-300 hover:border-[#0A66C2]/60 ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} lg:pointer-events-auto lg:absolute lg:bottom-[8%] lg:right-6 lg:w-[255px]`,
+								style: { rotate: canDrag ? -5 : -2 },
+								className: `rounded-2xl border border-white/10 bg-[#0d1118]/88 p-2 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-colors duration-300 hover:border-[#0A66C2]/60 sm:p-2.5 ${canDrag ? "cursor-grab active:cursor-grabbing" : ""} lg:pointer-events-auto lg:absolute lg:bottom-[8%] lg:right-6 lg:w-[255px]`,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 									src: "/images/scrap-paper.jpg",
 									alt: "Certificate",
 									draggable: false,
 									className: "h-auto w-full rounded-xl object-contain"
 								})
-							})
-						]
-					})]
+							})]
+						})
+					]
 				})
 			})
 		]
@@ -2370,16 +2441,8 @@ function LinkedInSection({ activeOverride }) {
 function ConnectStage() {
 	const stageRef = (0, import_react.useRef)(null);
 	const [activeScene, setActiveScene] = (0, import_react.useState)(0);
-	const [isDesktop, setIsDesktop] = (0, import_react.useState)(false);
 	const ready = useLenisReady();
 	const reduced = useReducedMotion();
-	(0, import_react.useEffect)(() => {
-		const mq = window.matchMedia("(min-width: 1024px)");
-		const update = () => setIsDesktop(mq.matches);
-		update();
-		mq.addEventListener("change", update);
-		return () => mq.removeEventListener("change", update);
-	}, []);
 	(0, import_react.useEffect)(() => {
 		const stage = stageRef.current;
 		if (!ready || reduced || !stage) return;
@@ -2391,85 +2454,80 @@ function ConnectStage() {
 			if (cancelled || !stageRef.current) return;
 			gsap.registerPlugin(ScrollTrigger);
 			const ctx = gsap.context(() => {
-				gsap.matchMedia().add("(min-width: 1024px)", () => {
-					const l0 = stage.querySelector("[data-connect-layer=\"0\"]");
-					const l1 = stage.querySelector("[data-connect-layer=\"1\"]");
-					const l2 = stage.querySelector("[data-connect-layer=\"2\"]");
-					if (!l0 || !l1 || !l2) return;
-					gsap.set(l0, {
-						opacity: 1,
-						scale: 1,
-						yPercent: 0,
-						pointerEvents: "auto",
-						zIndex: 3
-					});
-					gsap.set(l1, {
-						opacity: 0,
-						scale: .94,
-						yPercent: 10,
-						pointerEvents: "none",
-						zIndex: 2
-					});
-					gsap.set(l2, {
-						opacity: 0,
-						scale: .94,
-						yPercent: 10,
-						pointerEvents: "none",
-						zIndex: 1
-					});
-					const tl = gsap.timeline({ scrollTrigger: {
-						trigger: stage,
-						start: "top top",
-						end: "+=220%",
-						pin: true,
-						scrub: .65,
-						refreshPriority: -2,
-						invalidateOnRefresh: true,
-						onUpdate: (self) => {
-							const p = self.progress;
-							const next = p < .36 ? 0 : p < .8 ? 1 : 2;
-							setActiveScene((prev) => prev === next ? prev : next);
-							l0.style.pointerEvents = next === 0 ? "auto" : "none";
-							l1.style.pointerEvents = next === 1 ? "auto" : "none";
-							l2.style.pointerEvents = next === 2 ? "auto" : "none";
-							l0.style.zIndex = next === 0 ? "3" : "1";
-							l1.style.zIndex = next === 1 ? "3" : "1";
-							l2.style.zIndex = next === 2 ? "3" : "1";
-						}
-					} });
-					tl.to(l0, {
-						opacity: 0,
-						scale: .92,
-						yPercent: -6,
-						duration: .24,
-						ease: "power2.inOut"
-					}, .24);
-					tl.to(l1, {
-						opacity: 1,
-						scale: 1,
-						yPercent: 0,
-						duration: .24,
-						ease: "power2.out"
-					}, .26);
-					tl.to(l1, {
-						opacity: 0,
-						scale: .92,
-						yPercent: -6,
-						duration: .24,
-						ease: "power2.inOut"
-					}, .7);
-					tl.to(l2, {
-						opacity: 1,
-						scale: 1,
-						yPercent: 0,
-						duration: .24,
-						ease: "power2.out"
-					}, .72);
-					tl.to({}, { duration: .06 }, .94);
-					return () => {
-						tl.kill();
-					};
+				const l0 = stage.querySelector("[data-connect-layer=\"0\"]");
+				const l1 = stage.querySelector("[data-connect-layer=\"1\"]");
+				const l2 = stage.querySelector("[data-connect-layer=\"2\"]");
+				if (!l0 || !l1 || !l2) return;
+				gsap.set(l0, {
+					opacity: 1,
+					scale: 1,
+					yPercent: 0,
+					pointerEvents: "auto",
+					zIndex: 3
 				});
+				gsap.set(l1, {
+					opacity: 0,
+					scale: .94,
+					yPercent: 10,
+					pointerEvents: "none",
+					zIndex: 2
+				});
+				gsap.set(l2, {
+					opacity: 0,
+					scale: .94,
+					yPercent: 10,
+					pointerEvents: "none",
+					zIndex: 1
+				});
+				const tl = gsap.timeline({ scrollTrigger: {
+					trigger: stage,
+					start: "top top",
+					end: "+=220%",
+					pin: true,
+					scrub: .65,
+					refreshPriority: -2,
+					invalidateOnRefresh: true,
+					onUpdate: (self) => {
+						const p = self.progress;
+						const next = p < .36 ? 0 : p < .8 ? 1 : 2;
+						setActiveScene((prev) => prev === next ? prev : next);
+						l0.style.pointerEvents = next === 0 ? "auto" : "none";
+						l1.style.pointerEvents = next === 1 ? "auto" : "none";
+						l2.style.pointerEvents = next === 2 ? "auto" : "none";
+						l0.style.zIndex = next === 0 ? "3" : "1";
+						l1.style.zIndex = next === 1 ? "3" : "1";
+						l2.style.zIndex = next === 2 ? "3" : "1";
+					}
+				} });
+				tl.to(l0, {
+					opacity: 0,
+					scale: .92,
+					yPercent: -6,
+					duration: .24,
+					ease: "power2.inOut"
+				}, .24);
+				tl.to(l1, {
+					opacity: 1,
+					scale: 1,
+					yPercent: 0,
+					duration: .24,
+					ease: "power2.out"
+				}, .26);
+				tl.to(l1, {
+					opacity: 0,
+					scale: .92,
+					yPercent: -6,
+					duration: .24,
+					ease: "power2.inOut"
+				}, .7);
+				tl.to(l2, {
+					opacity: 1,
+					scale: 1,
+					yPercent: 0,
+					duration: .24,
+					ease: "power2.out"
+				}, .72);
+				tl.to({}, { duration: .06 }, .94);
 			}, stage);
 			ScrollTrigger.sort();
 			ScrollTrigger.refresh();
@@ -2489,22 +2547,22 @@ function ConnectStage() {
 	}, [ready, reduced]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		ref: stageRef,
-		className: "relative lg:h-[100dvh] lg:overflow-hidden",
+		className: `relative ${reduced ? "" : "h-[100dvh] overflow-hidden"}`,
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-connect-layer": "0",
-				className: "relative lg:absolute lg:inset-0",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InstagramSection, { activeOverride: isDesktop && !reduced ? activeScene === 0 : void 0 })
+				className: reduced ? "relative" : "absolute inset-0",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InstagramSection, { activeOverride: !reduced ? activeScene === 0 : void 0 })
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-connect-layer": "1",
-				className: "relative lg:absolute lg:inset-0",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LinkedInSection, { activeOverride: isDesktop && !reduced ? activeScene === 1 : void 0 })
+				className: reduced ? "relative" : "absolute inset-0",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LinkedInSection, { activeOverride: !reduced ? activeScene === 1 : void 0 })
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-connect-layer": "2",
-				className: "relative lg:absolute lg:inset-0",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitHubSection, { activeOverride: isDesktop && !reduced ? activeScene === 2 : void 0 })
+				className: reduced ? "relative" : "absolute inset-0",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitHubSection, { activeOverride: !reduced ? activeScene === 2 : void 0 })
 			})
 		]
 	});

@@ -13,26 +13,26 @@ export type CertificateItem = {
 export const certificates: CertificateItem[] = [
   {
     id: "cert-01",
-    name: "Certificate Name 01 (Placeholder)",
-    image: "/images/scrap-paper.jpg",
+    name: "Generative AI and LLMs: Architecture and DataPreparation",
+    image: "/images/certificates/co.jpg",
     alt: "Certificate 01 placeholder preview",
   },
   {
     id: "cert-02",
-    name: "Certificate Name 02 (Placeholder)",
-    image: "/images/project-02.jpg",
+    name: "SAP",
+    image: "/images/certificates/sap.jpg",
     alt: "Certificate 02 placeholder preview",
   },
   {
     id: "cert-03",
-    name: "Certificate Name 03 (Placeholder)",
-    image: "/images/project-03.jpg",
+    name: "Java",
+    image: "/images/certificates/java.jpg",
     alt: "Certificate 03 placeholder preview",
   },
   {
     id: "cert-04",
-    name: "Certificate Name 04 (Placeholder)",
-    image: "/images/project-04.jpg",
+    name: "Python",
+    image: "/images/certificates/python.jpg",
     alt: "Certificate 04 placeholder preview",
   },
 ];

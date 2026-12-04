@@ -23,9 +23,9 @@ export function InstagramSection({ activeOverride }: { activeOverride?: boolean 
         ref.current = node;
         stageRef.current = node;
       }}
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-5 py-16 md:px-12 md:py-20 lg:h-[100dvh] lg:min-h-[600px] lg:py-8"
+      className="relative flex h-[100dvh] w-full flex-col items-center justify-between overflow-hidden border-t border-line/60 bg-bg px-5 py-8 sm:py-12 md:px-12 lg:justify-center lg:py-8"
     >
-      {/* 7 Pinned Draggable Scrapbook Photos */}
+      {/* Pinned Draggable Scrapbook Photos */}
       {instagramPhotos.map((photo, index) => (
         <DraggableCard
           key={`${photo.src}-${photo.top ?? photo.bottom}`}
@@ -36,8 +36,26 @@ export function InstagramSection({ activeOverride }: { activeOverride?: boolean 
         />
       ))}
 
+      {/* First Music Player: top-left on mobile, bottom-left on lg+ */}
+      {first ? (
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.6, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-20 self-start lg:pointer-events-auto lg:absolute lg:bottom-8 lg:left-[4%]"
+        >
+          <MusicPlayer
+            track={first}
+            activeId={activeTrack}
+            onActivate={setActiveTrack}
+            tilt={-5}
+            bounds={stageRef}
+          />
+        </motion.div>
+      ) : null}
+
       {/* Central Instagram Logo + Warm Gradient Handwritten Heading + Follow Me */}
-      <div className="relative z-20 mx-auto flex max-w-2xl flex-col items-center text-center">
+      <div className="relative z-20 mx-auto my-4 flex max-w-2xl flex-col items-center text-center lg:my-0">
         <motion.img
           src={instagramLogo}
           alt="Instagram"
@@ -46,7 +64,7 @@ export function InstagramSection({ activeOverride }: { activeOverride?: boolean 
           initial={{ opacity: 0, scale: 0.75 }}
           animate={active ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.75 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-3 h-12 w-12 sm:h-14 sm:w-14"
+          className="mb-2 h-12 w-12 sm:mb-3 sm:h-14 sm:w-14"
         />
         <HandwrittenHeading
           text="Instagram"
@@ -59,7 +77,7 @@ export function InstagramSection({ activeOverride }: { activeOverride?: boolean 
           initial={{ opacity: 0, y: 12 }}
           animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 0.5, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-5"
+          className="mt-4 sm:mt-5"
         >
           <MagneticButton href={siteConfig.instagram.url} external>
             Follow Me
@@ -67,36 +85,23 @@ export function InstagramSection({ activeOverride }: { activeOverride?: boolean 
         </motion.div>
       </div>
 
-      {/* Two Compact Draggable Music Players (Bottom-Left & Bottom-Right on lg+, clear of centre) */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-        transition={{ duration: 0.6, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-20 mt-10 flex w-full max-w-6xl flex-wrap items-center justify-center gap-5 lg:pointer-events-none lg:mt-0"
-      >
-        {first ? (
-          <div className="lg:pointer-events-auto lg:absolute lg:bottom-8 lg:left-[12%]">
-            <MusicPlayer
-              track={first}
-              activeId={activeTrack}
-              onActivate={setActiveTrack}
-              tilt={-5}
-              bounds={stageRef}
-            />
-          </div>
-        ) : null}
-        {second ? (
-          <div className="lg:pointer-events-auto lg:absolute lg:bottom-8 lg:right-[14%]">
-            <MusicPlayer
-              track={second}
-              activeId={activeTrack}
-              onActivate={setActiveTrack}
-              tilt={4}
-              bounds={stageRef}
-            />
-          </div>
-        ) : null}
-      </motion.div>
+      {/* Second Music Player: bottom-right on mobile, mid-right / bottom-right on lg+ */}
+      {second ? (
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.6, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-20 self-end lg:pointer-events-auto lg:absolute lg:bottom-10 lg:right-[4%]"
+        >
+          <MusicPlayer
+            track={second}
+            activeId={activeTrack}
+            onActivate={setActiveTrack}
+            tilt={4}
+            bounds={stageRef}
+          />
+        </motion.div>
+      ) : null}
     </section>
   );
 }
