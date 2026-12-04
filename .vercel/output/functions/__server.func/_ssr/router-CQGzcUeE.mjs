@@ -2,7 +2,7 @@ import { i as __toESM } from "../_runtime.mjs";
 import { C as require_jsx_runtime, S as useRouter, Y as require_react, _ as lazyRouteComponent, b as Link, d as Scripts, f as HeadContent, g as Outlet, h as createRouter, p as useRouterState, v as createFileRoute, x as useNavigate, y as createRootRoute } from "../_libs/@tanstack/react-router+[...].mjs";
 import { c as Menu, d as House, h as FileText, l as Layers, m as FolderKanban, n as UserRound, r as TriangleAlert, t as X, x as AtSign } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-BZuptdpz.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-CQGzcUeE.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -513,7 +513,7 @@ function Navbar() {
 		let unsubscribe = () => {};
 		let cancelled = false;
 		(async () => {
-			const { getLenis } = await import("./useLenis-D_SJMHPM.mjs");
+			const { getLenis } = await import("./useLenis-BMOUDnPc.mjs");
 			const { ScrollTrigger } = await import("../_libs/gsap.mjs").then((n) => n.n);
 			const { default: gsap } = await import("../_libs/gsap.mjs").then((n) => n.i);
 			if (cancelled) return;
@@ -695,7 +695,7 @@ function ScrollLine() {
 		if (!ready || !bar[0]) return;
 		const node = bar[0];
 		let unsubscribe = () => {};
-		import("./useLenis-D_SJMHPM.mjs").then(({ getLenis }) => {
+		import("./useLenis-BMOUDnPc.mjs").then(({ getLenis }) => {
 			const lenis = getLenis();
 			if (!lenis) return;
 			const onScroll = () => {
@@ -768,7 +768,7 @@ function App() {
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
 	] });
 }
-var styles_default = "/assets/styles-DzybEnge.css";
+var styles_default = "/assets/styles-SHgzta7S.css";
 var Route$2 = createRootRoute({
 	head: () => ({
 		meta: [
@@ -830,9 +830,9 @@ var Route$2 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter$1 = () => import("./routes-C8mf9jtX.mjs");
+var $$splitComponentImporter$1 = () => import("./routes-Cw_xxp0K.mjs");
 var Route$1 = createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter$1, "component") });
-var $$splitComponentImporter = () => import("../_slug-FmrbeU4j.mjs");
+var $$splitComponentImporter = () => import("../_slug-B-SHw5wE.mjs");
 var Route = createFileRoute("/projects/$slug")({ component: lazyRouteComponent($$splitComponentImporter, "component") });
 var rootRouteChildren = {
 	IndexRoute: Route$1.update({

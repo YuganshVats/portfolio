@@ -101,16 +101,28 @@ export function Certificates() {
                       setExpandedId((prev) => (prev === cert.id ? null : cert.id));
                     }
                   }}
-                  className="group flex w-full items-center justify-between gap-4 py-6 text-left outline-none transition-colors duration-300 sm:py-7"
+                  className={`group flex w-full items-center justify-between gap-4 rounded-xl px-3 py-6 text-left outline-none transition-all duration-300 sm:px-4 sm:py-7 ${
+                    isHovered || isExpanded ? "bg-white/[0.04]" : "hover:bg-white/[0.03]"
+                  }`}
                 >
-                  <span
-                    className={`font-display text-xl tracking-tight transition-all duration-300 sm:text-2xl md:text-[1.7rem] ${
-                      isHovered || isExpanded
-                        ? "translate-x-2 text-fg"
-                        : "text-fg/80 group-hover:translate-x-2 group-hover:text-fg"
-                    }`}
-                  >
-                    {cert.name}
+                  <span className="flex items-center gap-3.5">
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 w-2 shrink-0 rounded-full bg-fg transition-all duration-300 ${
+                        isHovered || isExpanded ? "scale-100 opacity-100" : "scale-0 opacity-0"
+                      }`}
+                    />
+                    <span
+                      className={`font-display text-xl tracking-tight transition-all duration-300 sm:text-2xl md:text-[1.7rem] ${
+                        isHovered || isExpanded
+                          ? "translate-x-1 font-medium text-fg"
+                          : hovered
+                            ? "text-fg/40"
+                            : "text-fg/80 group-hover:translate-x-1 group-hover:text-fg"
+                      }`}
+                    >
+                      {cert.name}
+                    </span>
                   </span>
 
                   <span className="inline-flex shrink-0 items-center text-muted transition-colors duration-300 group-hover:text-fg lg:hidden">

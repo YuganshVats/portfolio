@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { C as require_jsx_runtime, Y as require_react } from "../_libs/@tanstack/react-router+[...].mjs";
 import { S as ArrowUp, _ as Copy, y as Check } from "../_libs/lucide-react.mjs";
-import { o as scrollToSection, r as siteConfig, s as scrollToTarget } from "./router-BZuptdpz.mjs";
+import { o as scrollToSection, r as siteConfig, s as scrollToTarget } from "./router-CQGzcUeE.mjs";
 import { t as motion } from "../_libs/motion.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/projects-viKtT3VY.js
+//#region node_modules/.nitro/vite/services/ssr/assets/projects-1WCujdNs.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function useInView(options) {

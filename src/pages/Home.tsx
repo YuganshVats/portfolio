@@ -119,10 +119,10 @@ export function Home() {
         </AboutToSkillsWave>
         <Certificates />
         <section id="connect" className="border-t border-line">
-          <div className="px-5 pb-4 pt-20 md:px-10 md:pt-28">
+          <div className="px-5 pb-12 pt-20 md:px-10 md:pb-16 md:pt-28">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">05 / Connect</p>
-            <h2 className="mt-3 font-display text-section font-medium leading-[0.9] tracking-[-0.045em]">
-              LET'S CONNECT
+            <h2 className="mt-4 font-script text-[clamp(3.6rem,9.5vw,8.5rem)] font-normal leading-[0.95] tracking-normal text-fg">
+              Let's Connect
             </h2>
           </div>
           <ConnectStage />
