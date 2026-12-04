@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { filterSkills, skillFilters, type Skill, type SkillGroup } from "@/data/skills";
 import { SkillCard } from "@/components/SkillCard";
@@ -36,6 +36,7 @@ export function Skills() {
   const dust = useRef<ParticleHandle>(null);
   const token = useRef(0);
   const skipEnter = useRef(true);
+  const prevHeightRef = useRef<number | null>(null);
 
   const visible = useMemo(() => filterSkills(filter), [filter]);
 
@@ -50,8 +51,8 @@ export function Skills() {
     return {
       topRow: topFilled,
       bottomRow: bottomFilled,
-      topDuration: `${Math.max(26, topFilled.length * 3.4)}s`,
-      bottomDuration: `${Math.max(26, bottomFilled.length * 3.4)}s`,
+      topDuration: `${Math.max(36, topFilled.length * 4.4)}s`,
+      bottomDuration: `${Math.max(36, bottomFilled.length * 4.4)}s`,
     };
   }, []);
 
@@ -69,40 +70,63 @@ export function Skills() {
     return () => window.removeEventListener("resize", updatePill);
   }, [filter]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (skipEnter.current) {
       skipEnter.current = false;
       return;
     }
     const my = token.current;
+    const wrap = marqueeWrapRef.current;
     setPaused(false);
 
-    const frame = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        if (my !== token.current || !marqueeWrapRef.current) return;
-        const cards = getVisibleCards(marqueeWrapRef.current);
+    if (!wrap) return;
 
-        if (!reduced && cards.length > 0) {
-          cards.slice(0, 14).forEach((card) => {
-            dust.current?.burstIn(card, card.dataset.color || "#ffffff");
-          });
-          gsap.fromTo(
-            cards,
-            { opacity: 0, scale: 0.86 },
-            {
-              opacity: 1,
-              scale: 1,
-              duration: 0.5,
-              stagger: 0.025,
-              delay: 0.1,
-              ease: "power4.out",
-              clearProps: "transform",
-            },
-          );
-        }
+    const cards = getVisibleCards(wrap);
+    const nextHeight = wrap.scrollHeight;
+    const prevHeight = prevHeightRef.current;
+    prevHeightRef.current = null;
+
+    if (reduced) {
+      gsap.set(wrap, { clearProps: "height" });
+      if (cards.length > 0) {
+        gsap.set(cards, { opacity: 1, scale: 1, y: 0, filter: "none" });
+      }
+      return;
+    }
+
+    if (prevHeight !== null && Math.abs(prevHeight - nextHeight) > 2) {
+      gsap.fromTo(
+        wrap,
+        { height: prevHeight },
+        {
+          height: nextHeight,
+          duration: 0.48,
+          ease: "power3.out",
+          clearProps: "height",
+        },
+      );
+    }
+
+    if (cards.length > 0) {
+      gsap.set(cards, { opacity: 0, scale: 0.86, y: 18, filter: "blur(6px)" });
+      cards.slice(0, 14).forEach((card) => {
+        dust.current?.burstIn(card, card.dataset.color || "#ffffff");
       });
-    });
-    return () => window.cancelAnimationFrame(frame);
+      gsap.to(cards, {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        filter: "blur(0px)",
+        duration: 0.64,
+        stagger: { amount: 0.24, from: "start" },
+        delay: 0.08,
+        ease: "power4.out",
+        clearProps: "transform,filter,opacity",
+        onComplete: () => {
+          if (my !== token.current) return;
+        },
+      });
+    }
   }, [filter, reduced]);
 
   const select = (next: Filter) => {
@@ -110,14 +134,16 @@ export function Skills() {
     const my = ++token.current;
     const wrap = marqueeWrapRef.current;
     gsap.killTweensOf("[data-skill-card]");
-    dust.current?.clear();
+    if (wrap) gsap.killTweensOf(wrap);
 
     if (!wrap || reduced) {
       setFilter(next);
       return;
     }
 
-    // Stop marquee immediately when transitioning out of "All"
+    prevHeightRef.current = wrap.offsetHeight;
+
+    // Pause marquee cleanly while cards dissolve
     if (filter === "All") {
       setPaused(true);
     }
@@ -128,17 +154,18 @@ export function Skills() {
       return;
     }
 
-    gsap.set(cards, { opacity: 1, scale: 1 });
     cards.slice(0, 16).forEach((card) => {
       dust.current?.burstOut(card, card.dataset.color || "#ffffff");
     });
 
     const tween = gsap.to(cards, {
       opacity: 0,
-      scale: 0.82,
-      duration: 0.34,
-      stagger: 0.015,
-      ease: "power2.out",
+      scale: 0.85,
+      y: -10,
+      filter: "blur(6px)",
+      duration: 0.36,
+      stagger: { amount: 0.14, from: "center" },
+      ease: "power2.inOut",
     });
 
     void tween.then(() => {

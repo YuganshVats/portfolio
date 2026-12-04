@@ -23,7 +23,7 @@ export function InstagramSection({ activeOverride }: { activeOverride?: boolean 
         ref.current = node;
         stageRef.current = node;
       }}
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-5 py-24 md:px-12 md:py-28"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-5 py-16 md:px-12 md:py-20 lg:h-[100dvh] lg:min-h-[600px] lg:py-8"
     >
       {/* 7 Pinned Draggable Scrapbook Photos */}
       {instagramPhotos.map((photo, index) => (

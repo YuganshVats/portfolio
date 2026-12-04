@@ -50,7 +50,7 @@ const SAMPLE_REPOS: Repo[] = [
 ];
 
 const cardBase =
-  "rounded-2xl border border-white/10 bg-[#0b0d11]/90 p-4 text-left shadow-[0_18px_45px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-colors duration-300 hover:border-white/30";
+  "rounded-2xl border border-white/10 bg-[#0b0d11]/90 p-4 text-center shadow-[0_18px_45px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-colors duration-300 hover:border-white/30";
 
 export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) {
   const { ref, inView } = useInView<HTMLElement>({ once: true, threshold: 0.16 });
@@ -95,7 +95,7 @@ export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) 
         ref.current = node;
         stageRef.current = node;
       }}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-5 py-24 md:px-10 md:py-28"
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden border-t border-line/60 bg-bg px-5 py-16 md:px-10 md:py-20 lg:h-[100dvh] lg:min-h-[600px] lg:py-8"
     >
       {/* Bigger Draggable Photos (Rectangular + Circle) */}
       {githubPhotos.map((photo, index) => (
@@ -108,8 +108,8 @@ export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) 
         />
       ))}
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl">
-        <div className="relative flex flex-col items-center justify-center lg:min-h-[680px]">
+      <div className="relative z-10 mx-auto w-full max-w-6xl lg:h-full">
+        <div className="relative flex flex-col items-center justify-center lg:h-full">
           {/* Central GitHub Logo + Bigger Handwritten Heading + View GitHub CTA */}
           <div className="relative z-20 flex flex-col items-center text-center">
             <motion.img
@@ -143,7 +143,7 @@ export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) 
 
           {/* Randomly Tilted & Scattered Draggable Developer Cards */}
           <div className="mt-12 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-0 lg:mt-0 lg:block">
-            {/* 1. GitHub Profile Card (Mid-Left, tilted -4deg) */}
+            {/* 1. GitHub Profile Card (Top-Left, tilted -4deg) */}
             <motion.article
               drag={canDrag}
               dragConstraints={stageRef}
@@ -154,25 +154,23 @@ export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) 
               animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -24, y: 16 }}
               transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
               style={{ rotate: -4 }}
-              className={`${cardBase} ${
+              className={`${cardBase} flex flex-col items-center ${
                 canDrag ? "cursor-grab active:cursor-grabbing" : ""
-              } lg:pointer-events-auto lg:absolute lg:left-3 lg:top-[30%] lg:w-[270px]`}
+              } lg:pointer-events-auto lg:absolute lg:left-2 lg:top-[14%] lg:w-[255px]`}
             >
-              <div className="flex items-center gap-3">
-                <img
-                  src={siteConfig.profileImage}
-                  alt={siteConfig.github.username}
-                  width={44}
-                  height={44}
-                  draggable={false}
-                  className="h-11 w-11 rounded-full border border-white/25 object-cover"
-                />
-                <div className="min-w-0">
-                  <h4 className="truncate font-display text-sm font-medium text-fg">{siteConfig.name}</h4>
-                  <p className="truncate font-mono text-[11px] text-muted">@{siteConfig.github.username}</p>
-                </div>
+              <img
+                src={siteConfig.profileImage}
+                alt={siteConfig.github.username}
+                width={44}
+                height={44}
+                draggable={false}
+                className="h-11 w-11 rounded-full border border-white/25 object-cover"
+              />
+              <div className="mt-2.5 min-w-0">
+                <h4 className="truncate font-display text-sm font-medium text-fg">{siteConfig.name}</h4>
+                <p className="truncate font-mono text-[11px] text-muted">@{siteConfig.github.username}</p>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-muted">
+              <p className="mt-2 text-xs leading-relaxed text-muted">
                 Editable developer profile summary.
               </p>
               <a
@@ -187,8 +185,8 @@ export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) 
               </a>
             </motion.article>
 
-            {/* 2. Floating Repository Cards (Mid-Right, tilted 3deg) */}
-            <div className="flex flex-col gap-3 lg:pointer-events-auto lg:absolute lg:right-3 lg:top-[28%] lg:w-[290px]">
+            {/* 2. Floating Repository Cards (Top-Right, tilted 3deg) */}
+            <div className="flex flex-col gap-3 lg:pointer-events-auto lg:absolute lg:right-2 lg:top-[8%] lg:w-[275px]">
               {repos.map((repo, idx) => {
                 const langColor = (repo.language && LANG_COLORS[repo.language]) || "#a1a1aa";
                 return (
@@ -203,9 +201,9 @@ export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) 
                     animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: 24, y: 14 }}
                     transition={{ duration: 0.6, delay: 0.35 + idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
                     style={{ rotate: idx === 0 ? 3 : -2 }}
-                    className={`${cardBase} ${canDrag ? "cursor-grab active:cursor-grabbing" : ""}`}
+                    className={`${cardBase} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""}`}
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-center gap-2">
                       <span className="truncate font-mono text-xs font-medium text-fg">{repo.name}</span>
                       {!repo.isPlaceholder ? (
                         <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-muted">
@@ -217,7 +215,7 @@ export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) 
                     <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-muted">
                       {repo.description || "Repository on GitHub."}
                     </p>
-                    <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] text-muted">
+                    <div className="mt-2.5 flex items-center justify-center gap-4 font-mono text-[10px] text-muted">
                       <span className="inline-flex items-center gap-1.5">
                         <span
                           className="h-2 w-2 rounded-full"
@@ -253,9 +251,9 @@ export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) 
               animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -20, y: 24 }}
               transition={{ duration: 0.65, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
               style={{ rotate: 3 }}
-              className={`${cardBase} ${
+              className={`${cardBase} flex flex-col items-center ${
                 canDrag ? "cursor-grab active:cursor-grabbing" : ""
-              } lg:pointer-events-auto lg:absolute lg:bottom-5 lg:left-8 lg:w-[270px]`}
+              } lg:pointer-events-auto lg:absolute lg:bottom-[10%] lg:left-6 lg:w-[255px]`}
             >
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                 Activity Grid (Sample)
@@ -282,15 +280,15 @@ export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) 
               animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: 20, y: 24 }}
               transition={{ duration: 0.65, delay: 0.68, ease: [0.16, 1, 0.3, 1] }}
               style={{ rotate: -4 }}
-              className={`${cardBase} ${
+              className={`${cardBase} flex flex-col items-center ${
                 canDrag ? "cursor-grab active:cursor-grabbing" : ""
-              } lg:pointer-events-auto lg:absolute lg:bottom-6 lg:right-28 lg:w-[270px]`}
+              } lg:pointer-events-auto lg:absolute lg:bottom-[8%] lg:right-6 lg:w-[265px]`}
             >
-              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <div className="flex items-center justify-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                 <GitCommitHorizontal size={13} aria-hidden="true" />
                 <span>Recent Activity (Sample)</span>
               </div>
-              <div className="mt-2.5 space-y-2 font-mono text-[11px]">
+              <div className="mt-2.5 w-full space-y-2 font-mono text-[11px]">
                 <div className="rounded-lg border border-line/70 bg-bg/60 px-2.5 py-2">
                   <p className="truncate text-fg">feat: update skills particle grid</p>
                   <p className="mt-0.5 text-[10px] text-muted">portfolio · recently</p>

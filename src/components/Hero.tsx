@@ -2,7 +2,6 @@ import { ArrowDownRight } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { getFeaturedProjects } from "@/data/projects";
 import { HeroInlineImage } from "@/components/HeroInlineImage";
-import { MagneticButton } from "@/components/MagneticButton";
 
 const slotSizes = [
   "mx-[0.12em] h-[62px] w-[92px] sm:h-[88px] sm:w-[132px] md:h-[108px] md:w-[164px]",
@@ -24,19 +23,9 @@ export function Hero({ heroRef, copyRef, setHeroSlot, setImage }: Props) {
     <section
       id="hero"
       ref={heroRef}
-      className="relative flex min-h-[100svh] flex-col justify-center px-5 pb-16 pt-28 md:h-[100dvh] md:min-h-0 md:px-10 md:pb-10 md:pt-24"
+      className="relative flex min-h-[100svh] flex-col justify-center px-5 pb-12 pt-24 md:h-[100dvh] md:min-h-0 md:px-10 md:pb-10 md:pt-20"
     >
       <div ref={copyRef} className="relative">
-        <div className="mb-6 flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-            01 — Portfolio
-          </span>
-          <span className="rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-            {siteConfig.location}
-          </span>
-          <span className="font-script text-2xl text-fg/80">hello</span>
-        </div>
-
         <h1 className="max-w-[78rem] font-display text-display font-medium leading-[0.9] tracking-[-0.045em] text-fg">
           <span className="block">
             Hi, I'm{" "}
@@ -105,17 +94,7 @@ export function Hero({ heroRef, copyRef, setHeroSlot, setImage }: Props) {
           </span>
         </h1>
 
-        <div className="mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-md text-sm leading-relaxed text-muted md:text-[15px]">{siteConfig.bio}</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <MagneticButton href="#projects">Explore My Work</MagneticButton>
-            <MagneticButton href="#connect" variant="outline">
-              Let's Connect
-            </MagneticButton>
-          </div>
-        </div>
-
-        <div className="mt-10 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+        <div className="mt-10 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted md:mt-12">
           <ArrowDownRight className="arrow-bob" size={16} aria-hidden="true" />
           Scroll to see the work move
         </div>

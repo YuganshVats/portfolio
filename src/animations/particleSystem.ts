@@ -1,6 +1,11 @@
 export type Particle = {
+  mode: "out" | "in";
   x: number;
   y: number;
+  sx: number;
+  sy: number;
+  tx: number;
+  ty: number;
   vx: number;
   vy: number;
   life: number;
@@ -29,11 +34,11 @@ export class Dust {
   }
 
   private cap() {
-    return window.matchMedia("(max-width: 767px)").matches ? 240 : 600;
+    return window.matchMedia("(max-width: 767px)").matches ? 280 : 720;
   }
 
   private perCard() {
-    return window.matchMedia("(max-width: 767px)").matches ? 16 : 40;
+    return window.matchMedia("(max-width: 767px)").matches ? 18 : 42;
   }
 
   private origin() {
@@ -51,16 +56,22 @@ export class Dust {
     for (let i = 0; i < count; i += 1) {
       const x = rect.left - host.left + Math.random() * rect.width;
       const y = rect.top - host.top + Math.random() * rect.height;
-      const angle = Math.atan2(y - cy, x - cx) + (Math.random() - 0.5) * 0.8;
-      const speed = 40 + Math.random() * 140;
+      const angle = Math.atan2(y - cy, x - cx) + (Math.random() - 0.5) * 0.7;
+      const speed = 32 + Math.random() * 115;
+      const max = 0.85 + Math.random() * 0.3;
       this.particles.push({
+        mode: "out",
         x,
         y,
+        sx: x,
+        sy: y,
+        tx: x,
+        ty: y,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 20,
-        life: 0.75 + Math.random() * 0.15,
-        max: 0.85,
-        size: 1.2 + Math.random() * 2.2,
+        vy: Math.sin(angle) * speed - 18,
+        life: max,
+        max,
+        size: 1.1 + Math.random() * 1.9,
         color,
       });
     }
@@ -76,18 +87,23 @@ export class Dust {
       const tx = rect.left - host.left + Math.random() * rect.width;
       const ty = rect.top - host.top + Math.random() * rect.height;
       const angle = Math.random() * Math.PI * 2;
-      const dist = 70 + Math.random() * 150;
+      const dist = 55 + Math.random() * 125;
       const x = tx + Math.cos(angle) * dist;
       const y = ty + Math.sin(angle) * dist;
-      const max = 0.7 + Math.random() * 0.15;
+      const max = 0.76 + Math.random() * 0.24;
       this.particles.push({
+        mode: "in",
         x,
         y,
-        vx: (tx - x) / max,
-        vy: (ty - y) / max,
+        sx: x,
+        sy: y,
+        tx,
+        ty,
+        vx: 0,
+        vy: 0,
         life: max,
         max,
-        size: 1.2 + Math.random() * 2,
+        size: 1.1 + Math.random() * 1.8,
         color,
       });
     }
@@ -124,14 +140,29 @@ export class Dust {
     for (const particle of this.particles) {
       particle.life -= dt;
       if (particle.life <= 0) continue;
-      particle.vy += 28 * dt;
-      particle.vx += Math.sin(particle.y * 0.02 + particle.x * 0.01) * 8 * dt;
-      particle.x += particle.vx * dt;
-      particle.y += particle.vy * dt;
-      const alpha = Math.max(0, particle.life / particle.max);
-      ctx.globalAlpha = alpha;
+      let alpha = 0;
+      if (particle.mode === "in") {
+        const t = 1 - particle.life / particle.max;
+        const eased = 1 - Math.pow(1 - t, 3);
+        particle.x = particle.sx + (particle.tx - particle.sx) * eased;
+        particle.y = particle.sy + (particle.ty - particle.sy) * eased;
+        alpha = Math.sin(t * Math.PI) * 0.9;
+      } else {
+        const drag = Math.max(0, 1 - 1.65 * dt);
+        particle.vx *= drag;
+        particle.vy *= drag;
+        particle.vy -= 14 * dt;
+        particle.vx += Math.sin(particle.y * 0.025 + particle.x * 0.015) * 10 * dt;
+        particle.x += particle.vx * dt;
+        particle.y += particle.vy * dt;
+        const ratio = Math.max(0, particle.life / particle.max);
+        alpha = ratio * ratio * 0.9;
+      }
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
       ctx.fillStyle = particle.color;
-      ctx.fillRect(particle.x, particle.y, particle.size, particle.size);
+      ctx.beginPath();
+      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+      ctx.fill();
       next.push(particle);
     }
     ctx.globalAlpha = 1;

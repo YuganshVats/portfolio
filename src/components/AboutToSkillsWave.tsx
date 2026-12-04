@@ -231,23 +231,23 @@ export function AboutToSkillsWave({ children }: { children: ReactNode }) {
         const timeline = gsap.timeline({
           scrollTrigger: {
             trigger: tlEl,
-            start: "top 80%",
-            endTrigger: slotEl,
-            end: "center 45%",
-            scrub: 0.5,
+            start: "top 70%",
+            endTrigger: skillsMarquee ?? slotEl,
+            end: skillsMarquee ? "top 55%" : "bottom 25%",
+            scrub: 1.35,
             refreshPriority: -1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               if (!dot) return;
               const p = self.progress;
-              if (p > 0.01 && p <= 0.65) {
-                const wp = Math.min(1, p / 0.65);
+              if (p > 0.01 && p <= 0.6) {
+                const wp = Math.min(1, p / 0.6);
                 const pt = wavePath.getPointAtLength(wp * waveLen);
                 dot.setAttribute("cx", `${pt.x}`);
                 dot.setAttribute("cy", `${pt.y}`);
                 dot.style.opacity = "1";
-              } else if (p > 0.65 && p < 0.94) {
-                const lp = (p - 0.65) / (0.94 - 0.65);
+              } else if (p > 0.6 && p < 0.88) {
+                const lp = (p - 0.6) / (0.88 - 0.6);
                 const idx = Math.min(letters.length - 1, Math.floor(lp * letters.length));
                 const localP = Math.min(1, lp * letters.length - idx);
                 const activeLetter = letters[idx];
@@ -264,41 +264,41 @@ export function AboutToSkillsWave({ children }: { children: ReactNode }) {
           },
         });
 
-        // 0.00 -> 0.65: Wave grows progressively with scroll through About Me towards Skills centre
-        timeline.to(wavePath, { strokeDashoffset: 0, duration: 0.65, ease: "none" }, 0);
+        // 0.00 -> 0.60: Wave grows progressively with scroll through About Me towards Skills centre
+        timeline.to(wavePath, { strokeDashoffset: 0, duration: 0.6, ease: "none" }, 0);
 
-        // Timeline cards reveal as the wave reaches each one
+        // Timeline cards reveal smoothly as the wave reaches each one
         if (school) {
-          timeline.to(school, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 0.08);
+          timeline.to(school, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.18, ease: "power2.out" }, 0.08);
         }
         if (college) {
-          timeline.to(college, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 0.26);
+          timeline.to(college, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.18, ease: "power2.out" }, 0.24);
         }
         if (intern) {
-          timeline.to(intern, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 0.44);
+          timeline.to(intern, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.18, ease: "power2.out" }, 0.4);
         }
 
-        // 0.62 -> 0.94: Hollow SKILLS letter outlines draw sequentially as wave transforms into them
+        // 0.56 -> 0.88: Hollow SKILLS letter outlines draw sequentially as wave transforms into them
         const letterStep = 0.32 / letters.length;
         letters.forEach((el, idx) => {
           timeline.to(
             el,
-            { strokeDashoffset: 0, duration: letterStep * 1.15, ease: "power1.inOut" },
-            0.62 + idx * letterStep,
+            { strokeDashoffset: 0, duration: letterStep * 1.25, ease: "power1.inOut" },
+            0.56 + idx * letterStep,
           );
         });
 
-        // 0.70 -> 0.92: Travelling wave fades away cleanly so SKILLS stands alone
+        // 0.66 -> 0.88: Travelling wave fades away cleanly so SKILLS stands alone
         if (waveGroup) {
-          timeline.to(waveGroup, { opacity: 0, duration: 0.22, ease: "power2.out" }, 0.7);
+          timeline.to(waveGroup, { opacity: 0, duration: 0.22, ease: "power2.out" }, 0.66);
         }
 
-        // 0.86 -> 1.00: Filters and marquee reveal underneath
+        // 0.80 -> 1.00: Filters and marquee reveal progressively as user reaches Skills
         if (skillsFilters) {
-          timeline.to(skillsFilters, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 0.86);
+          timeline.to(skillsFilters, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.8);
         }
         if (skillsMarquee) {
-          timeline.to(skillsMarquee, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.88);
+          timeline.to(skillsMarquee, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 0.84);
         }
       }, root);
 

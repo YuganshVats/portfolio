@@ -13,7 +13,7 @@ export function ConnectStage() {
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const update = () => setIsDesktop(mq.matches);
     update();
     mq.addEventListener("change", update);
@@ -36,7 +36,7 @@ export function ConnectStage() {
       const ctx = gsap.context(() => {
         const mm = gsap.matchMedia();
 
-        mm.add("(min-width: 768px)", () => {
+        mm.add("(min-width: 1024px)", () => {
           const l0 = stage.querySelector<HTMLElement>('[data-connect-layer="0"]');
           const l1 = stage.querySelector<HTMLElement>('[data-connect-layer="1"]');
           const l2 = stage.querySelector<HTMLElement>('[data-connect-layer="2"]');
@@ -108,15 +108,15 @@ export function ConnectStage() {
   return (
     <div
       ref={stageRef}
-      className="relative md:h-[100dvh] md:overflow-hidden"
+      className="relative lg:h-[100dvh] lg:overflow-hidden"
     >
-      <div data-connect-layer="0" className="relative md:absolute md:inset-0">
+      <div data-connect-layer="0" className="relative lg:absolute lg:inset-0">
         <InstagramSection activeOverride={isDesktop && !reduced ? activeScene === 0 : undefined} />
       </div>
-      <div data-connect-layer="1" className="relative md:absolute md:inset-0">
+      <div data-connect-layer="1" className="relative lg:absolute lg:inset-0">
         <LinkedInSection activeOverride={isDesktop && !reduced ? activeScene === 1 : undefined} />
       </div>
-      <div data-connect-layer="2" className="relative md:absolute md:inset-0">
+      <div data-connect-layer="2" className="relative lg:absolute lg:inset-0">
         <GitHubSection activeOverride={isDesktop && !reduced ? activeScene === 2 : undefined} />
       </div>
     </div>
