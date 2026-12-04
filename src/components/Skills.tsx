@@ -179,12 +179,10 @@ export function Skills() {
   return (
     <section id="skills" className="relative py-24 md:py-32">
       <div className="flex flex-col items-center px-5 text-center md:px-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">03 / Skills</p>
-
         {/* Exact centred layout slot where the transformed hollow SKILLS letters appear */}
         <div
           data-skills-heading-slot
-          className="relative mx-auto mt-5 h-[72px] w-[288px] sm:h-[115px] sm:w-[460px] md:h-[145px] md:w-[580px] lg:h-[165px] lg:w-[660px]"
+          className="relative mx-auto h-[72px] w-[288px] sm:h-[115px] sm:w-[460px] md:h-[145px] md:w-[580px] lg:h-[165px] lg:w-[660px]"
         >
           <h2 className="sr-only">SKILLS</h2>
         </div>

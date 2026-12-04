@@ -54,10 +54,7 @@ export function Certificates() {
           transition={{ duration: reduced ? 0 : 0.8, ease }}
           className="lg:sticky lg:top-28 lg:self-start"
         >
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
-            04 / Certificates
-          </p>
-          <h2 className="mt-3 font-display text-section font-medium leading-[0.9] tracking-[-0.045em] text-fg">
+          <h2 className="font-display text-section font-medium leading-[0.9] tracking-[-0.045em] text-fg">
             CERTIFICATES
           </h2>
         </motion.div>

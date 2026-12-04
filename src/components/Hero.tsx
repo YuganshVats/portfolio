@@ -1,7 +1,9 @@
 import { ArrowDownRight } from "lucide-react";
+import { motion } from "motion/react";
 import { siteConfig } from "@/config/siteConfig";
 import { getFeaturedProjects } from "@/data/projects";
 import { HeroInlineImage } from "@/components/HeroInlineImage";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const slotSizes = [
   "mx-[0.12em] h-[62px] w-[92px] sm:h-[88px] sm:w-[132px] md:h-[108px] md:w-[164px]",
@@ -18,6 +20,7 @@ type Props = {
 
 export function Hero({ heroRef, copyRef, setHeroSlot, setImage }: Props) {
   const featured = getFeaturedProjects();
+  const reduced = useReducedMotion();
 
   return (
     <section
@@ -38,8 +41,31 @@ export function Hero({ heroRef, copyRef, setHeroSlot, setImage }: Props) {
               radius={18}
               className="mx-[0.15em] h-[72px] w-[56px] sm:h-[96px] sm:w-[74px] md:h-[118px] md:w-[90px]"
             />{" "}
-            <span data-hero-name className="inline-block italic text-muted">
+            <span
+              data-hero-name
+              className="relative inline-block pb-2 font-script text-[1.15em] font-normal leading-none tracking-normal text-fg"
+            >
               Yugansh Vats
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 260 18"
+                fill="none"
+                className="pointer-events-none absolute -bottom-0.5 left-0 h-[0.22em] w-full overflow-visible"
+              >
+                <motion.path
+                  d="M 4 12 Q 76 3, 146 10 T 256 6"
+                  stroke="currentColor"
+                  strokeOpacity={0.85}
+                  strokeWidth={3}
+                  strokeLinecap="round"
+                  initial={reduced ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{
+                    pathLength: { duration: reduced ? 0 : 0.9, delay: reduced ? 0 : 1.55, ease: [0.16, 1, 0.3, 1] },
+                    opacity: { duration: reduced ? 0 : 0.25, delay: reduced ? 0 : 1.55 },
+                  }}
+                />
+              </svg>
             </span>
           </span>
           <span className="mt-1 block md:mt-2">

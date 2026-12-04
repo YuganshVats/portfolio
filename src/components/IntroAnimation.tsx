@@ -190,7 +190,7 @@ export function IntroAnimation() {
       <h2
         ref={title}
         style={{ opacity: 0 }}
-        className="relative z-10 px-5 text-center font-display text-[clamp(2.4rem,9vw,6.8rem)] font-medium leading-[0.9] tracking-[-0.04em] md:px-10"
+        className="relative z-10 px-5 text-center font-script text-[clamp(3.2rem,12vw,8.5rem)] font-normal leading-[0.95] tracking-normal md:px-10"
       >
         {siteConfig.name}
       </h2>

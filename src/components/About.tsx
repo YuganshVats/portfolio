@@ -55,20 +55,11 @@ export function About() {
         </div>
 
         <div>
-          <motion.p
-            initial={reduced ? false : { opacity: 0, y: 16 }}
-            animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : 0.05, ease }}
-            className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted"
-          >
-            02 / About
-          </motion.p>
-
           <motion.h2
             initial={reduced ? false : { opacity: 0, y: 24 }}
             animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-            transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.12, ease }}
-            className="mt-3 font-display text-section font-medium leading-[0.9] tracking-[-0.045em]"
+            transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.08, ease }}
+            className="font-display text-section font-medium leading-[0.9] tracking-[-0.045em]"
           >
             A LITTLE
             <br />
