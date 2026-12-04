@@ -26,7 +26,7 @@ export const timeline: TimelineItem[] = [
     duration: "Year — Year", // PLACEHOLDER
     description: "Add details about your schooling, stream, and key subjects.", // PLACEHOLDER
     icon: "school",
-    logo: "/images/logos/dwmps.svg",
+    logo: "/images/logos/dwmps.png",
     side: "left",
   },
   {
@@ -37,7 +37,7 @@ export const timeline: TimelineItem[] = [
     duration: "Year — Year", // PLACEHOLDER
     description: "Add details about your degree, coursework, and academic focus.", // PLACEHOLDER
     icon: "college",
-    logo: "/images/logos/srm.svg",
+    logo: "/images/logos/srm.png",
     side: "right",
   },
   {

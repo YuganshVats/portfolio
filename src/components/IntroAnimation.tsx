@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import { siteConfig } from "@/config/siteConfig";
 import { getLenis } from "@/hooks/useLenis";
 
 export function IntroAnimation() {
   const root = useRef<HTMLDivElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
-  const chrome = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
@@ -20,9 +18,13 @@ export function IntroAnimation() {
     }
 
     document.documentElement.dataset.intro = "1";
+    const heroName = document.querySelector<HTMLElement>("[data-hero-name]");
 
     const release = () => {
       delete document.documentElement.dataset.intro;
+      if (heroName) {
+        heroName.style.opacity = "";
+      }
       getLenis()?.start();
     };
 
@@ -41,88 +43,120 @@ export function IntroAnimation() {
       return;
     }
 
-    if (!root.current || !backdrop.current || !title.current || !counter.current || !bar.current) {
-      finish();
-      return;
+    if (heroName) {
+      heroName.style.opacity = "0";
     }
 
-    const countNode = counter.current;
-    const barNode = bar.current;
-    const titleNode = title.current;
-    const backdropNode = backdrop.current;
-    const chromeNode = chrome.current;
+    let revert = () => {};
+    let cancelled = false;
 
-    const timeline = gsap.timeline({ onComplete: finish });
-    const state = { value: 0 };
+    void import("gsap").then(({ default: gsap }) => {
+      if (cancelled || !root.current || !backdrop.current || !title.current || !counter.current || !bar.current) {
+        return;
+      }
 
-    // 1. Smoothly enter "Yugansh Vats" from right to left
-    timeline.fromTo(
-      titleNode,
-      { x: "32vw", opacity: 0, filter: "blur(6px)" },
-      {
-        x: "0vw",
-        opacity: 1,
-        filter: "blur(0px)",
-        duration: 0.95,
-        ease: "power3.out",
-      },
-      0,
-    );
+      const countNode = counter.current;
+      const barNode = bar.current;
+      const titleNode = title.current;
+      const backdropNode = backdrop.current;
 
-    // 2. Progress counter & bottom line
-    timeline.to(
-      state,
-      {
-        value: 100,
-        duration: 1.15,
-        ease: "power2.inOut",
-        onUpdate: () => {
-          const next = Math.round(state.value);
-          countNode.textContent = String(next).padStart(3, "0");
-          barNode.style.transform = `scaleX(${next / 100})`;
-        },
-      },
-      0,
-    );
+      const ctx = gsap.context(() => {
+        const timeline = gsap.timeline({ onComplete: finish });
+        const state = { value: 0 };
 
-    // 3. Smoothly fade out intro title & chrome, then reveal the already-rendered Hero underneath
-    timeline.to(
-      titleNode,
-      {
-        opacity: 0,
-        y: -16,
-        duration: 0.45,
-        ease: "power2.inOut",
-      },
-      "+=0.14",
-    );
+        // 1. Reveal centered "YUGANSH VATS" smoothly without clipping or flash
+        timeline.fromTo(
+          titleNode,
+          { opacity: 0, y: 24, letterSpacing: "0.14em", filter: "blur(8px)" },
+          {
+            opacity: 1,
+            y: 0,
+            letterSpacing: "-0.04em",
+            filter: "blur(0px)",
+            duration: 1.05,
+            ease: "power3.out",
+          },
+          0,
+        );
 
-    if (chromeNode) {
-      timeline.to(
-        chromeNode,
-        {
-          opacity: 0,
-          duration: 0.35,
-          ease: "power2.out",
-        },
-        "<",
-      );
-    }
+        // 2. Progress counter & bar
+        timeline.to(
+          state,
+          {
+            value: 100,
+            duration: 1.25,
+            ease: "power2.inOut",
+            onUpdate: () => {
+              const next = Math.round(state.value);
+              countNode.textContent = String(next).padStart(3, "0");
+              barNode.style.transform = `scaleX(${next / 100})`;
+            },
+          },
+          0,
+        );
 
-    timeline.to(
-      backdropNode,
-      {
-        opacity: 0,
-        duration: 0.55,
-        ease: "power2.inOut",
-      },
-      "<+=0.08",
-    );
+        // 3. Morph/transition name from intro into Hero's [data-hero-name]
+        timeline.add(() => {
+          if (!heroName) return;
+          const from = titleNode.getBoundingClientRect();
+          const to = heroName.getBoundingClientRect();
+          if (from.width < 2 || to.width < 2) return;
 
-    const safety = window.setTimeout(finish, 3600);
+          const fromCx = from.left + from.width / 2;
+          const fromCy = from.top + from.height / 2;
+          const toCx = to.left + to.width / 2;
+          const toCy = to.top + to.height / 2;
+          const scale = Math.max(0.25, Math.min(1.2, to.height / from.height));
+
+          gsap.to(titleNode, {
+            x: toCx - fromCx,
+            y: toCy - fromCy,
+            scale,
+            opacity: 0,
+            duration: 0.72,
+            ease: "power4.inOut",
+          });
+          gsap.to(heroName, {
+            opacity: 1,
+            duration: 0.45,
+            delay: 0.38,
+            ease: "power2.out",
+          });
+        }, "+=0.08");
+
+        // Fade out intro chrome & backdrop in sync
+        timeline.to(
+          [countNode, barNode.parentElement, root.current?.querySelector("[data-intro-chrome]")].filter(Boolean),
+          {
+            opacity: 0,
+            duration: 0.35,
+            ease: "power2.out",
+          },
+          "<",
+        );
+
+        timeline.to(
+          backdropNode,
+          {
+            opacity: 0,
+            duration: 0.65,
+            ease: "power3.inOut",
+          },
+          "<+=0.05",
+        );
+
+        // Ensure timeline waits for morph completion
+        timeline.to({}, { duration: 0.75 });
+      }, root);
+
+      revert = () => ctx.revert();
+    });
+
+    const safety = window.setTimeout(finish, 4200);
     return () => {
+      cancelled = true;
       window.clearTimeout(safety);
-      timeline.kill();
+      revert();
       release();
     };
   }, []);
@@ -132,13 +166,13 @@ export function IntroAnimation() {
   return (
     <div
       ref={root}
-      className="fixed inset-0 z-[75] flex items-center justify-center overflow-hidden text-fg"
+      className="fixed inset-0 z-[75] flex items-center justify-center text-fg"
       role="dialog"
       aria-label="Introduction"
     >
       <div ref={backdrop} className="absolute inset-0 bg-bg" />
 
-      <div ref={chrome} className="pointer-events-none absolute inset-0">
+      <div data-intro-chrome className="pointer-events-none absolute inset-0">
         <p className="absolute left-5 top-6 font-mono text-[11px] uppercase tracking-[0.22em] text-muted md:left-10">
           Portfolio
         </p>
@@ -155,7 +189,7 @@ export function IntroAnimation() {
 
       <h2
         ref={title}
-        style={{ opacity: 0, transform: "translate3d(32vw, 0, 0)" }}
+        style={{ opacity: 0 }}
         className="relative z-10 px-5 text-center font-display text-[clamp(2.4rem,9vw,6.8rem)] font-medium leading-[0.9] tracking-[-0.04em] md:px-10"
       >
         {siteConfig.name}
@@ -167,6 +201,8 @@ export function IntroAnimation() {
         onClick={() => {
           sessionStorage.setItem(siteConfig.intro.storageKey, "1");
           delete document.documentElement.dataset.intro;
+          const heroName = document.querySelector<HTMLElement>("[data-hero-name]");
+          if (heroName) heroName.style.opacity = "";
           getLenis()?.start();
           setVisible(false);
         }}
