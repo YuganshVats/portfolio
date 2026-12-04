@@ -13,6 +13,7 @@ export type TimelineItem = {
   duration: string;
   description: string;
   icon: TimelineIcon;
+  logo?: string;
   side: "left" | "right";
 };
 
@@ -20,21 +21,23 @@ export const timeline: TimelineItem[] = [
   {
     id: "school",
     label: "Schooling",
-    institution: "School Name", // PLACEHOLDER
+    institution: "Daya Wati Modi Public School, Modinagar",
     role: "Education details / Qualification", // PLACEHOLDER
     duration: "Year — Year", // PLACEHOLDER
     description: "Add details about your schooling, stream, and key subjects.", // PLACEHOLDER
     icon: "school",
+    logo: "/images/logos/dwmps.svg",
     side: "left",
   },
   {
     id: "college",
     label: "College",
-    institution: "College Name", // PLACEHOLDER
+    institution: "SRM, Modinagar",
     role: "Course or Qualification", // PLACEHOLDER
     duration: "Year — Year", // PLACEHOLDER
     description: "Add details about your degree, coursework, and academic focus.", // PLACEHOLDER
     icon: "college",
+    logo: "/images/logos/srm.svg",
     side: "right",
   },
   {
@@ -45,6 +48,7 @@ export const timeline: TimelineItem[] = [
     duration: "Month Year — Month Year", // PLACEHOLDER
     description: "Add a short description of what you built, learned, and contributed.", // PLACEHOLDER
     icon: "internship",
+    logo: "/images/logos/company-placeholder.svg", // PLACEHOLDER: replace with company logo
     side: "left",
   },
 ];

@@ -62,8 +62,9 @@ export const siteConfig = {
     },
   ] satisfies Track[],
   profileImage: "/images/profile.jpg", // PLACEHOLDER: replace file or path
+  resumeUrl: "/resume.pdf", // PLACEHOLDER: upload your resume to public/resume.pdf
   intro: {
-    oncePerSession: true,
+    oncePerSession: false,
     storageKey: "yv-intro-seen",
   },
 } as const;

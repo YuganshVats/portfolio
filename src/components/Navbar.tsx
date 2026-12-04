@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { AtSign, FolderKanban, House, Layers, Menu, UserRound, X } from "lucide-react";
+import { AtSign, FileText, FolderKanban, House, Layers, Menu, UserRound, X } from "lucide-react";
 import { scrollToSection, useLenisReady } from "@/hooks/useLenis";
 import { siteConfig } from "@/config/siteConfig";
 
@@ -158,6 +158,19 @@ export function Navbar() {
             })}
           </div>
 
+          <span className="hidden h-5 w-px bg-white/15 md:block" />
+
+          <a
+            href={siteConfig.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View Resume"
+            title="View Resume"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/15 hover:text-fg max-md:hidden"
+          >
+            <FileText size={17} strokeWidth={1.75} aria-hidden="true" />
+          </a>
+
           <button
             type="button"
             className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full md:hidden"
@@ -182,6 +195,18 @@ export function Navbar() {
                 {item.label}
               </button>
             ))}
+            <div className="my-1.5 h-px bg-white/10" />
+            <a
+              href={siteConfig.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="View Resume"
+              onClick={() => setOpen(false)}
+              className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm text-fg transition-colors hover:bg-white/5"
+            >
+              <FileText size={15} aria-hidden="true" />
+              View Resume
+            </a>
           </div>
         ) : null}
       </header>

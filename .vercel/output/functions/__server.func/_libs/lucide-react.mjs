@@ -187,6 +187,16 @@ var Check = createLucideIcon("check", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChevronDown = createLucideIcon("chevron-down", [["path", {
+	d: "m6 9 6 6 6-6",
+	key: "qrunsl"
+}]]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Copy = createLucideIcon("copy", [["rect", {
 	width: "14",
 	height: "14",
@@ -217,6 +227,34 @@ var ExternalLink = createLucideIcon("external-link", [
 	["path", {
 		d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
 		key: "a6xqqp"
+	}]
+]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FileText = createLucideIcon("file-text", [
+	["path", {
+		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
+		key: "1rqfz7"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["path", {
+		d: "M10 9H8",
+		key: "b1mrlr"
+	}],
+	["path", {
+		d: "M16 13H8",
+		key: "t4e002"
+	}],
+	["path", {
+		d: "M16 17H8",
+		key: "z1uh3a"
 	}]
 ]);
 /**
@@ -515,4 +553,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { ArrowDownRight as C, ArrowLeft as S, Check as _, School as a, ArrowUp as b, Menu as c, House as d, GraduationCap as f, Copy as g, ExternalLink as h, Star as i, Layers as l, FolderKanban as m, UserRound as n, Play as o, GitCommitHorizontal as p, TriangleAlert as r, Pause as s, X as t, Landmark as u, BriefcaseBusiness as v, ArrowUpRight as x, AtSign as y };
+export { ArrowUpRight as C, ArrowUp as S, ArrowDownRight as T, Copy as _, School as a, BriefcaseBusiness as b, Menu as c, House as d, GraduationCap as f, ExternalLink as g, FileText as h, Star as i, Layers as l, FolderKanban as m, UserRound as n, Play as o, GitCommitHorizontal as p, TriangleAlert as r, Pause as s, X as t, Landmark as u, ChevronDown as v, ArrowLeft as w, AtSign as x, Check as y };

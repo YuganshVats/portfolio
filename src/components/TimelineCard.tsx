@@ -26,9 +26,18 @@ export function TimelineCard({ item }: { item: TimelineItem }) {
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted transition-colors duration-300 group-hover:text-fg/90">
             {item.label}
           </p>
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-line bg-bg/60 text-fg/80 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:border-pin/50 group-hover:text-fg">
-            <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
-          </span>
+          {item.logo ? (
+            <img
+              src={item.logo}
+              alt={`${item.institution} logo`}
+              className="h-14 w-14 shrink-0 object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 sm:h-16 sm:w-16"
+              loading="lazy"
+            />
+          ) : (
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center text-fg/80 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:text-fg">
+              <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+          )}
         </div>
         <h3 className="mt-6 font-display text-2xl tracking-tight text-fg">{item.institution}</h3>
         <p className="mt-1 text-sm text-fg/80 transition-colors duration-300 group-hover:text-fg">{item.role}</p>

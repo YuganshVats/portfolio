@@ -267,15 +267,15 @@ export function AboutToSkillsWave({ children }: { children: ReactNode }) {
         // 0.00 -> 0.60: Wave grows progressively with scroll through About Me towards Skills centre
         timeline.to(wavePath, { strokeDashoffset: 0, duration: 0.6, ease: "none" }, 0);
 
-        // Timeline cards reveal smoothly as the wave reaches each one
+        // Timeline cards reveal BEFORE the glowing dot reaches each card's center
         if (school) {
-          timeline.to(school, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.18, ease: "power2.out" }, 0.08);
+          timeline.to(school, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.08, ease: "power2.out" }, 0);
         }
         if (college) {
-          timeline.to(college, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.18, ease: "power2.out" }, 0.24);
+          timeline.to(college, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.1, ease: "power2.out" }, 0.14);
         }
         if (intern) {
-          timeline.to(intern, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.18, ease: "power2.out" }, 0.4);
+          timeline.to(intern, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.1, ease: "power2.out" }, 0.3);
         }
 
         // 0.56 -> 0.88: Hollow SKILLS letter outlines draw sequentially as wave transforms into them

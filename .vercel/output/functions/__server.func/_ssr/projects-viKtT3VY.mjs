@@ -1,11 +1,32 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { C as require_jsx_runtime, Y as require_react } from "../_libs/@tanstack/react-router+[...].mjs";
-import { _ as Check, b as ArrowUp, g as Copy } from "../_libs/lucide-react.mjs";
-import { o as scrollToSection, r as siteConfig, s as scrollToTarget } from "./router-Ce1dODil.mjs";
+import { S as ArrowUp, _ as Copy, y as Check } from "../_libs/lucide-react.mjs";
+import { o as scrollToSection, r as siteConfig, s as scrollToTarget } from "./router-BZuptdpz.mjs";
 import { t as motion } from "../_libs/motion.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/projects-BUHbLc0R.js
+//#region node_modules/.nitro/vite/services/ssr/assets/projects-viKtT3VY.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
+function useInView(options) {
+	const { once = true, threshold = .35 } = options ?? {};
+	const ref = (0, import_react.useRef)(null);
+	const [inView, setInView] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		const element = ref.current;
+		if (!element) return;
+		const observer = new IntersectionObserver(([entry]) => {
+			if (entry?.isIntersecting) {
+				setInView(true);
+				if (once) observer.disconnect();
+			} else if (!once) setInView(false);
+		}, { threshold });
+		observer.observe(element);
+		return () => observer.disconnect();
+	}, [once, threshold]);
+	return {
+		ref,
+		inView
+	};
+}
 function useReducedMotion() {
 	const [reduced, setReduced] = (0, import_react.useState)(false);
 	(0, import_react.useEffect)(() => {
@@ -65,27 +86,6 @@ function MagneticButton({ children, href, onClick, variant = "solid", className 
 		"data-cursor": "true",
 		children
 	});
-}
-function useInView(options) {
-	const { once = true, threshold = .35 } = options ?? {};
-	const ref = (0, import_react.useRef)(null);
-	const [inView, setInView] = (0, import_react.useState)(false);
-	(0, import_react.useEffect)(() => {
-		const element = ref.current;
-		if (!element) return;
-		const observer = new IntersectionObserver(([entry]) => {
-			if (entry?.isIntersecting) {
-				setInView(true);
-				if (once) observer.disconnect();
-			} else if (!once) setInView(false);
-		}, { threshold });
-		observer.observe(element);
-		return () => observer.disconnect();
-	}, [once, threshold]);
-	return {
-		ref,
-		inView
-	};
 }
 var instagram_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20role='img'%3e%3cdefs%3e%3cradialGradient%20id='ig'%20cx='30%25'%20cy='107%25'%20r='150%25'%3e%3cstop%20offset='0%25'%20stop-color='%23fdf497'/%3e%3cstop%20offset='8%25'%20stop-color='%23fdf497'/%3e%3cstop%20offset='45%25'%20stop-color='%23fd5949'/%3e%3cstop%20offset='60%25'%20stop-color='%23d6249f'/%3e%3cstop%20offset='90%25'%20stop-color='%23285AEB'/%3e%3c/radialGradient%3e%3c/defs%3e%3cpath%20fill='url(%23ig)'%20d='M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228%201.3877-.6652.6677-1.075%201.3368-1.3802%202.127-.2954.7638-.4956%201.6365-.552%202.914-.0564%201.2775-.0689%201.6882-.0626%204.947.0062%203.2586.0206%203.6671.0825%204.9473.061%201.2765.264%202.1482.5635%202.9107.308.7889.72%201.4573%201.388%202.1228.6679.6655%201.3365%201.0743%202.1285%201.38.7632.295%201.6361.4961%202.9134.552%201.2773.056%201.6884.069%204.9462.0627%203.2578-.0062%203.668-.0207%204.9478-.0814%201.28-.0607%202.147-.2652%202.9098-.5633.7889-.3086%201.4578-.72%202.1228-1.3881.665-.6682%201.0745-1.3378%201.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982%201.33%2020.628.9208%2019.8378.6165%2019.074.321%2018.2017.1197%2016.9244.0645%2015.6471.0093%2015.236-.005%2011.977.0014%208.718.0076%208.31.0215%207.0301.0839m.1402%2021.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814%201.3783-.9003.423-.1651%201.0575-.3614%202.227-.4171%201.2655-.06%201.6447-.072%204.848-.079%203.2033-.007%203.5835.005%204.8495.0608%201.169.0508%201.8053.2445%202.228.408.5608.216.96.4754%201.3816.895.4217.4194.6816.8176.9005%201.3787.1653.4217.3617%201.056.4169%202.2263.0602%201.2655.0739%201.645.0796%204.848.0058%203.203-.0055%203.5834-.061%204.848-.051%201.17-.245%201.8055-.408%202.2294-.216.5604-.4763.96-.8954%201.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953%205.5864A1.44%201.44%200%201%200%2018.39%204.144a1.44%201.44%200%200%200-1.437%201.4424M5.8385%2012.012c.0067%203.4032%202.7706%206.1557%206.173%206.1493%203.4026-.0065%206.157-2.7701%206.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156%202.771-6.1496%206.1738M8%2012.0077a4%204%200%201%201%204.008%203.9921A3.9996%203.9996%200%200%201%208%2012.0077'/%3e%3c/svg%3e";
 var linkedin_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20role='img'%3e%3cpath%20fill='%230A66C2'%20d='M20.447%2020.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853%200-2.136%201.445-2.136%202.939v5.667H9.351V9h3.414v1.561h.046c.477-.9%201.637-1.85%203.37-1.85%203.601%200%204.267%202.37%204.267%205.455v6.286zM5.337%207.433c-1.144%200-2.063-.926-2.063-2.065%200-1.138.92-2.063%202.063-2.063%201.14%200%202.064.925%202.064%202.063%200%201.139-.925%202.065-2.064%202.065zm1.782%2013.019H3.555V9h3.564v11.452zM22.225%200H1.771C.792%200%200%20.774%200%201.729v20.542C0%2023.227.792%2024%201.771%2024h20.451C23.2%2024%2024%2023.227%2024%2022.271V1.729C24%20.774%2023.2%200%2022.222%200h.003z'/%3e%3c/svg%3e";

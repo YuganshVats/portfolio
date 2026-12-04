@@ -38,7 +38,9 @@ export function Hero({ heroRef, copyRef, setHeroSlot, setImage }: Props) {
               radius={18}
               className="mx-[0.15em] h-[72px] w-[56px] sm:h-[96px] sm:w-[74px] md:h-[118px] md:w-[90px]"
             />{" "}
-            <span className="italic text-muted">Yugansh.</span>
+            <span data-hero-name className="inline-block italic text-muted">
+              Yugansh Vats
+            </span>
           </span>
           <span className="mt-1 block md:mt-2">
             I design, develop & build{" "}

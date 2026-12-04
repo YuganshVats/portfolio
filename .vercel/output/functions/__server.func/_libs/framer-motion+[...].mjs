@@ -9752,6 +9752,243 @@ function press(targetOrSelector, onPressStart, options = {}) {
 	return cancelEvents;
 }
 //#endregion
+//#region node_modules/motion-dom/dist/es/animation/FollowAnimation.mjs
+/**
+* Every running follower ticks from this one frame callback.
+*/
+var active = /* @__PURE__ */ new Set();
+var tickAll = ({ timestamp }) => {
+	active.forEach((animation) => animation.tick(timestamp));
+};
+/**
+* A lean animation for values that follow a target (`followValue`,
+* `springValue`): a single numeric generator, retargeted in place as
+* the target moves and ticked from a frame callback shared by every
+* follower. Only implements the controls `MotionValue.animation`
+* exposes. Repeat options are ignored: a follower only ever heads for
+* its latest target.
+*/
+var FollowAnimation = class extends WithPromise {
+	constructor(options) {
+		super();
+		this.state = "idle";
+		this.startTime = 0;
+		this.currentTime = 0;
+		/**
+		* Whether the first tick has fired `onPlay`.
+		*/
+		this.started = false;
+		/**
+		* A target set since the last tick, applied at the next one so any
+		* number of sets per frame cost one retarget.
+		*/
+		this.hasNextTarget = false;
+		this.nextTarget = 0;
+		/**
+		* Bound to the instance so `animation.stop` can be passed around.
+		*/
+		this.stop = () => {
+			if (this.state === "idle") return;
+			this.teardown();
+			this.options.onStop?.();
+		};
+		this.options = options;
+		this.factory = options.type;
+		this.generator = this.factory(options);
+		const { driver } = options;
+		if (driver) this.driver = driver((timestamp) => this.tick(timestamp));
+		this.startTime = this.now();
+		this.state = "running";
+		if (this.driver) this.driver.start();
+		else {
+			active.size || frame.update(tickAll, true);
+			active.add(this);
+		}
+	}
+	/**
+	* Aim at a new target from wherever the animation has reached by the
+	* next tick. `velocity` fixes the velocity to steer with, otherwise
+	* the generator's is used.
+	*/
+	setTarget(target, velocity) {
+		this.nextTarget = target;
+		this.nextVelocity = velocity;
+		this.hasNextTarget = true;
+	}
+	/**
+	* Steer towards new keyframes from the current position and velocity.
+	* Springs are updated in place; other generators are recreated.
+	*/
+	retarget(keyframes, velocity) {
+		const { options, generator } = this;
+		options.keyframes = keyframes;
+		options.velocity = velocity;
+		this.startTime = this.now();
+		this.currentTime = 0;
+		if (generator.retarget) generator.retarget(keyframes, velocity);
+		else this.generator = this.factory(options);
+	}
+	tick(timestamp) {
+		const { options, hasNextTarget: retargeted } = this;
+		const { delay = 0, onUpdate, onPlay } = options;
+		if (!this.started) this.startTime = resolveStartTime(this.startTime, timestamp);
+		const elapsed = Math.round(timestamp - this.startTime) - delay;
+		const t = this.currentTime = Math.max(0, elapsed);
+		const state = this.generator.next(t);
+		const value = elapsed < 0 ? options.keyframes[0] : state.value;
+		if (retargeted) {
+			/**
+			* Steer from where the current trajectory has reached this
+			* frame, then render that position as the new origin.
+			*/
+			this.hasNextTarget = false;
+			const { keyframes } = options;
+			keyframes[0] = value;
+			keyframes[1] = this.nextTarget;
+			this.retarget(keyframes, this.nextVelocity ?? this.getGeneratorVelocity());
+		}
+		if (retargeted || !this.started) {
+			this.started = true;
+			onPlay?.();
+		}
+		/**
+		* Callbacks may stop this animation or set a new target, so check
+		* the live state rather than what was read at the top of the tick.
+		*/
+		if (this.state !== "running") return;
+		onUpdate?.(value);
+		if (state.done && elapsed >= 0 && !retargeted && !this.hasNextTarget && this.state === "running") {
+			this.notifyFinished();
+			this.teardown();
+			this.state = "finished";
+			options.onComplete?.();
+		}
+	}
+	getGeneratorVelocity() {
+		return calcGeneratorVelocity(this.generator, this.currentTime, this.options.velocity);
+	}
+	now() {
+		return this.driver ? this.driver.now() : time.now();
+	}
+	teardown() {
+		this.state = "idle";
+		if (this.driver) this.driver.stop();
+		else {
+			active.delete(this);
+			active.size || cancelFrame(tickAll);
+		}
+	}
+};
+//#endregion
+//#region node_modules/motion-dom/dist/es/value/utils/follow.mjs
+/**
+* Animate `value` to its latest value with the generator in
+* `options.type`, tracking `source` if it's a `MotionValue`. Takes a
+* generator rather than a type name, so spring-only callers don't
+* bundle every generator.
+*/
+function follow(value, source, options) {
+	const initialValue = value.get();
+	let activeAnimation = null;
+	let set;
+	const unit = typeof initialValue === "string" ? initialValue.replace(/[\d.-]/g, "") : void 0;
+	const onUpdate = (v) => set(unit ? v + unit : v);
+	const onPlay = () => value["events"].animationStart?.notify();
+	const stopAnimation = () => {
+		if (activeAnimation) {
+			activeAnimation.stop();
+			activeAnimation = null;
+		}
+		value.animation = void 0;
+	};
+	value.attach((v, safeSet) => {
+		set = safeSet;
+		const target = asNumber(v);
+		if (activeAnimation?.state === "running") {
+			/**
+			* Steer the running animation rather than replacing it. This
+			* keeps its completion promise and uses its analytical velocity
+			* for accuracy, preventing systematic velocity loss at high
+			* frame rates (240hz+).
+			*/
+			activeAnimation.setTarget(target, options.velocity);
+			return;
+		}
+		const current = asNumber(value.get());
+		const velocity = activeAnimation ? activeAnimation.getGeneratorVelocity() : value.getVelocity();
+		stopAnimation();
+		if (current === target) return;
+		const animation = activeAnimation = new FollowAnimation({
+			keyframes: [current, target],
+			velocity,
+			restDelta: .001,
+			restSpeed: .01,
+			...options,
+			onUpdate,
+			onPlay
+		});
+		value.animation = animation;
+		animation.then(() => {
+			if (activeAnimation !== animation) return;
+			activeAnimation = null;
+			value.animation = void 0;
+			value["events"].animationComplete?.notify();
+		});
+	}, stopAnimation);
+	if (isMotionValue(source)) {
+		let skipNextAnimation = options.skipInitialAnimation === true;
+		const onSourceChange = (v) => {
+			if (skipNextAnimation) {
+				skipNextAnimation = false;
+				value.jump(parseValue(v, unit), false);
+			} else value.set(parseValue(v, unit));
+		};
+		const removeSourceOnChange = source.on("change", onSourceChange);
+		/**
+		* Catch up on a change made before we subscribed, for instance
+		* between a React render reading the source and the effect
+		* attaching to it. Subtracting is falsy for equal or non-numeric
+		* (NaN) values.
+		*/
+		const latest = source.get();
+		if (asNumber(latest) - asNumber(value.get())) onSourceChange(latest);
+		const removeValueOnDestroy = value.on("destroy", removeSourceOnChange);
+		/**
+		* Stop our animation on detach, otherwise a re-attach (new
+		* options, Strict Mode) starts a second animation that fights
+		* this orphaned one. The catch-up above resumes from the
+		* current value and velocity.
+		*/
+		return () => {
+			removeSourceOnChange();
+			removeValueOnDestroy();
+			stopAnimation();
+		};
+	}
+	return stopAnimation;
+}
+function parseValue(v, unit) {
+	return unit ? v + unit : v;
+}
+//#endregion
+//#region node_modules/motion-dom/dist/es/value/spring-value.mjs
+/**
+* Attach a spring animation to a MotionValue that will animate whenever the value changes.
+*
+* @param value - The MotionValue to animate
+* @param source - Initial value or MotionValue to track
+* @param options - Spring configuration options
+* @returns Cleanup function
+*
+* @public
+*/
+function attachSpring(value, source, options) {
+	return follow(value, source, {
+		...options,
+		type: spring
+	});
+}
+//#endregion
 //#region node_modules/motion-dom/dist/es/render/Feature.mjs
 /**
 * Feature base class for extending VisualElement functionality.
@@ -10126,6 +10363,295 @@ var MotionConfigContext = /* @__PURE__ */ (0, import_react.createContext)({
 	reducedMotion: "never"
 });
 //#endregion
+//#region node_modules/framer-motion/dist/es/utils/use-composed-ref.mjs
+/**
+* Taken from https://github.com/radix-ui/primitives/blob/main/packages/react/compose-refs/src/compose-refs.tsx
+*/
+/**
+* Set a given ref to a given value
+* This utility takes care of different types of refs: callback refs and RefObject(s)
+*/
+function setRef(ref, value) {
+	if (typeof ref === "function") return ref(value);
+	else if (ref !== null && ref !== void 0) ref.current = value;
+}
+/**
+* A utility to compose multiple refs together
+* Accepts callback refs and RefObject(s)
+*/
+function composeRefs(...refs) {
+	return (node) => {
+		let hasCleanup = false;
+		const cleanups = refs.map((ref) => {
+			const cleanup = setRef(ref, node);
+			if (!hasCleanup && typeof cleanup === "function") hasCleanup = true;
+			return cleanup;
+		});
+		if (hasCleanup) return () => {
+			for (let i = 0; i < cleanups.length; i++) {
+				const cleanup = cleanups[i];
+				if (typeof cleanup === "function") cleanup();
+				else setRef(refs[i], null);
+			}
+		};
+	};
+}
+/**
+* A custom hook that composes multiple refs
+* Accepts callback refs and RefObject(s)
+*/
+function useComposedRefs(...refs) {
+	return import_react.useCallback(composeRefs(...refs), refs);
+}
+//#endregion
+//#region node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
+/**
+* How much an element's transforms, and its ancestors', scale it on screen.
+*/
+var measureScale = (element) => {
+	const { width, height } = element?.getBoundingClientRect() || {};
+	return [width / element?.offsetWidth || 1, height / element?.offsetHeight || 1];
+};
+/**
+* The element's position in the space it scrolls in, as the projection
+* system measures it (see measurePageBox and removeElementScroll): its
+* viewport position, plus its scroll containers' scroll (across shadow
+* roots), plus the window's (the root's) scroll. Like checkIsScrollRoot, a
+* fixed ancestor is a scroll root: it doesn't scroll with anything above it,
+* so a fixed container is measured relative to the viewport.
+*
+* So a scroll position clamped by content shrinking reads as the element
+* moving only if it doesn't scroll with that content.
+*
+* Scroll offsets are in their container's coordinate space, so are scaled
+* onto the screen, and the result is returned in the offsetParent's
+* coordinate space, which the pop rule's offsets are in.
+*/
+var measurePoint = (element) => {
+	let { left, top } = element.getBoundingClientRect();
+	let node = element;
+	while (node = node.parentElement || node.parentNode?.host) {
+		const { scrollLeft, scrollTop } = node;
+		if (scrollLeft || scrollTop) {
+			const [x, y] = measureScale(node);
+			left += scrollLeft * x;
+			top += scrollTop * y;
+		}
+		if (getComputedStyle(node).position === "fixed") break;
+	}
+	const [x, y] = measureScale(element.offsetParent);
+	return [left / x, top / y];
+};
+/**
+* Measurement functionality has to be within a separate component
+* to leverage snapshot lifecycle.
+*/
+var PopChildMeasure = class extends import_react.Component {
+	getSnapshotBeforeUpdate(prevProps) {
+		const element = this.props.getElement();
+		if (isHTMLElement(element) && prevProps.isPresent && !this.props.isPresent && this.props.pop !== false) {
+			const parent = element.offsetParent;
+			const parentWidth = isHTMLElement(parent) ? parent.offsetWidth || 0 : 0;
+			const parentHeight = isHTMLElement(parent) ? parent.offsetHeight || 0 : 0;
+			const computedStyle = getComputedStyle(element);
+			const size = this.props.sizeRef.current;
+			size.height = parseFloat(computedStyle.height);
+			size.width = parseFloat(computedStyle.width);
+			size.top = element.offsetTop;
+			size.left = element.offsetLeft;
+			size.right = parentWidth - size.width - size.left;
+			size.bottom = parentHeight - size.height - size.top;
+			size.direction = computedStyle.direction;
+			size.point = measurePoint(element);
+		}
+		return null;
+	}
+	/**
+	* Required with getSnapshotBeforeUpdate to stop React complaining.
+	*/
+	componentDidUpdate() {}
+	render() {
+		return this.props.children;
+	}
+};
+function PopChild({ children, isPresent, anchorX, anchorY, root, pop, popNode }) {
+	const id = (0, import_react.useId)();
+	const ref = (0, import_react.useRef)(null);
+	const size = (0, import_react.useRef)({
+		width: 0,
+		height: 0,
+		top: 0,
+		left: 0,
+		right: 0,
+		bottom: 0,
+		direction: "ltr"
+	});
+	const { nonce } = (0, import_react.useContext)(MotionConfigContext);
+	const composedRef = useComposedRefs(ref, pop !== false ? children.props?.ref ?? children?.ref : void 0);
+	/**
+	* The child's element: the one our ref reached or, if the child can't
+	* be given a ref (for instance a function component that doesn't
+	* forward it), its outermost motion component's element (#2503).
+	*/
+	const getElement = () => ref.current || popNode?.current?.current;
+	const insertPopRule = (sheet) => {
+		const { width, height, top, left, right, bottom, direction } = size.current;
+		const isRTL = direction === "rtl";
+		const x = anchorX === "left" ? isRTL ? `right:${right}` : `left:${left}` : isRTL ? `left:${left}` : `right:${right}`;
+		const y = anchorY === "bottom" ? `bottom:${bottom}` : `top:${top}`;
+		sheet?.insertRule(`[data-motion-pop-id="${id}"]{position:absolute!important;width:${width}px!important;height:${height}px!important;${x}px!important;${y}px!important}`);
+	};
+	/**
+	* We create and inject a style block so we can apply this explicit
+	* sizing in a non-destructive manner by just deleting the style block.
+	*
+	* We can't apply size via render as the measurement happens
+	* in getSnapshotBeforeUpdate (post-render), likewise if we apply the
+	* styles directly on the DOM node, we might be overwriting
+	* styles set via the style prop.
+	*/
+	(0, import_react.useInsertionEffect)(() => {
+		const { width, height } = size.current;
+		const element = getElement();
+		if (isPresent || pop === false || !element || !width || !height) return;
+		element.dataset.motionPopId = id;
+		/**
+		* Use the element's own document so this works when rendering
+		* into another window or iframe (e.g. via window.open()).
+		*/
+		const doc = element.ownerDocument;
+		const style = doc.createElement("style");
+		if (nonce) style.nonce = nonce;
+		const parent = root ?? doc.head;
+		parent.appendChild(style);
+		insertPopRule(style.sheet);
+		/**
+		* Popping the element out of the layout can move its offsetParent,
+		* which we've pinned it to. For instance, a bottom-anchored or
+		* centred container shrinks around its remaining children (#2348).
+		* So once the whole commit is in the DOM, measure how far the
+		* element moved and offset it back.
+		*
+		* This runs on the microtask frameloop, so before paint even if
+		* this commit happens within an animation frame. Every popped
+		* element is measured in its first step, then corrected at the
+		* start of the read step: before the projection system, which
+		* schedules its layout measurement there from layout effects, so
+		* layout animations see the corrected position.
+		*/
+		let dx = 0;
+		let dy = 0;
+		microtask.setup(() => {
+			const [x, y] = measurePoint(element);
+			dx = size.current.point[0] - x;
+			dy = size.current.point[1] - y;
+		});
+		microtask.read(() => {
+			/**
+			* The style has no sheet if it's been removed since, because
+			* the element is present again.
+			*/
+			const { sheet } = style;
+			if (!sheet || !dx && !dy) return;
+			const s = size.current;
+			s.left += dx;
+			s.right -= dx;
+			s.top += dy;
+			s.bottom -= dy;
+			sheet.deleteRule(0);
+			insertPopRule(sheet);
+		});
+		return () => {
+			element.removeAttribute("data-motion-pop-id");
+			if (parent.contains(style)) parent.removeChild(style);
+		};
+	}, [isPresent]);
+	return (0, import_jsx_runtime.jsx)(PopChildMeasure, {
+		isPresent,
+		getElement,
+		sizeRef: size,
+		pop,
+		children: pop === false ? children : import_react.cloneElement(children, { ref: composedRef })
+	});
+}
+//#endregion
+//#region node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs
+var PresenceChild = ({ children, initial, isPresent, onExitComplete, custom, presenceAffectsLayout, mode, anchorX, anchorY, root }) => {
+	const presenceChildren = useConstant(newChildrenMap);
+	const id = (0, import_react.useId)();
+	/**
+	* The outermost motion component within this child. popLayout falls
+	* back to its element when the child can't be given a ref, for instance
+	* a function component that doesn't forward refs (#2503).
+	*/
+	const popNode = (0, import_react.useRef)();
+	const isPresentRef = (0, import_react.useRef)(isPresent);
+	const onExitCompleteRef = (0, import_react.useRef)(onExitComplete);
+	useIsomorphicLayoutEffect(() => {
+		isPresentRef.current = isPresent;
+		onExitCompleteRef.current = onExitComplete;
+	});
+	let isReusedContext = true;
+	let context = (0, import_react.useMemo)(() => {
+		isReusedContext = false;
+		return {
+			id,
+			initial,
+			isPresent,
+			custom,
+			onExitComplete: (childId) => {
+				presenceChildren.set(childId, true);
+				for (const isComplete of presenceChildren.values()) if (!isComplete) return;
+				onExitComplete && onExitComplete();
+			},
+			register: (childId, node) => {
+				presenceChildren.set(childId, false);
+				if (node && node.parent?.presenceContext?.id !== id) popNode.current = node;
+				return () => {
+					presenceChildren.delete(childId);
+					!isPresentRef.current && !presenceChildren.size && onExitCompleteRef.current?.();
+				};
+			}
+		};
+	}, [
+		isPresent,
+		presenceChildren,
+		onExitComplete
+	]);
+	/**
+	* If the presence of a child affects the layout of the components around it,
+	* we want to make a new context value to ensure they get re-rendered
+	* so they can detect that layout change.
+	*/
+	if (presenceAffectsLayout && isReusedContext) context = { ...context };
+	(0, import_react.useMemo)(() => {
+		presenceChildren.forEach((_, key) => presenceChildren.set(key, false));
+	}, [isPresent]);
+	/**
+	* If there's no `motion` components to fire exit animations, we want to remove this
+	* component immediately.
+	*/
+	import_react.useEffect(() => {
+		!isPresent && !presenceChildren.size && onExitComplete && onExitComplete();
+	}, [isPresent]);
+	children = (0, import_jsx_runtime.jsx)(PopChild, {
+		pop: mode === "popLayout",
+		isPresent,
+		anchorX,
+		anchorY,
+		root,
+		popNode,
+		children
+	});
+	return (0, import_jsx_runtime.jsx)(PresenceContext.Provider, {
+		value: context,
+		children
+	});
+};
+function newChildrenMap() {
+	return /* @__PURE__ */ new Map();
+}
+//#endregion
 //#region node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs
 /**
 * When a component is the child of `AnimatePresence`, it can use `usePresence`
@@ -10165,6 +10691,202 @@ function usePresence(subscribe = true) {
 	]);
 	return !isPresent && onExitComplete ? [false, safeToRemove] : [true];
 }
+//#endregion
+//#region node_modules/framer-motion/dist/es/components/AnimatePresence/utils.mjs
+var getChildKey = (child) => child.key || "";
+function onlyElements(children) {
+	const filtered = [];
+	import_react.Children.forEach(children, (child) => {
+		if ((0, import_react.isValidElement)(child)) filtered.push(child);
+	});
+	return filtered;
+}
+//#endregion
+//#region node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs
+/**
+* `AnimatePresence` enables the animation of components that have been removed from the tree.
+*
+* When adding/removing more than a single child, every child **must** be given a unique `key` prop.
+*
+* Any `motion` components that have an `exit` property defined will animate out when removed from
+* the tree.
+*
+* ```jsx
+* import { motion, AnimatePresence } from 'framer-motion'
+*
+* export const Items = ({ items }) => (
+*   <AnimatePresence>
+*     {items.map(item => (
+*       <motion.div
+*         key={item.id}
+*         initial={{ opacity: 0 }}
+*         animate={{ opacity: 1 }}
+*         exit={{ opacity: 0 }}
+*       />
+*     ))}
+*   </AnimatePresence>
+* )
+* ```
+*
+* You can sequence exit animations throughout a tree using variants.
+*
+* If a child contains multiple `motion` components with `exit` props, it will only unmount the child
+* once all `motion` components have finished animating out. Likewise, any components using
+* `usePresence` all need to call `safeToRemove`.
+*
+* @public
+*/
+var AnimatePresence = ({ children, custom, initial = true, onExitComplete, presenceAffectsLayout = true, mode = "sync", propagate = false, anchorX = "left", anchorY = "top", root }) => {
+	const [isParentPresent, safeToRemove] = usePresence(propagate);
+	/**
+	* Filter any children that aren't ReactElements. We can only track components
+	* between renders with a props.key.
+	*/
+	const presentChildren = (0, import_react.useMemo)(() => onlyElements(children), [children]);
+	/**
+	* Track the keys of the currently rendered children. This is used to
+	* determine which children are exiting.
+	*/
+	const presentKeys = propagate && !isParentPresent ? [] : presentChildren.map(getChildKey);
+	/**
+	* If `initial={false}` we only want to pass this to components in the first render.
+	*/
+	const isInitialRender = (0, import_react.useRef)(true);
+	/**
+	* Track which exiting children have finished animating out.
+	*/
+	const exitComplete = useConstant(() => /* @__PURE__ */ new Map());
+	/**
+	* Track which components are currently processing exit to prevent duplicate processing.
+	*/
+	const exitingComponents = (0, import_react.useRef)(/* @__PURE__ */ new Set());
+	/**
+	* Save children to render as React state. To ensure this component is concurrent-safe,
+	* we check for exiting children via an effect.
+	*/
+	const [diffedChildren, setDiffedChildren] = (0, import_react.useState)(presentChildren);
+	const [renderedChildren, setRenderedChildren] = (0, import_react.useState)(presentChildren);
+	useIsomorphicLayoutEffect(() => {
+		if (propagate && !isParentPresent && !renderedChildren.length) safeToRemove?.();
+	}, [
+		isParentPresent,
+		propagate,
+		renderedChildren.length,
+		safeToRemove
+	]);
+	/**
+	* When every exit completes, we re-render to remove the exited children
+	* and store onExitComplete here. It fires from the cleanup of an effect
+	* keyed on the rendered children, so it runs in the commit that removes
+	* them (or when we unmount), after their own effect cleanups.
+	*/
+	const pendingExitComplete = (0, import_react.useRef)();
+	(0, import_react.useEffect)(() => () => {
+		const callback = pendingExitComplete.current;
+		pendingExitComplete.current = void 0;
+		callback?.();
+	}, [renderedChildren]);
+	useIsomorphicLayoutEffect(() => {
+		isInitialRender.current = false;
+		/**
+		* Update complete status of exiting children.
+		*/
+		for (let i = 0; i < renderedChildren.length; i++) {
+			const key = getChildKey(renderedChildren[i]);
+			if (!presentKeys.includes(key)) {
+				if (exitComplete.get(key) !== true) exitComplete.set(key, false);
+			} else {
+				exitComplete.delete(key);
+				exitingComponents.current.delete(key);
+			}
+		}
+	}, [
+		renderedChildren,
+		presentKeys.length,
+		presentKeys.join("-")
+	]);
+	const exitingChildren = [];
+	if (presentChildren !== diffedChildren) {
+		let nextChildren = [...presentChildren];
+		/**
+		* Loop through all the currently rendered components and decide which
+		* are exiting.
+		*
+		* Exiting children are reinserted directly after the child they
+		* previously followed. Splicing at their index within the previously
+		* rendered children, as we used to, indexes into the wrong list: it
+		* can interleave them with entering children and push present children
+		* to new positions, remounting them (#3746).
+		*/
+		let insertionIndex = 0;
+		for (const child of renderedChildren) {
+			const presentIndex = presentKeys.indexOf(getChildKey(child));
+			if (presentIndex === -1) {
+				nextChildren.splice(insertionIndex++, 0, child);
+				exitingChildren.push(child);
+			} else insertionIndex = presentIndex + exitingChildren.length + 1;
+		}
+		/**
+		* Once every exiting child has finished animating out, remove them
+		* all at once. Otherwise, if we're in "wait" mode, we want to only
+		* render the exiting children until they've all exited.
+		*/
+		if (exitingChildren.every((child) => exitComplete.get(getChildKey(child)))) nextChildren = presentChildren;
+		else if (mode === "wait") nextChildren = exitingChildren;
+		setRenderedChildren(onlyElements(nextChildren));
+		setDiffedChildren(presentChildren);
+		/**
+		* Early return to ensure once we've set state with the latest diffed
+		* children, we can immediately re-render.
+		*/
+		return null;
+	}
+	/**
+	* If we've been provided a forceRender function by the LayoutGroupContext,
+	* we can use it to force a re-render amongst all surrounding components once
+	* all components have finished animating out.
+	*/
+	const { forceRender } = (0, import_react.useContext)(LayoutGroupContext);
+	return (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: renderedChildren.map((child) => {
+		const key = getChildKey(child);
+		const isPresent = propagate && !isParentPresent ? false : presentChildren === renderedChildren || presentKeys.includes(key);
+		const onExit = () => {
+			if (exitingComponents.current.has(key)) return;
+			if (exitComplete.has(key)) {
+				exitingComponents.current.add(key);
+				exitComplete.set(key, true);
+			} else return;
+			let isEveryExitComplete = true;
+			exitComplete.forEach((isExitComplete) => {
+				if (!isExitComplete) isEveryExitComplete = false;
+			});
+			if (isEveryExitComplete) {
+				forceRender?.();
+				/**
+				* Re-diff rather than setting the children to render
+				* directly: this update can be applied after a
+				* transition has committed new children, so any
+				* children read now could be stale by then.
+				*/
+				setDiffedChildren([]);
+				propagate && safeToRemove?.();
+				pendingExitComplete.current = onExitComplete;
+			}
+		};
+		return (0, import_jsx_runtime.jsx)(PresenceChild, {
+			isPresent,
+			initial: !isInitialRender.current || initial ? void 0 : false,
+			custom,
+			presenceAffectsLayout,
+			mode,
+			root,
+			onExitComplete: isPresent ? void 0 : onExit,
+			anchorX,
+			anchorY,
+			children: child
+		}, key);
+	}) });
+};
 //#endregion
 //#region node_modules/framer-motion/dist/es/context/LazyContext.mjs
 var LazyContext = /* @__PURE__ */ (0, import_react.createContext)({ strict: false });
@@ -11419,4 +12141,110 @@ var motion = /*@__PURE__*/ createMotionProxy(/* @__PURE__ */ Object.assign({}, a
 	MeasureLayout
 } }), createDomVisualElement);
 //#endregion
-export { motion as t };
+//#region node_modules/framer-motion/dist/es/value/use-motion-value.mjs
+/**
+* Creates a `MotionValue` to track the state and velocity of a value.
+*
+* Usually, these are created automatically. For advanced use-cases, like use with `useTransform`, you can create `MotionValue`s externally and pass them into the animated component via the `style` prop.
+*
+* ```jsx
+* export const MyComponent = () => {
+*   const scale = useMotionValue(1)
+*
+*   return <motion.div style={{ scale }} />
+* }
+* ```
+*
+* @param initial - The initial state.
+*
+* @public
+*/
+function useMotionValue(initial) {
+	const value = useConstant(() => motionValue(initial));
+	/**
+	* If this motion value is being used in static mode, like on
+	* the Framer canvas, force components to rerender when the motion
+	* value is updated.
+	*/
+	const { isStatic } = (0, import_react.useContext)(MotionConfigContext);
+	if (isStatic) {
+		const [, setLatest] = (0, import_react.useState)(initial);
+		(0, import_react.useEffect)(() => value.on("change", setLatest), []);
+	}
+	return value;
+}
+//#endregion
+//#region node_modules/framer-motion/dist/es/value/use-combine-values.mjs
+function useCombineMotionValues(values, combineValues) {
+	/**
+	* Initialise the returned motion value. This remains the same between renders.
+	*/
+	const value = useMotionValue(combineValues());
+	/**
+	* Create a function that will update the template motion value with the latest values.
+	* This is pre-bound so whenever a motion value updates it can schedule its
+	* execution in Framesync. If it's already been scheduled it won't be fired twice
+	* in a single frame.
+	*/
+	const updateValue = () => value.set(combineValues());
+	/**
+	* Synchronously update the motion value with the latest values during the render.
+	* This ensures that within a React render, the styles applied to the DOM are up-to-date.
+	*/
+	updateValue();
+	/**
+	* Subscribe to all motion values found within the template. Whenever any of them change,
+	* schedule an update.
+	*/
+	useIsomorphicLayoutEffect(() => {
+		const scheduleUpdate = () => frame.preRender(updateValue, false, true);
+		const subscriptions = values.map((v) => v.on("change", scheduleUpdate));
+		/**
+		* Catch up on changes made while unsubscribed. A source can change
+		* between render and this subscription (e.g. in a child's layout
+		* effect), and Strict Mode or <Activity> can re-run this effect
+		* without a render after the cleanup cancelled a scheduled update.
+		*/
+		updateValue();
+		return () => {
+			subscriptions.forEach((unsubscribe) => unsubscribe());
+			cancelFrame(updateValue);
+		};
+	});
+	return value;
+}
+//#endregion
+//#region node_modules/framer-motion/dist/es/value/use-computed.mjs
+function useComputed(compute) {
+	/**
+	* Open session of collectMotionValues. Any MotionValue that calls get()
+	* will be saved into this array.
+	*/
+	collectMotionValues.current = [];
+	compute();
+	const value = useCombineMotionValues(collectMotionValues.current, compute);
+	/**
+	* Synchronously close session of collectMotionValues.
+	*/
+	collectMotionValues.current = void 0;
+	return value;
+}
+//#endregion
+//#region node_modules/framer-motion/dist/es/value/use-follow-value.mjs
+function useFollow(source, options, attach) {
+	const { isStatic } = (0, import_react.useContext)(MotionConfigContext);
+	const getFromSource = () => isMotionValue(source) ? source.get() : source;
+	if (isStatic) return useComputed(getFromSource);
+	const value = useMotionValue(getFromSource());
+	(0, import_react.useInsertionEffect)(() => {
+		return attach(value, source, options);
+	}, [value, JSON.stringify(options)]);
+	return value;
+}
+//#endregion
+//#region node_modules/framer-motion/dist/es/value/use-spring.mjs
+function useSpring(source, options = {}) {
+	return useFollow(source, options, attachSpring);
+}
+//#endregion
+export { AnimatePresence as i, useMotionValue as n, motion as r, useSpring as t };

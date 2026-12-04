@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import { motion } from "motion/react";
 import { About } from "@/components/About";
 import { AboutToSkillsWave } from "@/components/AboutToSkillsWave";
+import { Certificates } from "@/components/Certificates";
 import { ConnectStage } from "@/components/ConnectStage";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -81,11 +81,7 @@ export function Home() {
   }, [ready]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: reduced ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <>
       <IntroAnimation />
       <main>
         <div id="work-stage" ref={stage} className="hero-stage">
@@ -121,9 +117,10 @@ export function Home() {
           <About />
           <Skills />
         </AboutToSkillsWave>
+        <Certificates />
         <section id="connect" className="border-t border-line">
           <div className="px-5 pb-4 pt-20 md:px-10 md:pt-28">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">04 / Connect</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">05 / Connect</p>
             <h2 className="mt-3 font-display text-section font-medium leading-[0.9] tracking-[-0.045em]">
               LET'S CONNECT
             </h2>
@@ -132,6 +129,6 @@ export function Home() {
         </section>
       </main>
       <Footer />
-    </motion.div>
+    </>
   );
 }
