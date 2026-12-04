@@ -3,8 +3,8 @@ import { C as require_jsx_runtime, Y as require_react } from "../_libs/@tanstack
 import { S as ArrowUp, _ as Copy, y as Check } from "../_libs/lucide-react.mjs";
 import { i as AnimatePresence } from "../_libs/framer-motion+[...].mjs";
 import { t as motion } from "../_libs/motion.mjs";
-import { c as scrollToTarget, i as useReducedMotion, r as siteConfig, s as scrollToSection } from "./router-m12bupR_.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/projects-9DDnIZ-0.js
+import { c as scrollToTarget, i as useReducedMotion, r as siteConfig, s as scrollToSection } from "./router-B2WWP5iK.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/projects-D17CyWSk.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function useInView(options) {
@@ -172,9 +172,9 @@ function Footer() {
 			className: "mx-auto w-full max-w-[90rem]",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between gap-4 sm:gap-8 md:justify-start md:gap-16 lg:gap-24",
+					className: "flex items-center justify-between gap-4 sm:gap-8 md:gap-12",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
-						className: "font-display text-[clamp(2.85rem,10vw,8.6rem)] font-bold leading-[0.88] tracking-[-0.045em] text-fg",
+						className: "shrink-0 font-display text-[clamp(2.85rem,10vw,8.6rem)] font-bold leading-[0.88] tracking-[-0.045em] text-fg",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "block overflow-hidden pb-1",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.span, {
@@ -236,7 +236,7 @@ function Footer() {
 							delay: reduced ? 0 : .2,
 							ease
 						},
-						className: "relative flex shrink-0 items-center justify-center",
+						className: "relative flex shrink-0 items-center justify-center md:flex-1",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.button, {
 							ref: heartRef,
 							type: "button",
@@ -251,7 +251,7 @@ function Footer() {
 								stiffness: 260,
 								damping: 18
 							},
-							className: "relative flex h-24 w-24 items-center justify-center outline-none sm:h-36 sm:w-36 md:h-48 md:w-48 lg:h-60 lg:w-60",
+							className: "relative flex h-24 w-24 items-center justify-center outline-none sm:h-36 sm:w-36 md:h-60 md:w-60 lg:h-72 lg:w-72 xl:h-80 xl:w-80",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 								viewBox: "0 0 24 24",
 								fill: "none",

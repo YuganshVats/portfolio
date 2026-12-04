@@ -3,11 +3,11 @@ import { C as require_jsx_runtime, Y as require_react, b as Link } from "../_lib
 import { C as ArrowUpRight, T as ArrowDownRight, a as School, b as BriefcaseBusiness, f as GraduationCap, g as ExternalLink, i as Star, o as Play, p as GitCommitHorizontal, s as Pause, u as Landmark, v as ChevronDown } from "../_libs/lucide-react.mjs";
 import { i as AnimatePresence, n as useMotionValue, t as useSpring } from "../_libs/framer-motion+[...].mjs";
 import { t as motion } from "../_libs/motion.mjs";
-import { i as useReducedMotion, o as getLenis, r as siteConfig, s as scrollToSection, u as useLenisReady } from "./router-m12bupR_.mjs";
-import { a as github_default, c as projects, l as useInView, n as MagneticButton, o as instagram_default, r as getFeaturedProjects, s as linkedin_default, t as Footer } from "./projects-9DDnIZ-0.mjs";
+import { i as useReducedMotion, o as getLenis, r as siteConfig, s as scrollToSection, u as useLenisReady } from "./router-B2WWP5iK.mjs";
+import { a as github_default, c as projects, l as useInView, n as MagneticButton, o as instagram_default, r as getFeaturedProjects, s as linkedin_default, t as Footer } from "./projects-D17CyWSk.mjs";
 import { r as gsapWithCSS } from "../_libs/gsap.mjs";
 import { _ as siPython, a as siFigma, b as siTypescript, c as siGithub, d as siMongodb, f as siMysql, g as siPostman, h as siOpenjdk, i as siExpress, l as siHtml5, m as siNodedotjs, n as siCplusplus, o as siFirebase, p as siNextdotjs, r as siCss, s as siGit, t as siBootstrap, u as siJavascript, v as siReact, y as siTailwindcss } from "../_libs/simple-icons.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-DBnP9JzS.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-Bo_xrK_k.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var timeline = [
@@ -1390,7 +1390,7 @@ var SAMPLE_REPOS = [{
 	html_url: siteConfig.github.url,
 	isPlaceholder: true
 }];
-var cardBase$1 = "rounded-2xl border border-white/10 bg-[#0b0d11]/90 p-3.5 text-center shadow-[0_18px_45px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-colors duration-300 hover:border-white/30 sm:p-4";
+var cardBase$1 = "rounded-2xl border border-white/10 bg-[#0b0d11]/95 p-3.5 text-center shadow-[0_14px_32px_rgba(0,0,0,0.45)] transition-colors duration-300 hover:border-white/30 sm:p-4 lg:bg-[#0b0d11]/90 lg:backdrop-blur-xl";
 function GitHubSection({ activeOverride }) {
 	const { ref, inView } = useInView({
 		once: true,
@@ -1834,7 +1834,7 @@ function MusicPlayer({ track, activeId, onActivate, tilt = -3, bounds }) {
 			zIndex: 30
 		} : void 0,
 		whileTap: { scale: .98 },
-		className: `w-[min(100%,232px)] rounded-2xl border border-white/15 bg-white/[0.08] p-3 shadow-[0_14px_38px_rgba(0,0,0,0.45)] backdrop-blur-xl ${bounds && canDrag ? "cursor-grab active:cursor-grabbing" : ""}`,
+		className: `w-[min(100%,232px)] rounded-2xl border border-white/15 bg-[#121216]/95 p-3 shadow-[0_12px_30px_rgba(0,0,0,0.4)] lg:bg-white/[0.08] lg:backdrop-blur-xl ${bounds && canDrag ? "cursor-grab active:cursor-grabbing" : ""}`,
 		style: { rotate: tilt },
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("audio", {
@@ -2065,7 +2065,7 @@ function InstagramSection({ activeOverride }) {
 		]
 	});
 }
-var cardBase = "rounded-2xl border border-white/10 bg-[#0d1118]/88 p-3.5 text-center shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-colors duration-300 hover:border-[#0A66C2]/60 sm:p-4";
+var cardBase = "rounded-2xl border border-white/10 bg-[#0d1118]/95 p-3.5 text-center shadow-[0_14px_32px_rgba(0,0,0,0.4)] transition-colors duration-300 hover:border-[#0A66C2]/60 sm:p-4 lg:bg-[#0d1118]/88 lg:backdrop-blur-xl";
 function LinkedInSection({ activeOverride }) {
 	const { ref, inView } = useInView({
 		once: true,
@@ -2439,20 +2439,23 @@ function ConnectStage() {
 					opacity: 1,
 					scale: 1,
 					yPercent: 0,
+					force3D: true,
 					pointerEvents: "auto",
 					zIndex: 3
 				});
 				gsap.set(l1, {
 					opacity: 0,
-					scale: .94,
-					yPercent: 10,
+					scale: .96,
+					yPercent: 6,
+					force3D: true,
 					pointerEvents: "none",
 					zIndex: 2
 				});
 				gsap.set(l2, {
 					opacity: 0,
-					scale: .94,
-					yPercent: 10,
+					scale: .96,
+					yPercent: 6,
+					force3D: true,
 					pointerEvents: "none",
 					zIndex: 1
 				});
@@ -2461,12 +2464,13 @@ function ConnectStage() {
 					start: "top top",
 					end: "+=220%",
 					pin: true,
-					scrub: .65,
+					anticipatePin: 1,
+					scrub: .9,
 					refreshPriority: -2,
 					invalidateOnRefresh: true,
 					onUpdate: (self) => {
 						const p = self.progress;
-						const next = p < .36 ? 0 : p < .8 ? 1 : 2;
+						const next = p < .3 ? 0 : p < .72 ? 1 : 2;
 						setActiveScene((prev) => prev === next ? prev : next);
 						l0.style.pointerEvents = next === 0 ? "auto" : "none";
 						l1.style.pointerEvents = next === 1 ? "auto" : "none";
@@ -2478,8 +2482,9 @@ function ConnectStage() {
 				} });
 				tl.to(l0, {
 					opacity: 0,
-					scale: .92,
-					yPercent: -6,
+					scale: .95,
+					yPercent: -4,
+					force3D: true,
 					duration: .24,
 					ease: "power2.inOut"
 				}, .24);
@@ -2487,13 +2492,15 @@ function ConnectStage() {
 					opacity: 1,
 					scale: 1,
 					yPercent: 0,
+					force3D: true,
 					duration: .24,
 					ease: "power2.out"
 				}, .26);
 				tl.to(l1, {
 					opacity: 0,
-					scale: .92,
-					yPercent: -6,
+					scale: .95,
+					yPercent: -4,
+					force3D: true,
 					duration: .24,
 					ease: "power2.inOut"
 				}, .7);
@@ -2501,6 +2508,7 @@ function ConnectStage() {
 					opacity: 1,
 					scale: 1,
 					yPercent: 0,
+					force3D: true,
 					duration: .24,
 					ease: "power2.out"
 				}, .72);
@@ -2528,17 +2536,17 @@ function ConnectStage() {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-connect-layer": "0",
-				className: reduced ? "relative" : "absolute inset-0",
+				className: reduced ? "relative" : "absolute inset-0 will-change-transform",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InstagramSection, { activeOverride: !reduced ? activeScene === 0 : void 0 })
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-connect-layer": "1",
-				className: reduced ? "relative" : "absolute inset-0",
+				className: reduced ? "relative" : "absolute inset-0 will-change-transform",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LinkedInSection, { activeOverride: !reduced ? activeScene === 1 : void 0 })
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-connect-layer": "2",
-				className: reduced ? "relative" : "absolute inset-0",
+				className: reduced ? "relative" : "absolute inset-0 will-change-transform",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitHubSection, { activeOverride: !reduced ? activeScene === 2 : void 0 })
 			})
 		]

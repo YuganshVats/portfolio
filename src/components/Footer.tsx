@@ -86,9 +86,9 @@ export function Footer() {
       className="relative border-t border-line bg-bg px-5 pb-8 pt-20 md:px-10 md:pb-10 md:pt-28"
     >
       <div className="mx-auto w-full max-w-[90rem]">
-        {/* Heading + aligned hollow red LED heart on right side (mobile & desktop) */}
-        <div className="flex items-center justify-between gap-4 sm:gap-8 md:justify-start md:gap-16 lg:gap-24">
-          <h2 className="font-display text-[clamp(2.85rem,10vw,8.6rem)] font-bold leading-[0.88] tracking-[-0.045em] text-fg">
+        {/* Heading + aligned hollow red LED heart on right side */}
+        <div className="flex items-center justify-between gap-4 sm:gap-8 md:gap-12">
+          <h2 className="shrink-0 font-display text-[clamp(2.85rem,10vw,8.6rem)] font-bold leading-[0.88] tracking-[-0.045em] text-fg">
             <span className="block overflow-hidden pb-1">
               <motion.span
                 className="block"
@@ -116,7 +116,7 @@ export function Footer() {
             initial={reduced ? false : { opacity: 0, scale: 0.85 }}
             animate={inView || reduced ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.85 }}
             transition={{ duration: reduced ? 0 : 0.85, delay: reduced ? 0 : 0.2, ease }}
-            className="relative flex shrink-0 items-center justify-center"
+            className="relative flex shrink-0 items-center justify-center md:flex-1"
           >
             <motion.button
               ref={heartRef}
@@ -128,7 +128,7 @@ export function Footer() {
               aria-label="Send appreciation"
               whileTap={reduced ? undefined : { scale: 0.94 }}
               transition={{ type: "spring", stiffness: 260, damping: 18 }}
-              className="relative flex h-24 w-24 items-center justify-center outline-none sm:h-36 sm:w-36 md:h-48 md:w-48 lg:h-60 lg:w-60"
+              className="relative flex h-24 w-24 items-center justify-center outline-none sm:h-36 sm:w-36 md:h-60 md:w-60 lg:h-72 lg:w-72 xl:h-80 xl:w-80"
             >
               <svg viewBox="0 0 24 24" fill="none" className="h-full w-full">
                 <defs>

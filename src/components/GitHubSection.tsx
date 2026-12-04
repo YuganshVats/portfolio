@@ -50,7 +50,7 @@ const SAMPLE_REPOS: Repo[] = [
 ];
 
 const cardBase =
-  "rounded-2xl border border-white/10 bg-[#0b0d11]/90 p-3.5 text-center shadow-[0_18px_45px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-colors duration-300 hover:border-white/30 sm:p-4";
+  "rounded-2xl border border-white/10 bg-[#0b0d11]/95 p-3.5 text-center shadow-[0_14px_32px_rgba(0,0,0,0.45)] transition-colors duration-300 hover:border-white/30 sm:p-4 lg:bg-[#0b0d11]/90 lg:backdrop-blur-xl";
 
 export function GitHubSection({ activeOverride }: { activeOverride?: boolean }) {
   const { ref, inView } = useInView<HTMLElement>({ once: true, threshold: 0.16 });

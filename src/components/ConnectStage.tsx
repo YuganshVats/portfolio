@@ -30,9 +30,9 @@ export function ConnectStage() {
         const l2 = stage.querySelector<HTMLElement>('[data-connect-layer="2"]');
         if (!l0 || !l1 || !l2) return;
 
-        gsap.set(l0, { opacity: 1, scale: 1, yPercent: 0, pointerEvents: "auto", zIndex: 3 });
-        gsap.set(l1, { opacity: 0, scale: 0.94, yPercent: 10, pointerEvents: "none", zIndex: 2 });
-        gsap.set(l2, { opacity: 0, scale: 0.94, yPercent: 10, pointerEvents: "none", zIndex: 1 });
+        gsap.set(l0, { opacity: 1, scale: 1, yPercent: 0, force3D: true, pointerEvents: "auto", zIndex: 3 });
+        gsap.set(l1, { opacity: 0, scale: 0.96, yPercent: 6, force3D: true, pointerEvents: "none", zIndex: 2 });
+        gsap.set(l2, { opacity: 0, scale: 0.96, yPercent: 6, force3D: true, pointerEvents: "none", zIndex: 1 });
 
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -40,12 +40,13 @@ export function ConnectStage() {
             start: "top top",
             end: "+=220%",
             pin: true,
-            scrub: 0.65,
+            anticipatePin: 1,
+            scrub: 0.9,
             refreshPriority: -2,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const p = self.progress;
-              const next = p < 0.36 ? 0 : p < 0.8 ? 1 : 2;
+              const next = p < 0.3 ? 0 : p < 0.72 ? 1 : 2;
               setActiveScene((prev) => (prev === next ? prev : next));
               l0.style.pointerEvents = next === 0 ? "auto" : "none";
               l1.style.pointerEvents = next === 1 ? "auto" : "none";
@@ -59,13 +60,13 @@ export function ConnectStage() {
 
         // 0.00 -> 0.24: Hold Instagram
         // 0.24 -> 0.48: Smooth transition Instagram -> LinkedIn
-        tl.to(l0, { opacity: 0, scale: 0.92, yPercent: -6, duration: 0.24, ease: "power2.inOut" }, 0.24);
-        tl.to(l1, { opacity: 1, scale: 1, yPercent: 0, duration: 0.24, ease: "power2.out" }, 0.26);
+        tl.to(l0, { opacity: 0, scale: 0.95, yPercent: -4, force3D: true, duration: 0.24, ease: "power2.inOut" }, 0.24);
+        tl.to(l1, { opacity: 1, scale: 1, yPercent: 0, force3D: true, duration: 0.24, ease: "power2.out" }, 0.26);
 
         // 0.48 -> 0.70: Hold LinkedIn
         // 0.70 -> 0.94: Smooth transition LinkedIn -> GitHub
-        tl.to(l1, { opacity: 0, scale: 0.92, yPercent: -6, duration: 0.24, ease: "power2.inOut" }, 0.7);
-        tl.to(l2, { opacity: 1, scale: 1, yPercent: 0, duration: 0.24, ease: "power2.out" }, 0.72);
+        tl.to(l1, { opacity: 0, scale: 0.95, yPercent: -4, force3D: true, duration: 0.24, ease: "power2.inOut" }, 0.7);
+        tl.to(l2, { opacity: 1, scale: 1, yPercent: 0, force3D: true, duration: 0.24, ease: "power2.out" }, 0.72);
         tl.to({}, { duration: 0.06 }, 0.94);
       }, stage);
 
@@ -93,13 +94,13 @@ export function ConnectStage() {
       ref={stageRef}
       className={`relative ${reduced ? "" : "h-[100dvh] overflow-hidden"}`}
     >
-      <div data-connect-layer="0" className={reduced ? "relative" : "absolute inset-0"}>
+      <div data-connect-layer="0" className={reduced ? "relative" : "absolute inset-0 will-change-transform"}>
         <InstagramSection activeOverride={!reduced ? activeScene === 0 : undefined} />
       </div>
-      <div data-connect-layer="1" className={reduced ? "relative" : "absolute inset-0"}>
+      <div data-connect-layer="1" className={reduced ? "relative" : "absolute inset-0 will-change-transform"}>
         <LinkedInSection activeOverride={!reduced ? activeScene === 1 : undefined} />
       </div>
-      <div data-connect-layer="2" className={reduced ? "relative" : "absolute inset-0"}>
+      <div data-connect-layer="2" className={reduced ? "relative" : "absolute inset-0 will-change-transform"}>
         <GitHubSection activeOverride={!reduced ? activeScene === 2 : undefined} />
       </div>
     </div>

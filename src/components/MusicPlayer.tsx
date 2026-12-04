@@ -71,7 +71,7 @@ export function MusicPlayer({ track, activeId, onActivate, tilt = -3, bounds }: 
       dragMomentum={false}
       whileHover={canDrag ? { scale: 1.04, zIndex: 30 } : undefined}
       whileTap={{ scale: 0.98 }}
-      className={`w-[min(100%,232px)] rounded-2xl border border-white/15 bg-white/[0.08] p-3 shadow-[0_14px_38px_rgba(0,0,0,0.45)] backdrop-blur-xl ${
+      className={`w-[min(100%,232px)] rounded-2xl border border-white/15 bg-[#121216]/95 p-3 shadow-[0_12px_30px_rgba(0,0,0,0.4)] lg:bg-white/[0.08] lg:backdrop-blur-xl ${
         bounds && canDrag ? "cursor-grab active:cursor-grabbing" : ""
       }`}
       style={{ rotate: tilt }}

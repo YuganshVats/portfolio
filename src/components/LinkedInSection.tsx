@@ -10,7 +10,7 @@ import { MagneticButton } from "@/components/MagneticButton";
 import { useInView } from "@/hooks/useInView";
 
 const cardBase =
-  "rounded-2xl border border-white/10 bg-[#0d1118]/88 p-3.5 text-center shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-colors duration-300 hover:border-[#0A66C2]/60 sm:p-4";
+  "rounded-2xl border border-white/10 bg-[#0d1118]/95 p-3.5 text-center shadow-[0_14px_32px_rgba(0,0,0,0.4)] transition-colors duration-300 hover:border-[#0A66C2]/60 sm:p-4 lg:bg-[#0d1118]/88 lg:backdrop-blur-xl";
 
 export function LinkedInSection({ activeOverride }: { activeOverride?: boolean }) {
   const { ref, inView } = useInView<HTMLElement>({ once: true, threshold: 0.18 });
