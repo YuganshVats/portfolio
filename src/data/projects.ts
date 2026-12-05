@@ -30,43 +30,64 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  {
-    slug: "northline",
-    number: "01",
-    title: "Northline",
-    category: "Concept",
-    year: "Sample",
-    summary: "An editorial reading layout. Sample only — replace with a real project.",
-    overview:
-      "A placeholder study for a long-form reading page: a large title, a narrow measure, and images that sit in the text instead of above it. Swap this copy for what you actually built.",
-    features: [
-      "Sample feature — describe a real part of the project.",
-      "Sample feature — what someone can do with it.",
-      "Sample feature — a constraint you designed around.",
-    ],
-    tech: ["TypeScript", "React", "CSS"],
-    image: "/images/project-01.jpg",
-    imageAlt: "Sample architectural photograph used as a project stand-in",
-    width: 1600,
-    height: 1100,
-    gallery: [
-      {
-        src: "/images/project-01.jpg",
-        alt: "Sample architectural photograph",
-        width: 1600,
-        height: 1100,
-      },
-      {
-        src: "/images/scrap-campus.jpg",
-        alt: "Sample corridor photograph",
-        width: 1100,
-        height: 1400,
-      },
-    ],
-    hero: { rotation: 4, radius: 18 },
-    frameClass: "h-[58vw] md:h-[440px]",
-    spanClass: "md:col-span-7",
-  },
+ 
+{
+  slug: "srm-portal-helper",
+  number: "01",
+  title: "SRM Portal Helper",
+  category: "Browser Extension",
+  year: "2026",
+
+  summary:
+    "A powerful browser extension that enhances the SRM student portal with smart academic tools, automation, and an in-browser machine learning CAPTCHA recognition model.",
+
+  overview:
+    "SRM Portal Helper is a productivity-focused Microsoft Edge extension designed to improve the student portal experience. It provides intelligent academic utilities, including attendance and grade calculators, customizable dark themes, and convenient portal enhancements. One of its core features is a custom CAPTCHA recognition model trained on 50,000 CAPTCHA images, designed to run directly in the browser without relying on external OCR services.",
+
+  features: [
+    "Custom CAPTCHA recognition model trained on 50,000 CAPTCHA images and executed directly in the browser.",
+    "Smart attendance calculator to track attendance and calculate allowable absences.",
+    "Grade target calculator to help students determine the marks needed to achieve their desired grades.",
+    "Customizable dark mode with dark and pitch-black themes.",
+    "Interactive floating action menu for quick access to extension features.",
+    "Individual feature controls and customizable extension settings."
+  ],
+
+  tech: [
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Machine Learning",
+    "ONNX Runtime",
+    "Microsoft Edge Extensions API"
+  ],
+
+  image: "/images/project-01.jpg",
+  imageAlt: "SRM Portal Helper browser extension interface displayed in Microsoft Edge",
+
+  width: 1600,
+  height: 1100,
+
+  gallery: [
+    {
+      src: "/images/project-01.jpg",
+      alt: "SRM Portal Helper extension interface",
+      width: 1600,
+      height: 1100,
+    },
+    {
+      src: "/images/srm-attendance.jpg",
+      alt: "SRM Portal Helper attendance calculator",
+      width: 1100,
+      height: 1400,
+    },
+  ],
+
+  hero: { rotation: 4, radius: 18 },
+  frameClass: "h-[58vw] md:h-[440px]",
+  spanClass: "md:col-span-7",
+},
+
   {
     slug: "field-notes",
     number: "02",
@@ -82,13 +103,13 @@ export const projects: Project[] = [
       "Sample feature — what you left out on purpose.",
     ],
     tech: ["React", "TypeScript"],
-    image: "/images/project-03.jpg",
+    image: "/images/spill.png",
     imageAlt: "Sample photograph of a concrete building",
     width: 1000,
     height: 1400,
     gallery: [
       {
-        src: "/images/project-03.jpg",
+        src: "/images/spill.png",
         alt: "Sample concrete architecture",
         width: 1000,
         height: 1400,
