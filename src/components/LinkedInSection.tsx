@@ -63,9 +63,8 @@ export function LinkedInSection({ activeOverride }: { activeOverride?: boolean }
               animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -24, y: 16 }}
               transition={{ duration: 0.65, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
               style={{ rotate: canDrag ? -4 : -2 }}
-              className={`${cardBase} flex flex-col items-center ${
-                canDrag ? "cursor-grab active:cursor-grabbing" : ""
-              } lg:pointer-events-auto lg:absolute lg:left-2 lg:top-[14%] lg:w-[255px]`}
+              className={`${cardBase} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""
+                } lg:pointer-events-auto lg:absolute lg:left-2 lg:top-[14%] lg:w-[255px]`}
             >
               <img
                 src={siteConfig.profileImage}
@@ -108,9 +107,8 @@ export function LinkedInSection({ activeOverride }: { activeOverride?: boolean }
               animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: 24, y: 16 }}
               transition={{ duration: 0.65, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
               style={{ rotate: canDrag ? 4 : 2 }}
-              className={`${cardBase} flex flex-col items-center ${
-                canDrag ? "cursor-grab active:cursor-grabbing" : ""
-              } lg:pointer-events-auto lg:absolute lg:right-2 lg:top-[12%] lg:w-[265px]`}
+              className={`${cardBase} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""
+                } lg:pointer-events-auto lg:absolute lg:right-2 lg:top-[12%] lg:w-[265px]`}
             >
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#0A66C2]/40 bg-[#0A66C2]/15 text-[#60a5fa] sm:h-9 sm:w-9">
                 <BriefcaseBusiness size={15} aria-hidden="true" />
@@ -179,9 +177,8 @@ export function LinkedInSection({ activeOverride }: { activeOverride?: boolean }
               animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -20, y: 24 }}
               transition={{ duration: 0.65, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
               style={{ rotate: canDrag ? 3 : 2 }}
-              className={`${cardBase} flex flex-col items-center ${
-                canDrag ? "cursor-grab active:cursor-grabbing" : ""
-              } lg:pointer-events-auto lg:absolute lg:bottom-[10%] lg:left-6 lg:w-[250px]`}
+              className={`${cardBase} flex flex-col items-center ${canDrag ? "cursor-grab active:cursor-grabbing" : ""
+                } lg:pointer-events-auto lg:absolute lg:bottom-[10%] lg:left-6 lg:w-[250px]`}
             >
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#0A66C2]/40 bg-[#0A66C2]/15 text-[#60a5fa] sm:h-9 sm:w-9">
                 <GraduationCap size={15} aria-hidden="true" />
@@ -209,12 +206,11 @@ export function LinkedInSection({ activeOverride }: { activeOverride?: boolean }
               animate={active ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: 20, y: 24 }}
               transition={{ duration: 0.65, delay: 0.62, ease: [0.16, 1, 0.3, 1] }}
               style={{ rotate: canDrag ? -5 : -2 }}
-              className={`rounded-2xl border border-white/10 bg-[#0d1118]/88 p-2 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-colors duration-300 hover:border-[#0A66C2]/60 sm:p-2.5 ${
-                canDrag ? "cursor-grab active:cursor-grabbing" : ""
-              } lg:pointer-events-auto lg:absolute lg:bottom-[8%] lg:right-6 lg:w-[255px]`}
+              className={`rounded-2xl border border-white/10 bg-[#0d1118]/88 p-2 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-colors duration-300 hover:border-[#0A66C2]/60 sm:p-2.5 ${canDrag ? "cursor-grab active:cursor-grabbing" : ""
+                } lg:pointer-events-auto lg:absolute lg:bottom-[8%] lg:right-6 lg:w-[255px]`}
             >
               <img
-                src="/images/scrap-paper.jpg"
+                src="/images/certificates/co.jpg"
                 alt="Certificate"
                 draggable={false}
                 className="h-auto w-full rounded-xl object-contain"

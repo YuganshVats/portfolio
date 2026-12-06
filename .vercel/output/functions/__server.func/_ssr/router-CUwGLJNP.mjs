@@ -1,10 +1,12 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { HeadContent, Link, Outlet, Scripts, createFileRoute, createRootRoute, createRouter, lazyRouteComponent, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
-import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import { AtSign, FileText, FolderKanban, House, Layers, Menu, TriangleAlert, UserRound, X } from "lucide-react";
-import { z } from "zod";
-import { AnimatePresence, motion } from "motion/react";
-//#region \0rolldown/runtime.js
+import { i as __toESM } from "../_runtime.mjs";
+import { C as require_jsx_runtime, S as useRouter, Y as require_react, _ as lazyRouteComponent, b as Link, d as Scripts, f as HeadContent, g as Outlet, h as createRouter, p as useRouterState, v as createFileRoute, x as useNavigate, y as createRootRoute } from "../_libs/@tanstack/react-router+[...].mjs";
+import { c as Menu, d as House, h as FileText, l as Layers, m as FolderKanban, n as UserRound, r as TriangleAlert, t as X, x as AtSign } from "../_libs/lucide-react.mjs";
+import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
+import { i as AnimatePresence } from "../_libs/framer-motion+[...].mjs";
+import { t as motion } from "../_libs/motion.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/router-CUwGLJNP.js
+var import_react = /* @__PURE__ */ __toESM(require_react());
+var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
 var __exportAll = (all, no_symbols) => {
 	let target = {};
@@ -15,9 +17,7 @@ var __exportAll = (all, no_symbols) => {
 	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
 	return target;
 };
-//#endregion
-//#region src/hooks/useLenis.ts
-var LenisReadyContext = createContext(false);
+var LenisReadyContext = (0, import_react.createContext)(false);
 var instance = null;
 function setLenisInstance(next) {
 	instance = next;
@@ -26,7 +26,7 @@ function getLenis() {
 	return instance;
 }
 function useLenisReady() {
-	return useContext(LenisReadyContext);
+	return (0, import_react.useContext)(LenisReadyContext);
 }
 function scrollToTarget(target, offset = 0) {
 	const lenis = getLenis();
@@ -62,8 +62,6 @@ function scrollToSection(id) {
 	const node = document.getElementById(id);
 	if (node) scrollToTarget(node, -12);
 }
-//#endregion
-//#region src/lib/error-component.tsx
 var FALLBACK_MESSAGE = "An unexpected error occurred. Try reloading the page.";
 function errorMessage(error) {
 	if (error instanceof Error && error.message) return error.message;
@@ -71,30 +69,28 @@ function errorMessage(error) {
 	return FALLBACK_MESSAGE;
 }
 function AppErrorComponent({ error }) {
-	return /* @__PURE__ */ jsxs("main", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 		className: "flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50",
 		children: [
-			/* @__PURE__ */ jsx("span", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 				className: "text-red-500",
 				"aria-hidden": "true",
-				children: /* @__PURE__ */ jsx(TriangleAlert, {
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, {
 					className: "size-10",
 					strokeWidth: 2
 				})
 			}),
-			/* @__PURE__ */ jsx("h1", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 				className: "text-lg font-semibold",
 				children: "Something went wrong"
 			}),
-			/* @__PURE__ */ jsx("p", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "max-w-md text-sm break-words text-zinc-500 dark:text-zinc-400",
 				children: errorMessage(error)
 			})
 		]
 	});
 }
-//#endregion
-//#region src/lib/preview-path-prefix.ts
 /**
 * Path-based preview hosts serve the dev server under `/{port_id}/` and strip
 * that prefix before forwarding, so SSR sees `/` while the browser URL keeps the
@@ -129,8 +125,6 @@ function previewPathRewrite() {
 	const prefix = previewPathPrefix(window.location.hostname, window.location.pathname);
 	return prefix ? prefixRewrite(prefix) : void 0;
 }
-//#endregion
-//#region src/lib/auth/provider.tsx
 /**
 * App-wide client provider mounted once near the root (in `src/routes/__root.tsx`):
 *
@@ -142,13 +136,9 @@ function previewPathRewrite() {
 * (e.g. a toast or theme provider) without churning the root shell.
 */
 function AuthProvider({ children }) {
-	return /* @__PURE__ */ jsx(Fragment, { children });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children });
 }
-//#endregion
-//#region src/lib/app-data/types.ts
 var CONNECTOR_TOKEN_READY_EVENT = "grok:connector-token-ready";
-//#endregion
-//#region src/lib/preview-embedder-origin.ts
 function isGrokEmbedderOrigin(origin) {
 	try {
 		const url = new URL(origin);
@@ -185,8 +175,6 @@ function resolveParentEmbedderOrigin(parentIsSelf, referrer, ancestorOrigin, gue
 	} catch {}
 	return null;
 }
-//#endregion
-//#region src/lib/preview-host-bridge.ts
 /**
 * Guest side of the grok-web ↔ sandbox preview postMessage bridge.
 *
@@ -194,21 +182,21 @@ function resolveParentEmbedderOrigin(parentIsSelf, referrer, ancestorOrigin, gue
 * Top-level runs (download/export, local `npm run dev`, deployed sites) noop.
 */
 var PREVIEW_BRIDGE_CHANNEL = "grok-preview-bridge";
-var EnvelopeSchema = z.object({
-	channel: z.literal(PREVIEW_BRIDGE_CHANNEL),
-	version: z.number().int().positive(),
-	type: z.string().min(1)
+var EnvelopeSchema = object({
+	channel: literal(PREVIEW_BRIDGE_CHANNEL),
+	version: number().int().positive(),
+	type: string().min(1)
 });
-var HelloSchema = EnvelopeSchema.extend({ type: z.literal("hello") });
+var HelloSchema = EnvelopeSchema.extend({ type: literal("hello") });
 var NavigateSchema = EnvelopeSchema.extend({
-	type: z.literal("navigate"),
-	path: z.string().min(1)
+	type: literal("navigate"),
+	path: string().min(1)
 });
 var HistorySchema = EnvelopeSchema.extend({
-	type: z.literal("history"),
-	delta: z.union([z.literal(-1), z.literal(1)])
+	type: literal("history"),
+	delta: union([literal(-1), literal(1)])
 });
-var ConnectorTokenReadySchema = EnvelopeSchema.extend({ type: z.literal("connector-token-ready") });
+var ConnectorTokenReadySchema = EnvelopeSchema.extend({ type: literal("connector-token-ready") });
 function isSafeBridgePath(path) {
 	if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return false;
 	try {
@@ -383,15 +371,13 @@ function collectRoutePathsFromTree(routeTree) {
 	walk(routeTree);
 	return [...paths];
 }
-//#endregion
-//#region src/components/preview-host-bridge.tsx
 /**
 * Mount once in `__root.tsx` so the Grok preview chrome can drive navigation
 * (and later receive registered routes). Noops when the app is not embedded.
 */
 function PreviewHostBridge() {
 	const router = useRouter();
-	useEffect(() => {
+	(0, import_react.useEffect)(() => {
 		return installPreviewHostBridge({
 			navigate: (path) => {
 				router.history.push(path);
@@ -401,11 +387,9 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-//#endregion
-//#region src/components/CustomCursor.tsx
 function CustomCursor() {
-	const dot = useRef(null);
-	useEffect(() => {
+	const dot = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
 		const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 		const node = dot.current;
 		if (!fine || !node) return;
@@ -426,17 +410,15 @@ function CustomCursor() {
 			document.removeEventListener("pointerover", over);
 		};
 	}, []);
-	return /* @__PURE__ */ jsx("div", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		ref: dot,
 		"aria-hidden": "true",
 		className: "pointer-events-none fixed left-0 top-0 z-[70] hidden h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fg mix-blend-difference transition-[width,height,background-color,border-color] duration-200 [.is-hot]:h-11 [.is-hot]:w-11 [.is-hot]:border [.is-hot]:border-fg [.is-hot]:bg-transparent md:block"
 	});
 }
-//#endregion
-//#region src/hooks/useReducedMotion.ts
 function useReducedMotion() {
-	const [reduced, setReduced] = useState(false);
-	useEffect(() => {
+	const [reduced, setReduced] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
 		const query = window.matchMedia("(prefers-reduced-motion: reduce)");
 		const update = () => setReduced(query.matches);
 		update();
@@ -445,13 +427,11 @@ function useReducedMotion() {
 	}, []);
 	return reduced;
 }
-//#endregion
-//#region src/config/siteConfig.ts
 var siteConfig = {
 	name: "Yugansh Vats",
 	shortName: "YV",
 	location: "Jhansi, India",
-	email: "yuagnshvats@gmail.com",
+	email: "yuganshvats@gmail.com",
 	tagline: "I design, develop & build digital experiences that make ideas come alive.",
 	bio: "I'm a developer, creative thinker, and technology enthusiast who loves turning ideas into meaningful digital experiences.",
 	about: "I like the stretch between an idea and the thing someone can actually use — the type, the timing, and the small decisions that make an interface feel considered.",
@@ -463,12 +443,12 @@ var siteConfig = {
 		"Making"
 	],
 	instagram: {
-		username: "yuganshvats",
-		url: "https://instagram.com/yuganshvats"
+		username: "yourusername",
+		url: "https://instagram.com/"
 	},
 	linkedin: {
 		name: "Yugansh Vats",
-		url: "https://www.linkedin.com/in/yuganshvats",
+		url: "https://www.linkedin.com/",
 		intro: "Building connections, sharing ideas, learning from people, and growing together."
 	},
 	github: {
@@ -501,8 +481,6 @@ var siteConfig = {
 		storageKey: "yv-intro-seen"
 	}
 };
-//#endregion
-//#region src/components/Navbar.tsx
 var items = [
 	{
 		id: "home",
@@ -535,23 +513,23 @@ function Navbar() {
 	const reduced = useReducedMotion();
 	const pathname = useRouterState({ select: (state) => state.location.pathname });
 	const navigate = useNavigate();
-	const [active, setActive] = useState("home");
-	const [hover, setHover] = useState(null);
-	const [hidden, setHidden] = useState(false);
-	const [open, setOpen] = useState(false);
-	const [box, setBox] = useState({
+	const [active, setActive] = (0, import_react.useState)("home");
+	const [hover, setHover] = (0, import_react.useState)(null);
+	const [hidden, setHidden] = (0, import_react.useState)(false);
+	const [open, setOpen] = (0, import_react.useState)(false);
+	const [box, setBox] = (0, import_react.useState)({
 		left: 0,
 		width: 0
 	});
-	useEffect(() => {
+	(0, import_react.useEffect)(() => {
 		if (!ready) return;
 		let kill = () => {};
 		let unsubscribe = () => {};
 		let cancelled = false;
 		(async () => {
-			const { getLenis } = await import("./useLenis-BZeiPK7z.js");
-			const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-			const { default: gsap } = await import("gsap");
+			const { getLenis } = await import("./useLenis-DAEhMrFi.mjs");
+			const { ScrollTrigger } = await import("../_libs/gsap.mjs").then((n) => n.n);
+			const { default: gsap } = await import("../_libs/gsap.mjs").then((n) => n.i);
 			if (cancelled) return;
 			gsap.registerPlugin(ScrollTrigger);
 			const lenis = getLenis();
@@ -584,7 +562,7 @@ function Navbar() {
 			unsubscribe();
 		};
 	}, [pathname, ready]);
-	useEffect(() => {
+	(0, import_react.useEffect)(() => {
 		const id = hover ?? (pathname === "/" ? active : null);
 		const node = id ? document.querySelector(`[data-nav="${id}"]`) : null;
 		const track = document.querySelector("[data-nav-track]");
@@ -612,16 +590,16 @@ function Navbar() {
 		}
 		scrollToSection(id);
 	};
-	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("div", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "pointer-events-none fixed inset-x-0 top-0 z-[65] h-px bg-line",
-		children: /* @__PURE__ */ jsx(ScrollLine, {})
-	}), /* @__PURE__ */ jsxs("header", {
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollLine, {})
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 		className: `fixed left-1/2 top-4 z-50 w-fit max-w-[calc(100%-1.5rem)] -translate-x-1/2 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${hidden && !open ? "-translate-y-[140%]" : "translate-y-0"}`,
-		children: [/* @__PURE__ */ jsxs("nav", {
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
 			"aria-label": "Primary",
 			className: "flex items-center gap-2.5 rounded-full border border-white/15 bg-black/60 px-3.5 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl",
 			children: [
-				/* @__PURE__ */ jsxs(Link, {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
 					to: "/",
 					"aria-label": `${siteConfig.name}, home`,
 					className: "flex items-center gap-3 pl-0.5 pr-1.5",
@@ -631,20 +609,20 @@ function Navbar() {
 							scrollToSection("home");
 						}
 					},
-					children: [/* @__PURE__ */ jsx("span", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-fg font-display text-xs font-bold tracking-tight text-bg",
 						children: siteConfig.shortName
-					}), /* @__PURE__ */ jsx("span", {
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "whitespace-nowrap font-display text-sm font-medium tracking-tight text-fg",
 						children: siteConfig.name
 					})]
 				}),
-				/* @__PURE__ */ jsx("span", { className: "hidden h-5 w-px bg-white/15 md:block" }),
-				/* @__PURE__ */ jsxs("div", {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden h-5 w-px bg-white/15 md:block" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					"data-nav-track": true,
 					className: "relative hidden items-center gap-1 md:flex",
 					onMouseLeave: () => setHover(null),
-					children: [/* @__PURE__ */ jsx("span", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						"aria-hidden": "true",
 						className: "absolute top-0 h-full rounded-full bg-white/15 transition-[left,width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
 						style: {
@@ -654,7 +632,7 @@ function Navbar() {
 					}), items.map((item) => {
 						const Icon = item.icon;
 						const isActive = pathname === "/" && active === item.id;
-						return /* @__PURE__ */ jsx("button", {
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							"data-nav": item.id,
 							"aria-current": isActive ? "true" : void 0,
@@ -664,7 +642,7 @@ function Navbar() {
 							onFocus: () => setHover(item.id),
 							onClick: () => go(item.id),
 							className: `relative z-10 inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors ${isActive ? "text-fg" : "text-muted hover:text-fg"}`,
-							children: /* @__PURE__ */ jsx(Icon, {
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
 								size: 17,
 								strokeWidth: 1.75,
 								"aria-hidden": "true"
@@ -672,30 +650,30 @@ function Navbar() {
 						}, item.id);
 					})]
 				}),
-				/* @__PURE__ */ jsx("span", { className: "hidden h-5 w-px bg-white/15 md:block" }),
-				/* @__PURE__ */ jsx("a", {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden h-5 w-px bg-white/15 md:block" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 					href: siteConfig.resumeUrl,
 					target: "_blank",
 					rel: "noopener noreferrer",
 					"aria-label": "View Resume",
 					title: "View Resume",
 					className: "inline-flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/15 hover:text-fg max-md:hidden",
-					children: /* @__PURE__ */ jsx(FileText, {
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, {
 						size: 17,
 						strokeWidth: 1.75,
 						"aria-hidden": "true"
 					})
 				}),
-				/* @__PURE__ */ jsx("button", {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					className: "ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full md:hidden",
 					"aria-expanded": open,
 					"aria-label": open ? "Close menu" : "Open menu",
 					onClick: () => setOpen((value) => !value),
-					children: open ? /* @__PURE__ */ jsx(X, { size: 16 }) : /* @__PURE__ */ jsx(Menu, { size: 16 })
+					children: open ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 16 }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, { size: 16 })
 				})
 			]
-		}), /* @__PURE__ */ jsx(AnimatePresence, { children: open ? /* @__PURE__ */ jsxs(motion.div, {
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, { children: open ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
 			initial: reduced ? { opacity: 1 } : {
 				opacity: 0,
 				y: -10,
@@ -722,24 +700,24 @@ function Navbar() {
 			},
 			className: "mt-2 min-w-[210px] origin-top rounded-3xl border border-line bg-bg/95 p-2 shadow-[0_18px_45px_rgba(0,0,0,0.55)] backdrop-blur-xl md:hidden",
 			children: [
-				items.map((item) => /* @__PURE__ */ jsxs("button", {
+				items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					className: "flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm transition-colors hover:bg-white/5",
 					onClick: () => go(item.id),
-					children: [/* @__PURE__ */ jsx(item.icon, {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {
 						size: 15,
 						"aria-hidden": "true"
 					}), item.label]
 				}, item.id)),
-				/* @__PURE__ */ jsx("div", { className: "my-1.5 h-px bg-white/10" }),
-				/* @__PURE__ */ jsxs("a", {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "my-1.5 h-px bg-white/10" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
 					href: siteConfig.resumeUrl,
 					target: "_blank",
 					rel: "noopener noreferrer",
 					title: "View Resume",
 					onClick: () => setOpen(false),
 					className: "flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm text-fg transition-colors hover:bg-white/5",
-					children: [/* @__PURE__ */ jsx(FileText, {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, {
 						size: 15,
 						"aria-hidden": "true"
 					}), "View Resume"]
@@ -750,12 +728,12 @@ function Navbar() {
 }
 function ScrollLine() {
 	const ready = useLenisReady();
-	const bar = useState(null);
-	useEffect(() => {
+	const bar = (0, import_react.useState)(null);
+	(0, import_react.useEffect)(() => {
 		if (!ready || !bar[0]) return;
 		const node = bar[0];
 		let unsubscribe = () => {};
-		import("./useLenis-BZeiPK7z.js").then(({ getLenis }) => {
+		import("./useLenis-DAEhMrFi.mjs").then(({ getLenis }) => {
 			const lenis = getLenis();
 			if (!lenis) return;
 			const onScroll = () => {
@@ -766,25 +744,23 @@ function ScrollLine() {
 		});
 		return () => unsubscribe();
 	}, [bar, ready]);
-	return /* @__PURE__ */ jsx("span", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 		ref: (node) => {
 			if (node !== bar[0]) bar[1](node);
 		},
 		className: "pointer-events-auto block h-full origin-left scale-x-0 bg-fg"
 	});
 }
-//#endregion
-//#region src/components/SmoothScroll.tsx
 function SmoothScroll({ children }) {
-	const [ready, setReady] = useState(false);
-	useEffect(() => {
+	const [ready, setReady] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
 		let cleanup = () => {};
 		let cancelled = false;
 		(async () => {
 			const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
-				import("lenis"),
-				import("gsap"),
-				import("gsap/ScrollTrigger")
+				import("../_libs/lenis.mjs").then((n) => n.t),
+				import("../_libs/gsap.mjs").then((n) => n.i),
+				import("../_libs/gsap.mjs").then((n) => n.n)
 			]);
 			if (cancelled) return;
 			gsap.registerPlugin(ScrollTrigger);
@@ -814,29 +790,23 @@ function SmoothScroll({ children }) {
 			cleanup();
 		};
 	}, []);
-	return /* @__PURE__ */ jsx(LenisReadyContext.Provider, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LenisReadyContext.Provider, {
 		value: ready,
 		children
 	});
 }
-//#endregion
-//#region src/App.tsx
 function App() {
-	return /* @__PURE__ */ jsxs(SmoothScroll, { children: [
-		/* @__PURE__ */ jsx("div", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SmoothScroll, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			className: "grain",
 			"aria-hidden": "true"
 		}),
-		/* @__PURE__ */ jsx(CustomCursor, {}),
-		/* @__PURE__ */ jsx(Navbar, {}),
-		/* @__PURE__ */ jsx(Outlet, {})
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomCursor, {}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navbar, {}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
 	] });
 }
-//#endregion
-//#region src/styles.css?url
-var styles_default = "/assets/styles-CTtw319V.css";
-//#endregion
-//#region src/routes/__root.tsx
+var styles_default = "/assets/styles-CVgkfMQ_.css";
 var Route$2 = createRootRoute({
 	head: () => ({
 		meta: [
@@ -888,26 +858,20 @@ var Route$2 = createRootRoute({
 			}
 		]
 	}),
-	component: () => /* @__PURE__ */ jsxs("html", {
+	component: () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("html", {
 		lang: "en",
 		suppressHydrationWarning: true,
-		children: [/* @__PURE__ */ jsx("head", { children: /* @__PURE__ */ jsx(HeadContent, {}) }), /* @__PURE__ */ jsxs("body", { children: [
-			/* @__PURE__ */ jsx(PreviewHostBridge, {}),
-			/* @__PURE__ */ jsx(AuthProvider, { children: /* @__PURE__ */ jsx(App, {}) }),
-			/* @__PURE__ */ jsx(Scripts, {})
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("head", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadContent, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("body", { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PreviewHostBridge, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}) }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scripts, {})
 		] })]
 	})
 });
-//#endregion
-//#region src/routes/index.tsx
-var $$splitComponentImporter$1 = () => import("./routes-Bo_xrK_k.js");
+var $$splitComponentImporter$1 = () => import("./routes-1NIZHPcm.mjs");
 var Route$1 = createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter$1, "component") });
-//#endregion
-//#region src/routes/projects/$slug.tsx
-var $$splitComponentImporter = () => import("./_slug-CDPaytUU.js");
+var $$splitComponentImporter = () => import("../_slug-1oqG_Xix.mjs");
 var Route = createFileRoute("/projects/$slug")({ component: lazyRouteComponent($$splitComponentImporter, "component") });
-//#endregion
-//#region src/routeTree.gen.ts
 var rootRouteChildren = {
 	IndexRoute: Route$1.update({
 		id: "/",
@@ -921,8 +885,6 @@ var rootRouteChildren = {
 	})
 };
 var routeTree = Route$2._addFileChildren(rootRouteChildren)._addFileTypes();
-//#endregion
-//#region src/router.tsx
 var router_exports = /* @__PURE__ */ __exportAll({ getRouter: () => getRouter });
 function getRouter() {
 	return createRouter({
@@ -933,4 +895,4 @@ function getRouter() {
 	});
 }
 //#endregion
-export { LenisReadyContext as a, scrollToTarget as c, getRouter, useReducedMotion as i, setLenisInstance as l, Route as n, getLenis as o, siteConfig as r, scrollToSection as s, router_exports as t, useLenisReady as u };
+export { scrollToTarget as c, useReducedMotion as i, Route as n, getLenis as o, siteConfig as r, scrollToSection as s, router_exports as t, useLenisReady as u };

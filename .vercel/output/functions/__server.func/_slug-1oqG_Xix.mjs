@@ -2,9 +2,9 @@ import { i as __toESM } from "./_runtime.mjs";
 import { C as require_jsx_runtime, S as useRouter, Y as require_react, b as Link } from "./_libs/@tanstack/react-router+[...].mjs";
 import { C as ArrowUpRight, w as ArrowLeft } from "./_libs/lucide-react.mjs";
 import { t as motion } from "./_libs/motion.mjs";
-import { i as useReducedMotion, n as Route, o as getLenis } from "./_ssr/router-B2WWP5iK.mjs";
-import { c as projects, i as getProject, n as MagneticButton, t as Footer } from "./_ssr/projects-D17CyWSk.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_slug-CDPaytUU.js
+import { i as useReducedMotion, n as Route, o as getLenis } from "./_ssr/router-CUwGLJNP.mjs";
+import { c as projects, i as getProject, n as MagneticButton, t as Footer } from "./_ssr/projects-BBcVAKXQ.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/_slug-1oqG_Xix.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function ProjectDetails({ slug }) {

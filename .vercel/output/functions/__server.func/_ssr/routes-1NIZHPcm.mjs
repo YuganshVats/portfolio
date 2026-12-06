@@ -3,11 +3,11 @@ import { C as require_jsx_runtime, Y as require_react, b as Link } from "../_lib
 import { C as ArrowUpRight, T as ArrowDownRight, a as School, b as BriefcaseBusiness, f as GraduationCap, g as ExternalLink, i as Star, o as Play, p as GitCommitHorizontal, s as Pause, u as Landmark, v as ChevronDown } from "../_libs/lucide-react.mjs";
 import { i as AnimatePresence, n as useMotionValue, t as useSpring } from "../_libs/framer-motion+[...].mjs";
 import { t as motion } from "../_libs/motion.mjs";
-import { i as useReducedMotion, o as getLenis, r as siteConfig, s as scrollToSection, u as useLenisReady } from "./router-B2WWP5iK.mjs";
-import { a as github_default, c as projects, l as useInView, n as MagneticButton, o as instagram_default, r as getFeaturedProjects, s as linkedin_default, t as Footer } from "./projects-D17CyWSk.mjs";
+import { i as useReducedMotion, o as getLenis, r as siteConfig, s as scrollToSection, u as useLenisReady } from "./router-CUwGLJNP.mjs";
+import { a as github_default, c as projects, l as useInView, n as MagneticButton, o as instagram_default, r as getFeaturedProjects, s as linkedin_default, t as Footer } from "./projects-BBcVAKXQ.mjs";
 import { r as gsapWithCSS } from "../_libs/gsap.mjs";
 import { _ as siPython, a as siFigma, b as siTypescript, c as siGithub, d as siMongodb, f as siMysql, g as siPostman, h as siOpenjdk, i as siExpress, l as siHtml5, m as siNodedotjs, n as siCplusplus, o as siFirebase, p as siNextdotjs, r as siCss, s as siGit, t as siBootstrap, u as siJavascript, v as siReact, y as siTailwindcss } from "../_libs/simple-icons.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-Bo_xrK_k.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-1NIZHPcm.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var timeline = [
@@ -2917,34 +2917,11 @@ function IntroAnimation() {
 		]
 	});
 }
-function ProjectCard({ project, featuredIndex, setProjectSlot, setMeta }) {
-	const frame = (0, import_react.useRef)(null);
-	const parallax = (0, import_react.useRef)(null);
-	const ready = useLenisReady();
-	const reduced = useReducedMotion();
+function ProjectCard({ project, featuredIndex, setProjectSlot, setMeta, cardRef }) {
 	const featured = featuredIndex !== null;
-	(0, import_react.useEffect)(() => {
-		if (!ready || reduced || featured || !parallax.current || !frame.current) return;
-		const node = parallax.current;
-		const trigger = frame.current;
-		let revert = () => {};
-		let cancelled = false;
-		Promise.all([import("../_libs/gsap.mjs").then((n) => n.i), import("./scrollAnimations-B7NvC0iC.mjs")]).then(([{ default: gsap }, { revealParallax }]) => {
-			if (cancelled) return;
-			const ctx = gsap.context(() => revealParallax(node, trigger));
-			revert = () => ctx.revert();
-		});
-		return () => {
-			cancelled = true;
-			revert();
-		};
-	}, [
-		featured,
-		ready,
-		reduced
-	]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("article", {
-		className: `${project.spanClass} ${featured ? "is-featured" : ""}`,
+		ref: cardRef,
+		className: `w-[78vw] max-w-[480px] shrink-0 select-none sm:w-[50vw] md:w-[38vw] lg:w-[34vw] ${featured ? "is-featured" : ""}`,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
 			to: "/projects/$slug",
 			params: { slug: project.slug },
@@ -2952,29 +2929,25 @@ function ProjectCard({ project, featuredIndex, setProjectSlot, setMeta }) {
 			"aria-label": `View project ${project.title}`,
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				ref: (element) => {
-					frame.current = element;
 					if (featuredIndex !== null) setProjectSlot(featuredIndex, element);
 				},
 				"data-radius": "22",
-				className: `relative overflow-hidden rounded-[22px] border border-line bg-card ${project.frameClass}`,
+				className: "relative h-[240px] w-full overflow-hidden rounded-[22px] border border-line bg-card sm:h-[290px] md:h-[340px] lg:h-[370px]",
 				children: [
-					featured ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						ref: parallax,
-						className: "h-full w-full",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							src: project.image,
-							alt: project.imageAlt,
-							width: project.width,
-							height: project.height,
-							loading: "lazy",
-							className: "h-full w-full scale-110 object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.16]"
-						})
+					featured ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: project.image,
+						alt: project.imageAlt,
+						width: project.width,
+						height: project.height,
+						loading: "lazy",
+						draggable: false,
+						className: "h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/30" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/25" }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "pointer-events-none absolute bottom-4 right-4 flex translate-y-2 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-fg opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100",
+						className: "pointer-events-none absolute bottom-4 right-4 z-10 flex translate-y-2 items-center gap-2 rounded-full border border-white/20 bg-black/55 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-fg opacity-0 backdrop-blur-md transition duration-500 group-hover:translate-y-0 group-hover:opacity-100",
 						children: ["View Project ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, {
-							size: 14,
+							size: 13,
 							"aria-hidden": "true"
 						})]
 					})
@@ -2984,32 +2957,19 @@ function ProjectCard({ project, featuredIndex, setProjectSlot, setMeta }) {
 					if (featuredIndex !== null) setMeta(featuredIndex, element);
 				},
 				className: "card-meta-reveal pt-4",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-baseline justify-between gap-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "font-display text-2xl tracking-tight",
-							children: project.title
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "font-mono text-[11px] text-muted",
-							children: project.number
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-2 max-w-prose text-sm text-muted transition-colors duration-300 group-hover:text-fg",
-						children: project.summary
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-3 flex flex-wrap items-center gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "font-mono text-[10px] uppercase tracking-[0.16em] text-muted",
-							children: project.category
-						}), project.tech.slice(0, 3).map((tech) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "rounded-full border border-line px-2 py-1 font-mono text-[10px] text-muted",
-							children: tech
-						}, tech))]
-					})
-				]
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-baseline justify-between gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "font-display text-xl tracking-tight text-fg sm:text-2xl",
+						children: project.title
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "font-mono text-[11px] text-muted",
+						children: project.number
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "mt-2 line-clamp-2 text-sm leading-relaxed text-muted transition-colors duration-300 group-hover:text-fg",
+					children: project.summary
+				})]
 			})]
 		})
 	});
@@ -3017,9 +2977,26 @@ function ProjectCard({ project, featuredIndex, setProjectSlot, setMeta }) {
 function ProjectGallery({ sectionRef, setProjectSlot, setMeta }) {
 	const heading = (0, import_react.useRef)(null);
 	const subtitle = (0, import_react.useRef)(null);
+	const stageRef = (0, import_react.useRef)(null);
+	const cardRefs = (0, import_react.useRef)([]);
+	const hoveredRef = (0, import_react.useRef)(false);
+	const suppressClickUntilRef = (0, import_react.useRef)(0);
 	const ready = useLenisReady();
 	const reduced = useReducedMotion();
-	let featuredCursor = 0;
+	const carouselItems = (0, import_react.useMemo)(() => {
+		let featuredCursor = 0;
+		const primary = projects.map((project) => ({
+			key: `primary-${project.slug}`,
+			project,
+			featuredIndex: project.hero ? featuredCursor++ : null
+		}));
+		const clone = projects.map((project) => ({
+			key: `clone-${project.slug}`,
+			project,
+			featuredIndex: null
+		}));
+		return [...primary, ...clone];
+	}, []);
 	(0, import_react.useEffect)(() => {
 		if (!ready || reduced || !heading.current) return;
 		const element = heading.current;
@@ -3073,12 +3050,152 @@ function ProjectGallery({ sectionRef, setProjectSlot, setMeta }) {
 			revert();
 		};
 	}, [ready, reduced]);
+	(0, import_react.useEffect)(() => {
+		const stage = stageRef.current;
+		if (!stage) return;
+		const cards = cardRefs.current.filter((el) => Boolean(el));
+		if (cards.length === 0) return;
+		const count = cards.length;
+		let cardWidth = cards[0].offsetWidth || 420;
+		let gap = window.innerWidth >= 768 ? 32 : 20;
+		let step = cardWidth + gap;
+		let totalWidth = count * step;
+		const wrapOffset = (val) => (val % totalWidth + totalWidth) % totalWidth;
+		const measure = () => {
+			cardWidth = cards[0]?.offsetWidth || 420;
+			gap = window.innerWidth >= 768 ? 32 : 20;
+			step = cardWidth + gap;
+			totalWidth = count * step;
+		};
+		let offset = step;
+		let currentSpeed = 0;
+		let velocity = 0;
+		let dragging = false;
+		let pointerId = null;
+		let lastX = 0;
+		let lastTime = 0;
+		let dragDistance = 0;
+		let wheelPauseUntil = 0;
+		let active = false;
+		let raf = 0;
+		let last = performance.now();
+		const layout = () => {
+			for (let i = 0; i < count; i += 1) {
+				const card = cards[i];
+				if (!card) continue;
+				let rawX = ((i * step - offset) % totalWidth + totalWidth) % totalWidth;
+				if (rawX > totalWidth / 2) rawX -= totalWidth;
+				const dist = Math.abs(rawX) / step;
+				const t = Math.min(1, dist);
+				const scale = 1 - .14 * t;
+				const z = -90 * t;
+				const grayscale = Math.min(1, t * 1.15);
+				const brightness = 1 - .44 * t;
+				const blur = t * 2.4;
+				const opacity = 1 - .24 * Math.min(1, dist / 1.6);
+				card.style.transform = `translate3d(calc(-50% + ${rawX.toFixed(2)}px), 0, ${z.toFixed(1)}px) scale(${scale.toFixed(4)})`;
+				card.style.filter = `grayscale(${grayscale.toFixed(3)}) brightness(${brightness.toFixed(3)}) blur(${blur.toFixed(2)}px)`;
+				card.style.opacity = `${opacity.toFixed(3)}`;
+				card.style.zIndex = `${Math.round(30 - dist * 5)}`;
+			}
+		};
+		layout();
+		const onResize = () => {
+			measure();
+			offset = wrapOffset(offset);
+			layout();
+		};
+		window.addEventListener("resize", onResize);
+		const onPointerDown = (e) => {
+			if (e.pointerType === "mouse" && e.button !== 0) return;
+			dragging = true;
+			pointerId = e.pointerId;
+			lastX = e.clientX;
+			lastTime = performance.now();
+			dragDistance = 0;
+			velocity = 0;
+			currentSpeed = 0;
+			stage.classList.add("cursor-grabbing");
+		};
+		const onPointerMove = (e) => {
+			if (!dragging || pointerId !== null && e.pointerId !== pointerId) return;
+			const now = performance.now();
+			const dt = Math.max(.004, (now - lastTime) / 1e3);
+			const dx = e.clientX - lastX;
+			lastX = e.clientX;
+			lastTime = now;
+			dragDistance += Math.abs(dx);
+			offset = wrapOffset(offset - dx);
+			const instV = Math.max(-3400, Math.min(3400, -dx / dt));
+			velocity = velocity * .55 + instV * .45;
+			layout();
+		};
+		const endDrag = (e) => {
+			if (!dragging || pointerId !== null && e.pointerId !== pointerId) return;
+			dragging = false;
+			pointerId = null;
+			stage.classList.remove("cursor-grabbing");
+			if (dragDistance > 8) suppressClickUntilRef.current = performance.now() + 200;
+			if (performance.now() - lastTime > 85) velocity = 0;
+		};
+		const onWheel = (e) => {
+			if (!(Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey && Math.abs(e.deltaY) > 0)) return;
+			e.preventDefault();
+			const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+			offset = wrapOffset(offset + delta * .9);
+			velocity = Math.max(-1800, Math.min(1800, delta * 6));
+			wheelPauseUntil = performance.now() + 650;
+			currentSpeed = 0;
+			layout();
+		};
+		stage.addEventListener("pointerdown", onPointerDown);
+		window.addEventListener("pointermove", onPointerMove, { passive: true });
+		window.addEventListener("pointerup", endDrag);
+		window.addEventListener("pointercancel", endDrag);
+		stage.addEventListener("wheel", onWheel, { passive: false });
+		const io = new IntersectionObserver((entries) => {
+			active = entries.some((entry) => entry.isIntersecting);
+		}, { threshold: .25 });
+		io.observe(stage);
+		const tick = (now) => {
+			const dt = Math.min(.05, (now - last) / 1e3);
+			last = now;
+			if (!dragging) {
+				if (Math.abs(velocity) > 6) {
+					offset = wrapOffset(offset + velocity * dt);
+					velocity *= Math.exp(-3.4 * dt);
+					layout();
+				} else {
+					velocity = 0;
+					const canAutoPlay = !reduced && active && !hoveredRef.current && now >= wheelPauseUntil;
+					const baseSpeed = window.innerWidth >= 768 ? 58 : 44;
+					currentSpeed += ((canAutoPlay ? baseSpeed : 0) - currentSpeed) * Math.min(1, dt * 4.5);
+					if (Math.abs(currentSpeed) > .05) {
+						offset = wrapOffset(offset + currentSpeed * dt);
+						layout();
+					}
+				}
+			}
+			raf = window.requestAnimationFrame(tick);
+		};
+		raf = window.requestAnimationFrame(tick);
+		return () => {
+			io.disconnect();
+			window.removeEventListener("resize", onResize);
+			stage.removeEventListener("pointerdown", onPointerDown);
+			window.removeEventListener("pointermove", onPointerMove);
+			window.removeEventListener("pointerup", endDrag);
+			window.removeEventListener("pointercancel", endDrag);
+			stage.removeEventListener("wheel", onWheel);
+			window.cancelAnimationFrame(raf);
+		};
+	}, [carouselItems.length, reduced]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		id: "projects",
 		ref: sectionRef,
-		className: "px-5 pb-24 pt-16 md:px-10 md:pb-32 md:pt-24",
+		className: "overflow-hidden pb-24 pt-16 md:pb-32 md:pt-24",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between",
+			className: "mb-12 flex flex-col gap-4 px-5 md:mb-16 md:flex-row md:items-end md:justify-between md:px-10",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 				ref: heading,
 				className: "overflow-hidden font-display text-section font-medium leading-[0.88] tracking-[-0.045em]",
@@ -3096,15 +3213,40 @@ function ProjectGallery({ sectionRef, setProjectSlot, setMeta }) {
 				children: "A collection of things I've built, explored, and experimented with."
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-12 md:gap-y-14",
-			children: projects.map((project) => {
-				const featuredIndex = project.hero ? featuredCursor++ : null;
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProjectCard, {
-					project,
-					featuredIndex,
-					setProjectSlot,
-					setMeta
-				}, project.slug);
+			ref: stageRef,
+			onMouseEnter: () => {
+				hoveredRef.current = true;
+			},
+			onMouseLeave: () => {
+				hoveredRef.current = false;
+			},
+			onDragStart: (e) => e.preventDefault(),
+			onClickCapture: (e) => {
+				if (performance.now() < suppressClickUntilRef.current) {
+					e.preventDefault();
+					e.stopPropagation();
+				}
+			},
+			className: "relative h-[370px] w-full cursor-grab select-none overflow-hidden sm:h-[420px] md:h-[470px] lg:h-[500px]",
+			style: {
+				perspective: "1200px",
+				touchAction: "pan-y"
+			},
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "relative h-full w-full",
+				style: { transformStyle: "preserve-3d" },
+				children: carouselItems.map((item, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					ref: (el) => {
+						cardRefs.current[idx] = el;
+					},
+					className: "absolute left-1/2 top-0 will-change-transform",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProjectCard, {
+						project: item.project,
+						featuredIndex: item.featuredIndex,
+						setProjectSlot,
+						setMeta
+					})
+				}, item.key))
 			})
 		})]
 	});
